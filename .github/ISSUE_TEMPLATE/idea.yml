@@ -5,7 +5,20 @@ labels: [enhancement]
 body:
   - type: markdown
     attributes:
-      value: Mira antes en CONTRIBUTING.md qué cambios se admiten. Espera una respuesta antes de empezar.
+      value: Mira antes en CONTRIBUTING.md qué cambios se admiten y qué no se cambia. Lee HISTORIA.md, que cuenta también los finales. Espera una respuesta antes de empezar.
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: De qué es la idea
+      options:
+        - Modelo, personaje, accesorio u objeto
+        - Mecánica o acertijo
+        - Zona, edificio o calle
+        - Historia, diálogos o textos
+        - Estética, menú o interfaz
+        - Otra cosa
+    validations:
+      required: true
   - type: textarea
     id: idea
     attributes:
@@ -18,15 +31,22 @@ body:
       label: Qué mejora para quien juega
     validations:
       required: true
+  - type: textarea
+    id: historia
+    attributes:
+      label: Qué aporta a la historia
+      description: Quién lo dejó ahí o por qué está esa persona en ese lugar, y qué cuenta. Si no aplica, dilo.
+    validations:
+      required: true
   - type: dropdown
     id: hacer
     attributes:
       label: ¿Lo harías tú?
-      options: [Sí, Con ayuda, No]
+      options: ["Sí", "Con ayuda", "No"]
     validations:
       required: true
   - type: textarea
     id: referencias
     attributes:
-      label: Referencias
-      description: Enlaces, no archivos de otras personas.
+      label: Imagen o referencias
+      description: Un dibujo o una captura de cómo se vería. Es necesaria si cambia la estética, el menú o la interfaz. De otras personas, solo enlaces.

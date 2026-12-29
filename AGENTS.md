@@ -80,6 +80,7 @@ Guardar un archivo en `prototype/src` recarga las páginas abiertas, también la
 | `prototype/tools/` | Construcción de niveles (`build_*.py`, `zone.py`), luz horneada (`bake.py`) y sonidos (`sonidos.py`) |
 | `prototype/public/level/` | Niveles generados: `.json`, `.bin` y `.walk.bin`. No se editan a mano |
 | `archivo/` | Zonas retiradas y copia del trabajo en curso. No está en git: solo en el computador del autor |
+| `HISTORIA.md` | Cómo es la historia y qué encaja en ella, para quien quiera aportar. Cuenta los finales |
 | `README.md` y `CONTRIBUTING.md` | Presentación del proyecto; qué cambios se admiten y cómo se envían |
 | `.github/` | Plantillas de *issues* y *pull requests*, y la revisión automática |
 | `CREDITS.md` | Autor, enlace y licencia de todo lo ajeno |
@@ -112,7 +113,7 @@ La zona de Hayuelos se llama `ayuelos` en el código. En todo texto visible se e
 - Respuestas cortas, en español, con una sola pregunta a la vez.
 - Mostrar avances jugables pronto: cada parte entra apenas funciona y los detalles se pulen después.
 - Decir con claridad qué está en el juego, qué es provisional y qué no se probó.
-- Textos del juego y documentos en español neutro. Código y comentarios en inglés.
+- Interfaz, narración y documentos en español neutro; los diálogos, como se habla en Bogotá. Código y comentarios en inglés.
 - Es un repositorio git, abierto a quien quiera colaborar. Commits convencionales, sin atribución a IA, y solo cuando el autor los pida. Nada se sube sin su permiso. Qué cambios de otras personas se admiten está en `CONTRIBUTING.md`, aprobado el 28 de diciembre de 2026. No se agregan al repositorio fotos de otras personas, archivos `.blend` ni `archivo/`.
 
 ## Estado

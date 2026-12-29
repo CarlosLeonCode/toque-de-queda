@@ -2,6 +2,8 @@
 
 Estado: reestructurada el 28 de diciembre de 2026. Los nombres propios son provisionales. Lo marcado con **[P]** es una propuesta que falta aprobar.
 
+**Cómo quedó la historia en el juego está en [HISTORIA.md](../HISTORIA.md).** Este archivo es la base de donde salió; si algo no coincide, vale el otro.
+
 ## En una frase
 
 Un padre intenta proteger y proveer a su familia —su esposa, su hija Lucía y su perro— en una Bogotá infectada, donde la culpa por un descuido humano y la falta de recursos los obligan a ocultar un secreto hasta un dilema final en el aeropuerto.
