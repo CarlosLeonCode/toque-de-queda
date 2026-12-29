@@ -28,7 +28,7 @@ Las demás están en el menú **Controles**.
 
 ## Colaborar
 
-Toda ayuda sirve, también jugar y contar qué falló. Empieza por [CONTRIBUTING.md](CONTRIBUTING.md).
+Toda ayuda sirve, también jugar y contar qué falló. En [CONTRIBUTING.md](CONTRIBUTING.md) está qué cambios se admiten, cuáles no y cómo enviarlos. Hay un [código de conducta](CODE_OF_CONDUCT.md).
 
 ## Estado
 

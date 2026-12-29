@@ -1,0 +1,32 @@
+name: Idea
+description: Una mejora o algo nuevo, antes de programarlo
+title: "Idea: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Mira antes en CONTRIBUTING.md qué cambios se admiten. Espera una respuesta antes de empezar.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Qué propones
+    validations:
+      required: true
+  - type: textarea
+    id: porque
+    attributes:
+      label: Qué mejora para quien juega
+    validations:
+      required: true
+  - type: dropdown
+    id: hacer
+    attributes:
+      label: ¿Lo harías tú?
+      options: [Sí, Con ayuda, No]
+    validations:
+      required: true
+  - type: textarea
+    id: referencias
+    attributes:
+      label: Referencias
+      description: Enlaces, no archivos de otras personas.

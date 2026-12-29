@@ -64,6 +64,7 @@ npm --prefix prototype run dev
 - Mapa de prueba, con todos los modelos: http://localhost:5173/muestra.html
 - Modo de prueba, para saltar a cualquier día o zona: http://localhost:5173/?dev (ver `GUIA-DE-PRUEBAS.md`; el código está en `prototype/src/dev.ts` y no sale en la versión publicada). Con **G** se vuela sobre el mapa con una cámara libre (`freecam.ts`)
 - Comprobar tipos: `npm --prefix prototype run check`
+- Comprobar las reglas del repositorio: `python3 prototype/tools/check_repo.py`. También corre en cada *pull request*
 - Versión para publicar: `npm --prefix prototype run build`, que la deja en `prototype/dist`. Pesa unos 78 MB, contra 254 sin comprimir: `vite.config.ts` quita el mapa de prueba y comprime niveles y modelos, y `src/files.ts` los abre. Todo archivo pesado se pide con `ask`, `where` y `Loader` de `files.ts`, no con `fetch` ni `GLTFLoader` directos
 
 Guardar un archivo en `prototype/src` recarga las páginas abiertas, también las de las pruebas.
@@ -79,7 +80,8 @@ Guardar un archivo en `prototype/src` recarga las páginas abiertas, también la
 | `prototype/tools/` | Construcción de niveles (`build_*.py`, `zone.py`), luz horneada (`bake.py`) y sonidos (`sonidos.py`) |
 | `prototype/public/level/` | Niveles generados: `.json`, `.bin` y `.walk.bin`. No se editan a mano |
 | `archivo/` | Zonas retiradas y copia del trabajo en curso. No está en git: solo en el computador del autor |
-| `README.md` y `CONTRIBUTING.md` | Presentación del proyecto y guía para colaborar |
+| `README.md` y `CONTRIBUTING.md` | Presentación del proyecto; qué cambios se admiten y cómo se envían |
+| `.github/` | Plantillas de *issues* y *pull requests*, y la revisión automática |
 | `CREDITS.md` | Autor, enlace y licencia de todo lo ajeno |
 | `LICENCIA.md` y `licencias/` | Qué licencia cubre cada parte, y los textos oficiales |
 
@@ -111,7 +113,7 @@ La zona de Hayuelos se llama `ayuelos` en el código. En todo texto visible se e
 - Mostrar avances jugables pronto: cada parte entra apenas funciona y los detalles se pulen después.
 - Decir con claridad qué está en el juego, qué es provisional y qué no se probó.
 - Textos del juego y documentos en español neutro. Código y comentarios en inglés.
-- Es un repositorio git, abierto a quien quiera colaborar. Commits convencionales, sin atribución a IA, y solo cuando el autor los pida. Nada se sube sin su permiso. No se agregan al repositorio fotos de otras personas, archivos `.blend` ni `archivo/`.
+- Es un repositorio git, abierto a quien quiera colaborar. Commits convencionales, sin atribución a IA, y solo cuando el autor los pida. Nada se sube sin su permiso. Qué cambios de otras personas se admiten está en `CONTRIBUTING.md`, aprobado el 28 de diciembre de 2026. No se agregan al repositorio fotos de otras personas, archivos `.blend` ni `archivo/`.
 
 ## Estado
 

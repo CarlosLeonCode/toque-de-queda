@@ -4,7 +4,7 @@ Estado: revisión del 28 de diciembre de 2026. **No se ha publicado nada.** Las 
 
 ## Qué se publica
 
-`npm --prefix prototype run build` deja el juego en `prototype/dist`: 225 archivos, 78 MB. Para abrirlo se bajan 17,5 MB, y cada zona suma entre 4 y 12 la primera vez que se visita. Funciona dentro de una subcarpeta. Si una descarga se corta, se intenta de nuevo hasta tres veces.
+`npm --prefix prototype run build` deja el juego en `prototype/dist`: 231 archivos, 84 MB. Para abrirlo se bajan 17,5 MB, y cada zona suma entre 4 y 12 la primera vez que se visita. Funciona dentro de una subcarpeta. Si una descarga se corta, se intenta de nuevo hasta tres veces.
 
 El modo de prueba (`?dev`) no sale en esa versión.
 
@@ -15,7 +15,7 @@ El modo de prueba (`?dev`) no sale en esa versión.
 1. Construir: `npm --prefix prototype run build`.
 2. Entrar a la cuenta antes de subir. Sin sesión, el sitio queda con una contraseña temporal.
 3. Arrastrar la carpeta `prototype/dist` a https://app.netlify.com/drop. Para actualizar, arrastrarla en la sección *Deploys* del sitio.
-4. Si la subida se traba, usar su programa de terminal: Netlify recomienda menos de 50 MB para arrastrar, y el juego pesa 78. Ningún archivo pasa de 10 MB.
+4. Si la subida se traba, usar su programa de terminal: Netlify recomienda menos de 50 MB para arrastrar, y el juego pesa 84. Ningún archivo pasa de 10 MB.
 
 **Límite del plan gratis** (consultado el 28 de diciembre de 2026):
 
@@ -43,7 +43,7 @@ El autor firma como **CarlosLeonCode** (decidido el 28 de diciembre de 2026), si
 | Grabaciones de otros | La de cada una, en `CREDITS.md` |
 
 - La grabación de la Plaza de Bolívar es CC BY-NC: **el juego tampoco lo puede monetizar el autor** mientras la use.
-- La cumbia y la salsa son CC BY 4.0. Sus autores aparecen en los créditos del juego.
+- La música del juego y de la radio (tema principal, cumbia, salsa, vallenato y carranga) fue creada por el autor con Suno para uso no comercial y aparece en los créditos del juego.
 - three.js es MIT: su aviso va en `LICENCIA-three.txt`.
 - La letra del juego es propia (`art/src/letra.py`).
 - El centro comercial, el aeropuerto y otros lugares aparecen con su nombre real. Las marcas de productos están parodiadas. Esto no lo revisó un abogado.
@@ -51,6 +51,14 @@ El autor firma como **CarlosLeonCode** (decidido el 28 de diciembre de 2026), si
 ## El código, abierto a colaborar
 
 Decidido por el autor el 28 de diciembre de 2026. La presentación está en [README.md](../README.md) y la guía, en [CONTRIBUTING.md](../CONTRIBUTING.md). Con la condición de no ganar dinero, el nombre correcto es **código disponible**, no *open source*.
+
+**Reglas de colaboración aprobadas por el autor el 28 de diciembre de 2026:** qué cambios se admiten y cuáles no, el uso de inteligencia artificial, la revisión sin plazos y la licencia de lo que se aporta. Están en [CONTRIBUTING.md](../CONTRIBUTING.md) y salen de las decisiones firmes de `AGENTS.md`: si cambia una, se cambia la otra el mismo día.
+
+Al crear el repositorio en GitHub hay que activar:
+
+1. **Avisos privados de seguridad** (*Private vulnerability reporting*): `SECURITY.md` depende de eso.
+2. **Protección de `main`:** nada entra sin *pull request*, sin la revisión del autor y sin que pase «Reglas y compilación».
+3. **Unir cada *pull request* en un solo commit** (*squash*).
 
 No deben subirse:
 

@@ -1,0 +1,48 @@
+name: Falla
+description: Algo no funciona, se ve mal o te dejó trabado
+title: "Falla: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Un reporte por falla. Si cuenta partes de la historia, avísalo al principio.
+  - type: textarea
+    id: que
+    attributes:
+      label: Qué pasó y qué esperabas
+    validations:
+      required: true
+  - type: input
+    id: donde
+    attributes:
+      label: Dónde
+      description: Día y zona. Si usaste el modo de prueba, pega lo que da "Copiar todas".
+      placeholder: Día 25, El Centro, dentro de la iglesia
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Cómo repetirlo
+      placeholder: |
+        1. Entrar a…
+        2. Oprimir…
+  - type: dropdown
+    id: camara
+    attributes:
+      label: Cámara
+      options: [Tercera persona, Primera persona, Las dos, No sé]
+    validations:
+      required: true
+  - type: input
+    id: equipo
+    attributes:
+      label: Navegador y computador
+      placeholder: Chrome 140, Windows 11, 8 GB de memoria
+    validations:
+      required: true
+  - type: textarea
+    id: captura
+    attributes:
+      label: Captura o video
+      description: Arrástralo aquí.
