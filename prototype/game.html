@@ -9,6 +9,12 @@
   </head>
   <body>
     <canvas id="view"></canvas>
+    <dialog id="unfit" aria-labelledby="unfit-title">
+      <h2 id="unfit-title">Este navegador no es compatible</h2>
+      <p>El juego necesita gráficos 3D, y este navegador no los muestra. <b>Ábrelo en Chrome.</b></p>
+      <div><button id="copy" type="button">Copiar enlace</button> <a href="https://www.google.com/chrome/" target="_blank" rel="noopener">Descargar Chrome</a></div>
+      <p>Si prefieres seguir en este, activa la aceleración por hardware en su configuración, ciérralo y ábrelo de nuevo.</p>
+    </dialog>
     <div id="cover">
       <div id="brand">
         <h1 aria-label="Toque de queda">
@@ -18,6 +24,7 @@
       </div>
       <nav id="choices" aria-label="Menú">
         <button id="go" type="button" disabled><b>Cargando…</b><small id="place"></small><span id="bar"><i></i></span></button>
+        <p id="why" role="alert" hidden>Recarga la página. Si sigue igual, revisa tu conexión.</p>
         <button id="skip" type="button" hidden>Saltar el Día 0</button>
         <button id="again" type="button" hidden>Nueva partida</button>
         <button type="button" data-page="options">Opciones</button>

@@ -196,7 +196,75 @@
 #cover:not(.loading) #bar {
   display: none;
 }
-#sure p {
+/* The sign for a browser that cannot open the game. */
+#unfit {
+  width: min(620px, 90vw);
+  padding: 0 0 clamp(22px, 2.4vw, 40px);
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: clamp(18px, 1.5vw, 28px);
+  line-height: 1.4;
+  overflow: visible;
+}
+#unfit::backdrop {
+  background: rgb(8 9 12 / 0.78);
+}
+#unfit h2 {
+  width: max-content;
+  max-width: calc(100% + 28px);
+  margin: 0 0 0 -14px;
+  padding: 0.24em 1em 0.16em 0.5em;
+  background: var(--red);
+  color: var(--ink);
+  font: clamp(27px, 2.9vw, 52px)/1.04 var(--big);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.5em) 100%, 0 100%);
+  transform: translateY(-34%) rotate(-1.5deg);
+}
+#unfit p {
+  margin: 0;
+  padding: 0 clamp(20px, 2.4vw, 40px);
+}
+#unfit p b {
+  display: block;
+  margin-top: 0.3em;
+  font: 1.5em/1.1 var(--big);
+}
+#unfit div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 26px;
+  margin: 22px 0 24px;
+  padding: 0 clamp(20px, 2.4vw, 40px);
+}
+#unfit div + p {
+  color: var(--soft);
+  font-size: 0.82em;
+}
+#unfit button,
+#unfit a {
+  color: var(--paper);
+  font: clamp(21px, 1.8vw, 34px)/1 var(--big);
+}
+#unfit button {
+  padding: 0.42em 1.2em 0.32em 0.6em;
+  border: 0;
+  background: var(--red);
+  color: var(--ink);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.5em) 100%, 0 100%);
+  cursor: pointer;
+}
+#unfit button:hover,
+#unfit button:focus-visible {
+  outline: none;
+  background: var(--paper);
+}
+#unfit.chrome :is(div, h2 + p) {
+  display: none;
+}
+#sure p,
+#why {
   max-width: 24em;
   margin: 0 0 14px;
   font-size: clamp(18px, 1.5vw, 32px);

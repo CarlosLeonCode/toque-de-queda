@@ -29,7 +29,7 @@ El asistente de PostHog la dejó en `prototype/.env`, que no está en git:
 |---|---|---|
 | `$pageview` | Al abrir la página de presentación (`/`) o el juego (`/game`) | La dirección abierta y la página de la que viene |
 | `juego_cargado` | Cuando la portada está lista | `partida` (nueva o guardada) y `segundos` de espera |
-| `carga_fallida` | Si el juego no abre | |
+| `carga_fallida` | Si el juego no abre | `motivo`: `sin_3d` (el navegador no muestra gráficos 3D) o `descarga` (no llegó un archivo) |
 | `partida empezada` | Al entrar por primera vez en esa visita | `partida`, `dia` y `hora`, la del computador de quien juega |
 | `minutos jugados` | Cada 5 minutos de juego, y al irse con lo que falte | `minutos` y `dia`. Las pausas no cuentan |
 | `dia alcanzado` | Al pasar a otro día | `dia` |
@@ -46,7 +46,7 @@ El asistente de PostHog la dejó en `prototype/.env`, que no está en git:
 
 - **Quién es quién:** un número al azar, guardado en el navegador, distingue a cada jugador. No hay nombre, correo ni cookies.
 - **Lo que PostHog agrega a cada aviso:** navegador, sistema, idioma, tamaño de pantalla y zona horaria. El país y la ciudad los calcula a partir de la conexión; la ciudad es aproximada.
-- **Lo que está apagado:** registrar clics, grabar la pantalla, mapas de calor y encuestas. Se apaga en `ONLY`, en `stats.ts`, y vale aunque el sitio de PostHog lo tenga activado.
+- **Lo que está apagado:** registrar clics, grabar la pantalla, mapas de calor y encuestas. Se apaga en `ONLY`, en `posthog.ts`, y vale aunque el sitio de PostHog lo tenga activado.
 - **Se puede apagar** en Opciones o al pie de la página de presentación, y entonces se borra ese número. Es el mismo ajuste en las dos. Empieza apagado si el navegador pide que no lo sigan.
 - **No cuentan** el juego en desarrollo ni el modo de prueba.
 
@@ -64,6 +64,7 @@ Cada pregunta es un gráfico de tipo *Trends*:
 | ¿Cuánto tiempo, en promedio? | Una fórmula `A / B`: A es la suma de `minutos` en `minutos jugados`; B, los usuarios únicos de `partida empezada` |
 | ¿Hasta dónde llegan? | `dia alcanzado`, usuarios únicos, separado por `dia` |
 | ¿Qué final eligen? | `final elegido`, separado por `final` |
+| ¿A cuántos no les abre? | `carga_fallida`, usuarios únicos, separado por `motivo` |
 | ¿Dónde mueren? | `jugador_murio`, separado por `zona` |
 | ¿Desde qué red llegan? | `$pageview`, separado por *Referring domain* |
 
@@ -74,4 +75,4 @@ Cada pregunta es un gráfico de tipo *Trends*:
 - El plan gratis llega a un millón de avisos al mes y guarda los datos un año ([precios](https://posthog.com/pricing), revisado el 29 de diciembre de 2026). Una partida entera usa unos 100, según una estimación.
 - **Los nombres de los avisos no se cambian:** los gráficos de PostHog los buscan tal como están escritos.
 
-El código está en `prototype/src/stats.ts`. Si se agrega un dato, se agrega también aquí, en el texto de Opciones y al pie de la página de presentación.
+El código está en `prototype/src/stats.ts`, que decide qué se avisa, y en `posthog.ts`, que lo envía. **`posthog.ts` se pide aparte y nada lo espera:** hay navegadores que lo bloquean, y el juego tiene que abrir igual. Si se agrega un dato, se agrega también aquí, en el texto de Opciones y al pie de la página de presentación.

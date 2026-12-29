@@ -22,7 +22,7 @@ npm --prefix prototype install
 npm --prefix prototype run dev
 ```
 
-Abre http://localhost:5173/game en Chrome. No funciona en teléfonos.
+Abre http://localhost:5173/game en Chrome, con la aceleración por hardware activada. No funciona en teléfonos.
 
 | Tecla | Para qué |
 |---|---|

@@ -45,8 +45,30 @@ export class Hud {
     find("yes").addEventListener("click", onAgain);
   }
 
+  /** A file did not come. */
   fail(): void {
-    this.label.textContent = "No se pudo cargar el juego. Recarga la página.";
+    this.cover.classList.remove("loading");
+    this.label.textContent = "No se pudo cargar";
+    find("why").hidden = false;
+  }
+
+  /** This browser has no 3D to draw with: a sign in the middle says so, and where to go. */
+  unfit(): void {
+    this.cover.classList.remove("loading");
+    this.label.textContent = "No se puede abrir";
+    const sign = find<HTMLDialogElement>("unfit"), copy = find("copy");
+    const { userAgentData } = navigator as Navigator & { userAgentData?: { brands: { brand: string }[] } };
+    // Whoever is in Chrome already has nowhere else to go: only the setting is left.
+    if (userAgentData?.brands.some(({ brand }) => brand === "Google Chrome")) {
+      sign.classList.add("chrome");
+      find("unfit-title").textContent = "Los gráficos 3D están apagados";
+      sign.lastElementChild!.textContent = "Activa la aceleración por hardware en la configuración de Chrome, ciérralo y ábrelo de nuevo.";
+    }
+    copy.addEventListener("click", () => {
+      navigator.clipboard.writeText(location.href).then(() => (copy.textContent = "Enlace copiado"), () => (copy.textContent = location.host));
+    });
+    sign.addEventListener("cancel", (event) => event.preventDefault());
+    sign.showModal();
   }
 
   /** What E would do now, or nothing. */

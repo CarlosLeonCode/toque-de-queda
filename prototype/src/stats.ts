@@ -1,8 +1,6 @@
-import posthog, { type PostHogConfig } from "posthog-js";
-// Part of the game, so that no code is asked from outside.
-import "posthog-js/dist/exception-autocapture";
 import type { Settings } from "./interface/settings";
-import { counts, HOST, KEY } from "./stats.key";
+import type { Details } from "./posthog";
+import { counts } from "./stats.key";
 import type { Heir } from "./story/ending";
 
 /** Minutes of play between two notices. */
@@ -12,41 +10,6 @@ const ASLEEP = 1;
 /** Less than this, in minutes, is not worth telling when he leaves. */
 const LEAST = 0.1;
 
-/** Only what the game tells, the visit and the failures. The library would also follow
- *  every click and could record the screen: what is off here stays off, whatever the
- *  project says on the website. Options (game.html) tells the player what is sent. */
-const ONLY: Partial<PostHogConfig> = {
-  defaults: "2026-08-30",
-  persistence: "localStorage",
-  person_profiles: "never",
-  capture_exceptions: { capture_unhandled_errors: true, capture_unhandled_rejections: true, capture_console_errors: false },
-  capture_pageleave: false,
-  autocapture: false,
-  rageclick: false,
-  capture_dead_clicks: false,
-  capture_heatmaps: false,
-  capture_performance: false,
-  disable_session_recording: true,
-  disable_surveys: true,
-  disable_external_dependency_loading: true,
-  advanced_disable_flags: true,
-};
-
-/** Starts PostHog the first time he agrees to count, and stops or resumes it when he
- *  changes his mind. No cookies: the browser keeps the number in localStorage. */
-function consent(agrees: boolean): void {
-  if (!agrees) {
-    if (!posthog.__loaded || posthog.has_opted_out_capturing()) return;
-    // With true the library forgets the number of the device too: nothing links him
-    // to what was sent if he ever comes back.
-    posthog.reset(true);
-    posthog.opt_out_capturing();
-    return;
-  }
-  if (!posthog.__loaded) posthog.init(KEY, { ...ONLY, api_host: HOST });
-  if (posthog.has_opted_out_capturing()) posthog.opt_in_capturing({ captureEventName: false });
-}
-
 /** How many people come and how long they play, without knowing who they are: a
  *  number at random stands for each browser. */
 export class Stats {
@@ -54,10 +17,23 @@ export class Stats {
   private untold = 0;
   private day = -1;
   private playing = false;
+  private sender: typeof import("./posthog") | null = null;
+  /** What happened before the sender was there, or null when nothing has to wait. */
+  private waiting: [string, Details][] | null = [];
 
   constructor(private readonly settings: Settings) {
     if (!counts) return;
-    settings.follow(({ stats }) => consent(stats));
+    let asked = false;
+    settings.follow(({ stats }) => {
+      this.sender?.consent(stats);
+      if (!stats || asked) return;
+      asked = true;
+      import("./posthog").then((sender) => {
+        this.sender = sender;
+        sender.consent(settings.now.stats);
+        for (const [event, more] of this.waiting ?? []) this.tell(event, more);
+      }).catch(() => console.info("No statistics: this browser does not let them through")).finally(() => (this.waiting = null));
+    });
     const leaves = () => this.untold > LEAST * 60 && this.minutes();
     addEventListener("pagehide", leaves);
     document.addEventListener("visibilitychange", () => document.hidden && leaves());
@@ -90,8 +66,8 @@ export class Stats {
     this.tell("juego_cargado", { partida: saved ? "guardada" : "nueva", segundos: Math.round(seconds * 10) / 10 });
   }
 
-  failed(): void {
-    this.tell("carga_fallida");
+  failed(why: "sin_3d" | "descarga"): void {
+    this.tell("carga_fallida", { motivo: why });
   }
 
   skipped(): void {
@@ -132,9 +108,9 @@ export class Stats {
     this.untold = 0;
   }
 
-  private tell(event: string, more: Record<string, string | number | boolean> = {}): void {
+  private tell(event: string, more: Details = {}): void {
     if (!counts || !this.settings.now.stats) return;
-    // It outlives the page, and the game goes on whether it arrives or not.
-    posthog.capture(event, more, { send_instantly: true, transport: "sendBeacon" });
+    if (this.sender) this.sender.send(event, more);
+    else this.waiting?.push([event, more]);
   }
 }

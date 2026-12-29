@@ -55,7 +55,7 @@ const menu = new Menu(settings);
 settings.follow(({ frames }) => hud.showStats(frames));
 const stats = new Stats(settings);
 const canvas = document.querySelector<HTMLCanvasElement>("#view")!;
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+const renderer = paint();
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 // The map is drawn only when the light or something that casts a shadow has moved.
@@ -65,6 +65,18 @@ renderer.info.autoReset = false;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(68, 1, 0.06, 2600);
 const resolution = new Resolution(Math.min(devicePixelRatio, 1.5), () => resize());
+
+/** A browser without hardware acceleration has nothing to draw with: he has to be
+ *  told, or he waits forever. */
+function paint(): THREE.WebGLRenderer {
+  try {
+    return new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+  } catch (error) {
+    stats.failed("sin_3d");
+    hud.unfit();
+    throw error;
+  }
+}
 
 function resize(): void {
   camera.aspect = innerWidth / innerHeight;
@@ -442,6 +454,6 @@ declare global {
 
 boot().catch((error: unknown) => {
   console.error(error);
-  stats.failed();
+  stats.failed("descarga");
   hud.fail();
 });

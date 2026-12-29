@@ -57,4 +57,8 @@ function publish(): Plugin {
 /** Two pages: what the game is, at the root, and the game itself, at /game. */
 const input = ["index.html", "game.html"].map((page) => resolve(import.meta.dirname, page));
 
-export default defineConfig({ base: "/", plugins: [publish()], build: { chunkSizeWarningLimit: 1800, rolldownOptions: { input } } });
+/** What both pages share has a plain name: a blocker that takes it for a tracker
+ *  because of the name would leave him without a game. Only what sends keeps its own. */
+const chunkFileNames = ({ name }: { name: string }) => `assets/${name === "posthog" ? name : "comun"}-[hash].js`;
+
+export default defineConfig({ base: "/", plugins: [publish()], build: { chunkSizeWarningLimit: 1800, rolldownOptions: { input, output: { chunkFileNames } } } });

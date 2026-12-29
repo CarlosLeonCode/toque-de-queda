@@ -1,6 +1,6 @@
 # Publicación
 
-Estado: 29 de diciembre de 2026. El código está en GitHub y Netlify hizo un primer intento, que dio «Page not found». Falta probar el sitio publicado. Las decisiones marcadas con **[P]** esperan al autor.
+Estado: 29 de diciembre de 2026. **Publicado en https://toque-de-queda.netlify.app.** Se probaron ahí la página de presentación y el comienzo del juego, en Chrome. Falta ver llegar las estadísticas y probar Safari, Firefox y un teléfono real. Las decisiones marcadas con **[P]** esperan al autor.
 
 ## Qué se publica
 
@@ -12,6 +12,8 @@ Estado: 29 de diciembre de 2026. El código está en GitHub y Netlify hizo un pr
 `npm --prefix prototype run build` deja el sitio en `prototype/dist`: 256 archivos, 101 MB. La presentación pesa 1,5 MB, y el tráiler, entre 7 y 9, se baja solo si alguien lo abre. Para abrir el juego se bajan 17,5 MB, y cada zona suma entre 4 y 12 la primera vez que se visita. Si una descarga se corta, se intenta de nuevo hasta tres veces.
 
 El modo de prueba (`?dev`) no sale en esa versión.
+
+**Navegadores:** el juego necesita gráficos 3D (WebGL 2). Si el navegador no los tiene, o tiene apagada la aceleración por hardware, sale un letrero en el centro que recomienda Chrome. Pasó el 29 de diciembre de 2026 en un Opera GX con ese ajuste apagado; con el ajuste encendido, el juego abre.
 
 ## Dónde
 
