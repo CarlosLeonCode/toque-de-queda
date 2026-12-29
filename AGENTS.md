@@ -60,12 +60,13 @@ Un padre intenta proteger a su familia, que son su esposa, su hija Lucía y su p
 npm --prefix prototype run dev
 ```
 
-- Juego: http://localhost:5173/
+- Página de presentación: http://localhost:5173/ (`prototype/index.html` y `prototype/src/landing/`; sus imágenes y el tráiler liviano, en `prototype/public/landing/`). No cuenta los finales ni menciona Monserrate, que es un mapa oculto. En teléfonos ofrece enviar el enlace, porque ahí el juego no funciona
+- Juego: http://localhost:5173/game (`prototype/game.html`)
 - Mapa de prueba, con todos los modelos: http://localhost:5173/muestra.html
-- Modo de prueba, para saltar a cualquier día o zona: http://localhost:5173/?dev (ver `GUIA-DE-PRUEBAS.md`; el código está en `prototype/src/dev.ts` y no sale en la versión publicada). Con **G** se vuela sobre el mapa con una cámara libre (`freecam.ts`)
+- Modo de prueba, para saltar a cualquier día o zona: http://localhost:5173/game?dev (ver `GUIA-DE-PRUEBAS.md`; el código está en `prototype/src/dev.ts` y no sale en la versión publicada). Con **G** se vuela sobre el mapa con una cámara libre (`freecam.ts`)
 - Comprobar tipos: `npm --prefix prototype run check`
 - Comprobar las reglas del repositorio: `python3 prototype/tools/check_repo.py`. También corre en cada *pull request*
-- Versión para publicar: `npm --prefix prototype run build`, que la deja en `prototype/dist`. Pesa unos 78 MB, contra 254 sin comprimir: `vite.config.ts` quita el mapa de prueba y comprime niveles y modelos, y `src/files.ts` los abre. Todo archivo pesado se pide con `ask`, `where` y `Loader` de `files.ts`, no con `fetch` ni `GLTFLoader` directos
+- Versión para publicar: `npm --prefix prototype run build`, que la deja en `prototype/dist`. Pesa unos 101 MB, 15 de ellos del tráiler: `vite.config.ts` quita el mapa de prueba y comprime niveles y modelos, y `src/files.ts` los abre. Todo archivo pesado se pide con `ask`, `where` y `Loader` de `files.ts`, no con `fetch` ni `GLTFLoader` directos
 
 Guardar un archivo en `prototype/src` recarga las páginas abiertas, también las de las pruebas.
 
@@ -133,8 +134,8 @@ La zona de Hayuelos se llama `ayuelos` en el código. En todo texto visible se e
 **Lo que falta (28 de diciembre de 2026)**
 - **Jugarlo de corrido.** La historia se juega entera, del Día 0 al 32 y con los dos finales, pero nadie la hizo de principio a fin. El autor quiere cerrar el proyecto: se corrige lo que encuentre y no se agrega nada sin que lo pida.
 - **Comparar Monserrate con fotos reales.** La ciudad que se ve desde arriba ya tiene calles, manzanas y torres; su trazado es inventado.
-- **Estadísticas anónimas:** con PostHog (`stats.ts`). La clave está en `prototype/.env`, fuera de git; sin ella no se envía nada. Solo se manda lo que dice `design/14-estadisticas.md`: si se agrega un aviso, se agrega ahí y en el texto de Opciones. Falta ver llegar los datos desde el sitio publicado.
-- **Publicar:** irá en Netlify, y lo sube el autor. Falta subirlo y probarlo ahí. El autor firma como CarlosLeonCode, sin correo ni enlaces. Todo está en `design/13-publicacion.md`.
+- **Estadísticas anónimas:** con PostHog (`stats.ts`). La clave está en `prototype/.env`, fuera de git; sin ella no se envía nada. Solo se manda lo que dice `design/14-estadisticas.md`: si se agrega un aviso, se agrega ahí, en el texto de Opciones y al pie de la página de presentación. Falta ver llegar los datos desde el sitio publicado.
+- **Publicar:** en Netlify, que construye desde GitHub según `netlify.toml`. El primer intento, sin ese archivo, dio «Page not found». Falta probar el sitio publicado. El autor firma como CarlosLeonCode, sin correo ni enlaces. Todo está en `design/13-publicacion.md`.
 - **Fuera del alcance por ahora:** cocinar, bailar y los acertijos de los otros cinco mapas, que son propuesta **[P]** en `design/12-acertijos.md`.
 - Dónde está cada etapa: Día 0 en `story/prologue.ts`; el refugio y el secreto en `refuge.ts`; el instituto en `institute.ts`; el aeropuerto y la oleada en `family.ts` y `flight.ts`; los finales en `ending.ts`.
 - El archivo de Hayuelos casi llega al límite (15,74 de 16 MB).

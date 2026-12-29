@@ -19,6 +19,9 @@ const TEXTS = {
 /** The mark in front tells the browser that it is UTF-8 when the host does not. */
 const text = (path: string): string => `\uFEFF${readFileSync(resolve(import.meta.dirname, "..", path), "utf8")}`;
 
+/** The address of the site, for the picture that social networks show: Netlify says it. */
+const SITE = process.env.URL ?? "";
+
 /** What is only for the published game: nothing of the test map, levels and models
  *  compressed (src/files.ts opens them), and the credits and licences beside it. */
 function publish(): Plugin {
@@ -26,7 +29,15 @@ function publish(): Plugin {
   return {
     name: "publish",
     configResolved: (config) => void (out = resolve(config.root, config.build.outDir)),
+    transformIndexHtml: (html) => html.replaceAll("%SITE%", SITE),
     configureServer: ({ middlewares }) => {
+      // The testing mode was at the root before the site had a page of its own.
+      middlewares.use((asked, answer, next) => {
+        const { pathname, searchParams, search } = new URL(asked.url ?? "/", "http://localhost");
+        const old = pathname === "/dev" ? "?dev" : pathname === "/" && searchParams.has("dev") ? search : null;
+        if (old === null) return next();
+        answer.writeHead(302, { location: `/game${old}` }).end();
+      });
       for (const [name, path] of Object.entries(TEXTS)) middlewares.use(`/${name}`, (_, answer) => void answer.setHeader("content-type", "text/plain; charset=utf-8").end(text(path)));
     },
     closeBundle() {
@@ -43,4 +54,7 @@ function publish(): Plugin {
   };
 }
 
-export default defineConfig({ base: "./", plugins: [publish()], build: { chunkSizeWarningLimit: 1800 } });
+/** Two pages: what the game is, at the root, and the game itself, at /game. */
+const input = ["index.html", "game.html"].map((page) => resolve(import.meta.dirname, page));
+
+export default defineConfig({ base: "/", plugins: [publish()], build: { chunkSizeWarningLimit: 1800, rolldownOptions: { input } } });

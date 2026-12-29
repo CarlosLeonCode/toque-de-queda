@@ -13,7 +13,7 @@ Al participar aceptas el [código de conducta](CODE_OF_CONDUCT.md).
 
 ## Reportar una falla
 
-1. Abre http://localhost:5173/?dev, que permite saltar a cualquier día o zona.
+1. Abre http://localhost:5173/game?dev, que permite saltar a cualquier día o zona.
 2. Cuando veas la falla, oprime **P**. Queda guardado el día, la zona y el punto exacto.
 3. En el panel, usa **Copiar todas** y pega el resultado en un *issue* de falla, con una captura.
 

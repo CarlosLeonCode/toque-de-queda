@@ -3,136 +3,152 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Toque de queda</title>
-    <link rel="stylesheet" href="/src/style.css" />
+    <title>Toque de queda · Juego de zombies en Bogotá</title>
+    <meta name="description" content="Sales a buscar comida por una Bogotá infectada y vuelves a la casa a cuidar a tu hija. Un juego de zombies gratis, para jugar en el navegador." />
+    <meta name="theme-color" content="#14161b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content="Toque de queda" />
+    <meta property="og:description" content="Un juego de zombies en Bogotá. Gratis, en tu navegador." />
+    <meta property="og:image" content="%SITE%/landing/compartir.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="/portada.webp" />
+    <link rel="stylesheet" href="/src/landing/landing.css" />
   </head>
   <body>
-    <canvas id="view"></canvas>
-    <div id="cover">
-      <div id="brand">
-        <h1 aria-label="Toque de queda">
-          <span aria-hidden="true">T<svg viewBox="0 0 70 70"><path fill="currentColor" fill-rule="evenodd" d="M20 0h30l20 20v30L50 70H20L0 50V20zm5 12L12 25v20l13 13h20l13-13V25L45 12z"/><g><path class="hour" d="M37.500 32v7H19l-3-3.500 3-3.500z"/><path class="minute" d="M31.500 38V19l3.500-4 3.500 4v19z"/></g></svg>que</span>
-          <span aria-hidden="true">de queda</span>
-        </h1>
+    <header class="hero">
+      <h1 aria-label="Toque de queda">
+        <span aria-hidden="true">T<svg viewBox="0 0 70 70"><path fill="currentColor" fill-rule="evenodd" d="M20 0h30l20 20v30L50 70H20L0 50V20zm5 12L12 25v20l13 13h20l13-13V25L45 12z"/><path class="hand" d="M37.500 32v7H19l-3-3.500 3-3.500z"/><path class="hand minute" d="M31.500 38V19l3.500-4 3.500 4v19z"/></svg>que</span>
+        <span aria-hidden="true">de queda</span>
+      </h1>
+      <p class="what">Un juego de zombies en Bogotá. Gratis, en tu navegador.</p>
+      <div class="go">
+        <a class="play" href="/game">Jugar</a>
+        <button class="send" type="button">Enviar a mi computador</button>
+        <button class="film" type="button">Ver el tráiler</button>
       </div>
-      <nav id="choices" aria-label="Menú">
-        <button id="go" type="button" disabled><b>Cargando…</b><small id="place"></small><span id="bar"><i></i></span></button>
-        <button id="skip" type="button" hidden>Saltar el Día 0</button>
-        <button id="again" type="button" hidden>Nueva partida</button>
-        <button type="button" data-page="options">Opciones</button>
-        <button type="button" data-page="keys">Controles</button>
-        <button type="button" data-page="credits">Créditos</button>
-      </nav>
-      <section id="sure" aria-label="Nueva partida" hidden>
-        <p>Se borra todo lo que has recogido y guardado.</p>
-        <button id="no" type="button">No, volver</button>
-        <button id="yes" type="button">Sí, empezar de nuevo</button>
+      <p class="needs"><span class="desk">En computador, con teclado y ratón. Dura de dos a tres horas.</span><span class="hand-held">Se juega en computador, con teclado y ratón. Guárdate el enlace.</span></p>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p>Eres un papá en La Candelaria. Afuera, la ciudad está infectada. Cada día sales a buscar comida y vuelves a la casa a repartirla.</p>
+        <p>Lo más difícil no está en la calle. Detrás de una puerta está Lucía, tu hija, y nadie puede saber lo que le pasa.</p>
       </section>
-      <section id="options" class="page" aria-label="Opciones" hidden>
-        <h2>Opciones</h2>
-        <button id="whole" type="button" role="switch" aria-checked="false"><span>Pantalla completa</span><i></i></button>
-        <label><span>Volumen general</span><input id="volume" type="range" min="0" max="100" step="5" /><output></output></label>
-        <label><span>Ambiente y viento</span><input id="ambient" type="range" min="0" max="100" step="5" /><output></output></label>
-        <label><span>Pasos, puertas y mundo</span><input id="effects" type="range" min="0" max="100" step="5" /><output></output></label>
-        <label><span>Infectados</span><input id="infected" type="range" min="0" max="100" step="5" /><output></output></label>
-        <label><span>Música y radio</span><input id="music" type="range" min="0" max="100" step="5" /><output></output></label>
-        <p id="sound-detail" style="margin:6px 0 10px;font-size:0.85em;opacity:0.78;max-width:46ch;"></p>
-        <label><span>Sensibilidad del ratón</span><input id="look" type="range" min="20" max="200" step="10" /><output></output></label>
-        <button id="frames" type="button" role="switch" aria-checked="false"><span>Cuadros por segundo</span><i></i></button>
-        <button id="count" type="button" role="switch" aria-checked="true" hidden><span>Estadísticas anónimas</span><i></i></button>
-        <p id="counted" hidden>Cuentan las visitas, desde qué página, país y ciudad llegas, qué navegador usas, a qué hora y cuánto juegas, lo que haces en la historia y las fallas del juego. Sin tu nombre, sin correo y sin cookies: un número al azar distingue cada navegador.</p>
-        <button class="back" type="button">Volver</button>
+
+      <section class="before" aria-labelledby="misma-calle">
+        <h2 id="misma-calle">La misma calle, 23 días después</h2>
+        <div class="compare">
+          <img src="/landing/dia23.webp" width="1920" height="1080" alt="Día 23: la calle vacía y oscura, con un bus atravesado y un infectado en el andén" loading="lazy" />
+          <img class="first" src="/landing/dia0.webp" width="1920" height="1080" alt="Día 0: la calle al sol, con vecinos conversando y un domiciliario en su moto" loading="lazy" />
+          <i class="edge" aria-hidden="true"></i>
+          <b class="left" aria-hidden="true">Día 0</b>
+          <b class="right" aria-hidden="true">Día 23</b>
+          <input type="range" min="0" max="100" value="58" aria-label="Pasar del Día 23 al Día 0" />
+        </div>
       </section>
-      <section id="keys" class="page" aria-label="Controles" hidden>
-        <h2>Controles</h2>
-        <div class="groups">
-          <div>
-            <h3>Moverse</h3>
-            <dl>
-              <div><dt>Caminar</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dd></div>
-              <div><dt>Mirar</dt><dd><kbd>Ratón</kbd></dd></div>
-              <div><dt>Correr</dt><dd><kbd>Mayús</kbd></dd></div>
-              <div><dt>Saltar</dt><dd><kbd>Espacio</kbd></dd></div>
-              <div><dt>Agacharse</dt><dd><kbd>C</kbd></dd></div>
-              <div><dt>Primera o tercera persona</dt><dd><kbd>V</kbd></dd></div>
-            </dl>
-          </div>
-          <div>
-            <h3>Lo que llevas</h3>
-            <dl>
-              <div><dt>Recoger, abrir y hablar</dt><dd><kbd>E</kbd></dd></div>
-              <div><dt>Morral</dt><dd><kbd>Tab</kbd></dd></div>
-              <div><dt>Vendarte</dt><dd><kbd>H</kbd></dd></div>
-              <div><dt>Linterna, vela o fósforo</dt><dd><kbd>F</kbd></dd></div>
-              <div><dt>Lo que falta en el día</dt><dd><kbd>J</kbd></dd></div>
-              <div><dt>Viajar por la ciudad</dt><dd><kbd>M</kbd></dd></div>
-            </dl>
-          </div>
-          <div>
-            <h3>Defenderte</h3>
-            <dl>
-              <div><dt>Sacar o guardar el arma</dt><dd><kbd>1</kbd></dd></div>
-              <div><dt>Golpear o disparar</dt><dd><kbd>Clic</kbd> o <kbd>X</kbd></dd></div>
-              <div><dt>Apuntar</dt><dd><kbd>Clic derecho</kbd> o <kbd>Q</kbd></dd></div>
-              <div><dt>Recargar</dt><dd><kbd>R</kbd></dd></div>
-            </dl>
-          </div>
-          <div>
-            <h3>El juego</h3>
-            <dl>
-              <div><dt>Pausar</dt><dd><kbd>Esc</kbd></dd></div>
-              <div><dt>Pantalla completa</dt><dd><kbd>L</kbd></dd></div>
-              <div><dt>Sonido</dt><dd><kbd>N</kbd></dd></div>
-              <div><dt>Cuadros por segundo</dt><dd><kbd>F3</kbd></dd></div>
-            </dl>
+
+      <section class="day" aria-labelledby="tu-dia">
+        <h2 id="tu-dia">Así es un día</h2>
+        <figure class="a">
+          <img src="/landing/tienda.webp" width="1280" height="720" alt="El papá revisa los estantes de una tienda con la linterna" loading="lazy" />
+          <figcaption><b>Busca comida</b>Entra a las tiendas, las casas y los apartamentos. Lo que ya sacaste no vuelve a aparecer, así que cada vez toca ir más lejos.</figcaption>
+        </figure>
+        <figure class="b">
+          <img src="/landing/ruido.webp" width="1280" height="720" alt="El papá se agacha detrás de un carro mientras pasa un infectado" loading="lazy" />
+          <figcaption><b>No hagas ruido</b>Los infectados oyen tus pasos, tus golpes y tu moto. Agáchate, lanza una botella lejos y pasa por el otro lado.</figcaption>
+        </figure>
+        <figure class="c">
+          <img src="/landing/apunta.webp" width="1280" height="720" alt="El papá apunta a un grupo de infectados en la carrera Séptima" loading="lazy" />
+          <figcaption><b>Defiéndete con lo que haya</b>El sartén derriba de un golpe, pero se oye a 16 metros. El machete es más callado y se gasta.</figcaption>
+        </figure>
+        <figure class="d">
+          <img src="/landing/cuidala.webp" width="1280" height="720" alt="El papá, de rodillas, deja un plato en la puerta de Lucía" loading="lazy" />
+          <figcaption><b>Cuídala</b>Al volver repartes los platos en la mesa y le dejas el suyo a Lucía, en su puerta.</figcaption>
+        </figure>
+        <figure class="e">
+          <img src="/landing/reglas.webp" width="1280" height="734" alt="Cartel de las reglas del refugio. La primera: cero infectados" loading="lazy" />
+          <figcaption><b>Que nadie se entere</b>Hay un refugio con comida para todos. La primera regla está en la entrada.</figcaption>
+        </figure>
+      </section>
+
+      <section class="city" aria-labelledby="bogota">
+        <h2 id="bogota">Bogotá, edificio por edificio</h2>
+        <p>Los lugares se modelaron a partir de los reales. Se recorren a pie, en moto, en carro y hasta en bus.</p>
+        <ul>
+          <li><img src="/landing/moto.webp" width="1280" height="720" alt="" loading="lazy" /><b>La Candelaria</b></li>
+          <li style="--look: 66%"><img src="/landing/septima.webp" width="1280" height="720" alt="" loading="lazy" /><b>La Séptima</b></li>
+          <li><img src="/landing/cementerio.webp" width="1280" height="720" alt="" loading="lazy" /><b>El cementerio</b></li>
+          <li style="--look: 60%"><img src="/landing/hayuelos.webp" width="1280" height="720" alt="" loading="lazy" /><b>Hayuelos</b></li>
+          <li><img src="/landing/aeropuerto.webp" width="1280" height="720" alt="" loading="lazy" /><b>El Dorado</b></li>
+        </ul>
+      </section>
+
+      <section class="bag" aria-labelledby="morral">
+        <div>
+          <h2 id="morral">Lo que cabe en el morral</h2>
+          <p class="about" aria-live="polite"><b>Sartén</b><span>Derriba de un golpe, y suena durísimo.</span></p>
+        </div>
+        <div class="slots">
+          <button type="button" style="--i: 0" aria-pressed="true" data-what="Derriba de un golpe, y suena durísimo.">Sartén</button>
+          <button type="button" class="wide" style="--i: 1" aria-pressed="false" data-what="Ocupa dos espacios. Pierde el filo y se repara con cinta.">Machete</button>
+          <button type="button" style="--i: 3" aria-pressed="false" data-what="Se lanza, y los deja aturdidos un momento.">Chancla de la mamá</button>
+          <button type="button" style="--i: 4" aria-pressed="false" data-what="Desde la invasión casi no hay luz. Hay que encontrarla.">Linterna</button>
+          <button type="button" style="--i: 5" aria-pressed="false" data-what="Cada una cura una herida. A la tercera sin curar, se acabó.">Vendas</button>
+          <button type="button" style="--i: 6" aria-pressed="false" data-what="Lánzala lejos: el ruido se los lleva.">Botella vacía</button>
+          <button type="button" style="--i: 7" aria-pressed="false" data-what="Con pilas, suena un minuto y atrae a los infectados.">Radio portátil</button>
+          <button type="button" style="--i: 8" aria-pressed="false" data-what="Suena en la radio. También hay salsa, vallenato y carranga.">Casete de cumbia</button>
+          <button type="button" style="--i: 9" aria-pressed="false" data-what="Cruda no se come: sirve de aporte en el refugio.">Arroz Dayana</button>
+          <button type="button" style="--i: 10" aria-pressed="false" data-what="Para la mesa de la casa. Alcanza si no hay nada más.">Arepas</button>
+          <button type="button" style="--i: 11" aria-pressed="false" data-what="El de toda la vida, o casi.">Café Sello Flojo</button>
+          <button type="button" style="--i: 12" aria-pressed="false" data-what="Beberla devuelve el aire.">Cerveza Lotter</button>
+          <button type="button" style="--i: 13" aria-pressed="false" data-what="Se encuentra, se pone y se nota.">Sombrero vueltiao</button>
+          <button type="button" style="--i: 14" aria-pressed="false" data-what="Para el frío de Bogotá, con o sin infectados.">Ruana</button>
+        </div>
+      </section>
+
+      <section class="ready" aria-labelledby="antes">
+        <h2 id="antes">Antes de empezar</h2>
+        <ul>
+          <li>Usa un computador con teclado y ratón. En celular no funciona.</li>
+          <li>Ábrelo en Chrome, que es donde más se ha probado.</li>
+          <li>Ponte audífonos: los vas a oír antes de verlos.</li>
+          <li>La primera carga baja unos 18 MB, y cada zona nueva un poco más.</li>
+          <li>La partida se guarda sola, en tu navegador.</li>
+        </ul>
+        <dl>
+          <div><dt>Caminar y mirar</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>Ratón</kbd></dd></div>
+          <div><dt>Correr y agacharse</dt><dd><kbd>Mayús</kbd><kbd>C</kbd></dd></div>
+          <div><dt>Hablar, recoger y abrir</dt><dd><kbd>E</kbd></dd></div>
+          <div><dt>Morral</dt><dd><kbd>Tab</kbd></dd></div>
+          <div><dt>Qué falta hoy</dt><dd><kbd>J</kbd></dd></div>
+          <div><dt>Primera o tercera persona</dt><dd><kbd>V</kbd></dd></div>
+        </dl>
+      </section>
+
+      <section class="end">
+        <img src="/landing/avion.webp" width="1920" height="1080" alt="El papá y Lucía, de la mano, frente al último avión" loading="lazy" />
+        <div>
+          <h2>Queda una sola dosis. ¿A quién se la das?</h2>
+          <div class="go">
+            <a class="play" href="/game">Jugar</a>
+            <button class="send" type="button">Enviar a mi computador</button>
           </div>
         </div>
-        <button class="back" type="button">Volver</button>
       </section>
-      <section id="credits" class="page" aria-label="Créditos" hidden>
-        <h2>Créditos</h2>
-        <h3>Licencia</h3>
-        <p>© 2026 CarlosLeonCode. Este juego se puede ver, compartir y modificar, sin ganar dinero con él. Código: PolyForm Noncommercial 1.0.0. Modelos, historia, textos y sonidos propios: CC BY-NC-SA 4.0. Detalle en <a href="./LICENCIA.txt" target="_blank" rel="noopener">LICENCIA.txt</a>.</p>
-        <h3>Sonido de Bogotá</h3>
-        <p>Plaza de Bolívar: <a href="https://freesound.org/people/freeaudiolab/sounds/152906/" target="_blank" rel="noopener">freeaudiolab</a>, CC BY-NC 4.0. Se usa un fragmento, con el volumen ajustado.</p>
-        <h3>Música del juego y de la radio</h3>
-        <p>“Bogotá Rain” (tema principal), “Fiesta en los Tambores” (cumbia), “Vallenato Parrandero” (vallenato), “Vuelta y Va” (salsa) y “Mueva la Alpargata” (carranga): creadas por el autor con <a href="https://suno.com" target="_blank" rel="noopener">Suno</a> para uso no comercial. Se ajustó su volumen y duración.</p>
-        <h3>Mapas</h3>
-        <p>Edificios: <a href="https://datosabiertos.bogota.gov.co/dataset/construccion" target="_blank" rel="noopener">Catastro Distrital de Bogotá (UAECD)</a>, CC BY 4.0. Calles y parques: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, ODbL.</p>
-        <h3>Pasos, puertas, motores, armas, infectados y ambiente</h3>
-        <p>Grabaciones de Freesound con licencia CC0. Todos sus autores están en <a href="./CREDITOS.txt" target="_blank" rel="noopener">CREDITOS.txt</a>.</p>
-        <button class="back" type="button">Volver</button>
-      </section>
-      <p id="version">v0.1.0<span id="counting" hidden> · Con estadísticas anónimas. Se apagan en Opciones</span></p>
-      <p id="legend"><button id="full" type="button" tabindex="-1"><kbd>L</kbd> Pantalla completa</button><span><kbd>↑↓</kbd> Elegir</span><span><kbd>Enter</kbd> Aceptar</span><span class="esc"><kbd>Esc</kbd> Volver</span></p>
-    </div>
-    <div id="aim" class="hud" hidden></div>
-    <p id="rounds" hidden><b></b><span></span></p>
-    <p id="prompt" class="hud" hidden><kbd>E</kbd><span></span></p>
-    <section id="panel" role="dialog" aria-label="Lo que llevas" hidden>
-      <div class="side" id="pack">
-        <header><h2></h2><span></span></header>
-        <div class="slots"></div>
-      </div>
-      <div class="side" id="worn">
-        <header><h2>Puesto</h2></header>
-        <div class="slots"></div>
-      </div>
-      <div class="side" id="store">
-        <header><h2></h2><button id="all" class="small" type="button">Guardar lo que va aquí <kbd>G</kbd></button></header>
-        <div class="slots"></div>
-      </div>
-      <footer>
-        <p id="about" aria-live="polite"></p>
-        <button id="use" class="small" type="button" hidden>Usar <kbd>R</kbd></button>
-        <button id="drop" class="small" type="button">Soltar uno <kbd>Q</kbd></button>
-        <p id="help"></p>
-      </footer>
-    </section>
-    <div id="hint" class="hud" role="status"></div>
-    <div id="scene" class="hud" aria-live="polite"><p></p><span><kbd>Espacio</kbd> Saltar</span></div>
-    <div id="dark" class="hud" role="status"></div>
-    <pre id="stats" class="hud" hidden></pre>
-    <script type="module" src="/src/main.ts"></script>
+    </main>
+
+    <footer>
+      <p>© 2026 CarlosLeonCode. Se puede jugar, compartir y modificar, sin ganar dinero con él.</p>
+      <p><a href="/LICENCIA.txt">Licencia</a> <a href="/CREDITOS.txt">Créditos</a> <button id="count" type="button" role="switch" aria-checked="true" hidden>Estadísticas anónimas: <i></i></button></p>
+      <p id="counted" hidden>Cuentan las visitas, desde qué página, país y ciudad llegas y qué navegador usas. Sin tu nombre, sin correo y sin cookies: un número al azar distingue cada navegador.</p>
+    </footer>
+
+    <dialog aria-label="Tráiler"><button type="button">Cerrar</button></dialog>
+    <p id="told" role="status"></p>
+    <script type="module" src="/src/landing/landing.ts"></script>
   </body>
 </html>

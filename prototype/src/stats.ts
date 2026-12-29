@@ -2,7 +2,7 @@ import posthog, { type PostHogConfig } from "posthog-js";
 // Part of the game, so that no code is asked from outside.
 import "posthog-js/dist/exception-autocapture";
 import type { Settings } from "./interface/settings";
-import { HOST, KEY, SITES } from "./stats.key";
+import { counts, HOST, KEY } from "./stats.key";
 import type { Heir } from "./story/ending";
 
 /** Minutes of play between two notices. */
@@ -12,12 +12,9 @@ const ASLEEP = 1;
 /** Less than this, in minutes, is not worth telling when he leaves. */
 const LEAST = 0.1;
 
-/** Whether this copy of the game counts at all: never while it is being made. */
-export const counts = import.meta.env.PROD && KEY !== "" && HOST !== "" && (SITES.length ? SITES.includes(location.hostname) : location.protocol === "https:");
-
 /** Only what the game tells, the visit and the failures. The library would also follow
  *  every click and could record the screen: what is off here stays off, whatever the
- *  project says on the website. Options (index.html) tells the player what is sent. */
+ *  project says on the website. Options (game.html) tells the player what is sent. */
 const ONLY: Partial<PostHogConfig> = {
   defaults: "2026-08-30",
   persistence: "localStorage",

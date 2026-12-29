@@ -1,4 +1,4 @@
-import { counts } from "../stats";
+import { counts } from "../stats.key";
 import type { Settings } from "./settings";
 import { Whole } from "./whole";
 import "./menu.css";

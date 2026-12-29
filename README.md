@@ -22,7 +22,7 @@ npm --prefix prototype install
 npm --prefix prototype run dev
 ```
 
-Abre http://localhost:5173 en Chrome. No funciona en teléfonos.
+Abre http://localhost:5173/game en Chrome. No funciona en teléfonos.
 
 | Tecla | Para qué |
 |---|---|
@@ -41,11 +41,12 @@ Sirve para saltar a cualquier día o zona, volar sobre los mapas y ver los model
 
 | Dirección | Qué abre |
 |---|---|
-| http://localhost:5173/ | El juego, como lo ve quien juega |
-| http://localhost:5173/?dev | El juego con el **panel de prueba** |
+| http://localhost:5173/ | La **página de presentación** del juego |
+| http://localhost:5173/game | El juego, como lo ve quien juega |
+| http://localhost:5173/game?dev | El juego con el **panel de prueba** |
 | http://localhost:5173/muestra | El **mapa de prueba**, con todos los modelos |
 
-**Es `/?dev`, con el signo de pregunta.** `/dev` abre el juego normal, sin el panel.
+`/dev` y `/?dev` también llevan al panel de prueba.
 
 ### El panel de prueba
 
@@ -70,7 +71,7 @@ Aparece al lado de la portada. Mientras juegas, vuelve con **Esc**. Usa una part
 
 **G**, **P** y **T** esperan a que terminen las escenas y los diálogos.
 
-También se puede ir directo a un día desde la dirección: http://localhost:5173/?dev&dia=24. Con `dia=0` empieza desde el principio, y con `dia=final`, antes de elegir el final.
+También se puede ir directo a un día desde la dirección: http://localhost:5173/game?dev&dia=24. Con `dia=0` empieza desde el principio, y con `dia=final`, antes de elegir el final.
 
 La [guía de pruebas](GUIA-DE-PRUEBAS.md) explica cada botón y qué revisar en cada zona.
 

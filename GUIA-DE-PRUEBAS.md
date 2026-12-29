@@ -1,6 +1,6 @@
 # Guía de pruebas
 
-Modo de prueba: http://localhost:5173/?dev (antes, `npm --prefix prototype run dev`).
+Modo de prueba: http://localhost:5173/game?dev (antes, `npm --prefix prototype run dev`).
 Usa una partida aparte: no toca la partida normal. No sale en la versión publicada.
 
 ## El panel

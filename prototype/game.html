@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Toque de queda</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="cover">
+      <div id="brand">
+        <h1 aria-label="Toque de queda">
+          <span aria-hidden="true">T<svg viewBox="0 0 70 70"><path fill="currentColor" fill-rule="evenodd" d="M20 0h30l20 20v30L50 70H20L0 50V20zm5 12L12 25v20l13 13h20l13-13V25L45 12z"/><g><path class="hour" d="M37.500 32v7H19l-3-3.500 3-3.500z"/><path class="minute" d="M31.500 38V19l3.500-4 3.500 4v19z"/></g></svg>que</span>
+          <span aria-hidden="true">de queda</span>
+        </h1>
+      </div>
+      <nav id="choices" aria-label="Menú">
+        <button id="go" type="button" disabled><b>Cargando…</b><small id="place"></small><span id="bar"><i></i></span></button>
+        <button id="skip" type="button" hidden>Saltar el Día 0</button>
+        <button id="again" type="button" hidden>Nueva partida</button>
+        <button type="button" data-page="options">Opciones</button>
+        <button type="button" data-page="keys">Controles</button>
+        <button type="button" data-page="credits">Créditos</button>
+      </nav>
+      <section id="sure" aria-label="Nueva partida" hidden>
+        <p>Se borra todo lo que has recogido y guardado.</p>
+        <button id="no" type="button">No, volver</button>
+        <button id="yes" type="button">Sí, empezar de nuevo</button>
+      </section>
+      <section id="options" class="page" aria-label="Opciones" hidden>
+        <h2>Opciones</h2>
+        <button id="whole" type="button" role="switch" aria-checked="false"><span>Pantalla completa</span><i></i></button>
+        <label><span>Volumen general</span><input id="volume" type="range" min="0" max="100" step="5" /><output></output></label>
+        <label><span>Ambiente y viento</span><input id="ambient" type="range" min="0" max="100" step="5" /><output></output></label>
+        <label><span>Pasos, puertas y mundo</span><input id="effects" type="range" min="0" max="100" step="5" /><output></output></label>
+        <label><span>Infectados</span><input id="infected" type="range" min="0" max="100" step="5" /><output></output></label>
+        <label><span>Música y radio</span><input id="music" type="range" min="0" max="100" step="5" /><output></output></label>
+        <p id="sound-detail" style="margin:6px 0 10px;font-size:0.85em;opacity:0.78;max-width:46ch;"></p>
+        <label><span>Sensibilidad del ratón</span><input id="look" type="range" min="20" max="200" step="10" /><output></output></label>
+        <button id="frames" type="button" role="switch" aria-checked="false"><span>Cuadros por segundo</span><i></i></button>
+        <button id="count" type="button" role="switch" aria-checked="true" hidden><span>Estadísticas anónimas</span><i></i></button>
+        <p id="counted" hidden>Cuentan las visitas, desde qué página, país y ciudad llegas, qué navegador usas, a qué hora y cuánto juegas, lo que haces en la historia y las fallas del juego. Sin tu nombre, sin correo y sin cookies: un número al azar distingue cada navegador.</p>
+        <button class="back" type="button">Volver</button>
+      </section>
+      <section id="keys" class="page" aria-label="Controles" hidden>
+        <h2>Controles</h2>
+        <div class="groups">
+          <div>
+            <h3>Moverse</h3>
+            <dl>
+              <div><dt>Caminar</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dd></div>
+              <div><dt>Mirar</dt><dd><kbd>Ratón</kbd></dd></div>
+              <div><dt>Correr</dt><dd><kbd>Mayús</kbd></dd></div>
+              <div><dt>Saltar</dt><dd><kbd>Espacio</kbd></dd></div>
+              <div><dt>Agacharse</dt><dd><kbd>C</kbd></dd></div>
+              <div><dt>Primera o tercera persona</dt><dd><kbd>V</kbd></dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3>Lo que llevas</h3>
+            <dl>
+              <div><dt>Recoger, abrir y hablar</dt><dd><kbd>E</kbd></dd></div>
+              <div><dt>Morral</dt><dd><kbd>Tab</kbd></dd></div>
+              <div><dt>Vendarte</dt><dd><kbd>H</kbd></dd></div>
+              <div><dt>Linterna, vela o fósforo</dt><dd><kbd>F</kbd></dd></div>
+              <div><dt>Lo que falta en el día</dt><dd><kbd>J</kbd></dd></div>
+              <div><dt>Viajar por la ciudad</dt><dd><kbd>M</kbd></dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3>Defenderte</h3>
+            <dl>
+              <div><dt>Sacar o guardar el arma</dt><dd><kbd>1</kbd></dd></div>
+              <div><dt>Golpear o disparar</dt><dd><kbd>Clic</kbd> o <kbd>X</kbd></dd></div>
+              <div><dt>Apuntar</dt><dd><kbd>Clic derecho</kbd> o <kbd>Q</kbd></dd></div>
+              <div><dt>Recargar</dt><dd><kbd>R</kbd></dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3>El juego</h3>
+            <dl>
+              <div><dt>Pausar</dt><dd><kbd>Esc</kbd></dd></div>
+              <div><dt>Pantalla completa</dt><dd><kbd>L</kbd></dd></div>
+              <div><dt>Sonido</dt><dd><kbd>N</kbd></dd></div>
+              <div><dt>Cuadros por segundo</dt><dd><kbd>F3</kbd></dd></div>
+            </dl>
+          </div>
+        </div>
+        <button class="back" type="button">Volver</button>
+      </section>
+      <section id="credits" class="page" aria-label="Créditos" hidden>
+        <h2>Créditos</h2>
+        <h3>Licencia</h3>
+        <p>© 2026 CarlosLeonCode. Este juego se puede ver, compartir y modificar, sin ganar dinero con él. Código: PolyForm Noncommercial 1.0.0. Modelos, historia, textos y sonidos propios: CC BY-NC-SA 4.0. Detalle en <a href="/LICENCIA.txt" target="_blank" rel="noopener">LICENCIA.txt</a>.</p>
+        <h3>Sonido de Bogotá</h3>
+        <p>Plaza de Bolívar: <a href="https://freesound.org/people/freeaudiolab/sounds/152906/" target="_blank" rel="noopener">freeaudiolab</a>, CC BY-NC 4.0. Se usa un fragmento, con el volumen ajustado.</p>
+        <h3>Música del juego y de la radio</h3>
+        <p>“Bogotá Rain” (tema principal), “Fiesta en los Tambores” (cumbia), “Vallenato Parrandero” (vallenato), “Vuelta y Va” (salsa) y “Mueva la Alpargata” (carranga): creadas por el autor con <a href="https://suno.com" target="_blank" rel="noopener">Suno</a> para uso no comercial. Se ajustó su volumen y duración.</p>
+        <h3>Mapas</h3>
+        <p>Edificios: <a href="https://datosabiertos.bogota.gov.co/dataset/construccion" target="_blank" rel="noopener">Catastro Distrital de Bogotá (UAECD)</a>, CC BY 4.0. Calles y parques: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, ODbL.</p>
+        <h3>Pasos, puertas, motores, armas, infectados y ambiente</h3>
+        <p>Grabaciones de Freesound con licencia CC0. Todos sus autores están en <a href="/CREDITOS.txt" target="_blank" rel="noopener">CREDITOS.txt</a>.</p>
+        <button class="back" type="button">Volver</button>
+      </section>
+      <p id="version">v0.1.0<span id="counting" hidden> · Con estadísticas anónimas. Se apagan en Opciones</span></p>
+      <p id="legend"><button id="full" type="button" tabindex="-1"><kbd>L</kbd> Pantalla completa</button><span><kbd>↑↓</kbd> Elegir</span><span><kbd>Enter</kbd> Aceptar</span><span class="esc"><kbd>Esc</kbd> Volver</span></p>
+    </div>
+    <div id="aim" class="hud" hidden></div>
+    <p id="rounds" hidden><b></b><span></span></p>
+    <p id="prompt" class="hud" hidden><kbd>E</kbd><span></span></p>
+    <section id="panel" role="dialog" aria-label="Lo que llevas" hidden>
+      <div class="side" id="pack">
+        <header><h2></h2><span></span></header>
+        <div class="slots"></div>
+      </div>
+      <div class="side" id="worn">
+        <header><h2>Puesto</h2></header>
+        <div class="slots"></div>
+      </div>
+      <div class="side" id="store">
+        <header><h2></h2><button id="all" class="small" type="button">Guardar lo que va aquí <kbd>G</kbd></button></header>
+        <div class="slots"></div>
+      </div>
+      <footer>
+        <p id="about" aria-live="polite"></p>
+        <button id="use" class="small" type="button" hidden>Usar <kbd>R</kbd></button>
+        <button id="drop" class="small" type="button">Soltar uno <kbd>Q</kbd></button>
+        <p id="help"></p>
+      </footer>
+    </section>
+    <div id="hint" class="hud" role="status"></div>
+    <div id="scene" class="hud" aria-live="polite"><p></p><span><kbd>Espacio</kbd> Saltar</span></div>
+    <div id="dark" class="hud" role="status"></div>
+    <pre id="stats" class="hud" hidden></pre>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

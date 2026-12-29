@@ -1,0 +1,685 @@
+/* The page of the game: its own letters, its colours and its boards cut at a slant.
+   What belongs to the game itself is in style.css and interface/menu.css. */
+@font-face {
+  font-family: Gruesa;
+  src: url("../interface/letra.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: Fina;
+  src: url("../interface/letra-fina.woff") format("woff");
+  font-display: swap;
+}
+:root {
+  --ink: #14161b;
+  --night: #0e1015;
+  --paper: #f3ead6;
+  --red: #dc4f34;
+  --soft: rgb(243 234 214 / 0.74);
+  --line: rgb(243 234 214 / 0.16);
+  --big: Gruesa, "Arial Narrow", sans-serif;
+  --small: Fina, "Arial Narrow", sans-serif;
+  --type: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+  --edge: clamp(20px, 5.4vw, 110px);
+  --gap: clamp(72px, 11vw, 170px);
+  --board: polygon(0 0, 100% 0, calc(100% - 0.5em) 100%, 0 100%);
+  --cut: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+  color-scheme: dark;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--ink);
+  color: var(--paper);
+  font: clamp(18px, 1.35vw, 23px) / 1.45 var(--type);
+}
+h1,
+h2,
+p,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+h2 {
+  font: clamp(38px, 5.6vw, 104px) / 0.96 var(--big);
+  text-wrap: balance;
+}
+a,
+button {
+  color: inherit;
+  font: inherit;
+}
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--paper);
+  outline-offset: 4px;
+}
+[hidden] {
+  display: none !important;
+}
+
+/* ------------------------------------------------ the cover */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: min(100svh, 1300px);
+  padding: 6vh var(--edge);
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, var(--ink), transparent 24%),
+    linear-gradient(100deg, rgb(14 16 21 / 0.96) 14%, rgb(14 16 21 / 0.8) 34%, rgb(14 16 21 / 0.18) 54%, transparent 64%),
+    url("/portada.webp") 62% center / cover var(--night);
+}
+h1 {
+  font: clamp(74px, 13.2vw, 290px) / 0.78 var(--big);
+  transform: rotate(-2deg);
+  transform-origin: left;
+}
+h1 span {
+  display: block;
+  width: max-content;
+}
+h1 svg {
+  height: 0.7em;
+  margin: 0 0.046em 0 0.02em;
+  vertical-align: baseline;
+}
+h1 .hand {
+  fill: var(--red);
+}
+h1 .minute {
+  transform-origin: 35px 35px;
+  animation: tick 60s steps(60) infinite;
+}
+@keyframes tick {
+  to {
+    transform: rotate(360deg);
+  }
+}
+h1 span + span {
+  margin-top: 0.1em;
+  padding: 0.05em 0.24em 0 0.09em;
+  background: var(--red);
+  color: var(--ink);
+  font-size: 0.7em;
+  line-height: 1.02;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.16em) 100%, 0 100%);
+}
+.what {
+  max-width: 21ch;
+  margin-top: clamp(28px, 5vh, 60px);
+  font: clamp(25px, 2.5vw, 46px) / 1.12 var(--small);
+}
+.go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 26px;
+  margin-top: clamp(24px, 4vh, 44px);
+}
+/* The red board that lights up behind what is chosen in the game's menu. */
+.play,
+.send {
+  padding: 0.34em 1.5em 0.24em 0.7em;
+  background: var(--red);
+  color: var(--ink);
+  font: clamp(32px, 3.2vw, 60px) / 1 var(--big);
+  text-decoration: none;
+  clip-path: var(--board);
+  transition: background 0.12s, padding 0.16s ease-out;
+}
+.play:hover,
+.play:focus-visible,
+.send:hover,
+.send:focus-visible {
+  padding-right: 2.1em;
+  background: var(--paper);
+}
+.send {
+  display: none;
+}
+.film {
+  padding: 0.3em 0;
+  font: clamp(22px, 1.9vw, 36px) / 1 var(--big);
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.3em;
+}
+.film:hover {
+  color: var(--red);
+}
+.needs {
+  margin-top: 20px;
+  color: var(--soft);
+}
+.hand-held {
+  display: none;
+}
+.handheld .play,
+.handheld .desk {
+  display: none;
+}
+.handheld .send,
+.handheld .hand-held {
+  display: inline-block;
+}
+
+/* ------------------------------------------------ who he is */
+.intro {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 1em clamp(28px, 6vw, 110px);
+  padding: clamp(44px, 6vw, 96px) var(--edge) 0;
+  font-size: clamp(21px, 2vw, 34px);
+  line-height: 1.36;
+}
+
+/* ------------------------------------------------ the same street, two days */
+.before {
+  padding-top: var(--gap);
+}
+.before h2 {
+  padding: 0 var(--edge) 0.5em;
+}
+.compare {
+  --at: 58;
+  --lean: 3.4%;
+  position: relative;
+  overflow: hidden;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+.compare img {
+  aspect-ratio: 16 / 9;
+  max-height: 94vh;
+  object-fit: cover;
+  pointer-events: none;
+}
+.compare .first {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  clip-path: polygon(0 0, calc(var(--at) * 1% + var(--lean)) 0, calc(var(--at) * 1% - var(--lean)) 100%, 0 100%);
+}
+.edge {
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  clip-path: polygon(calc(var(--at) * 1% + var(--lean) - 3px) 0, calc(var(--at) * 1% + var(--lean) + 4px) 0, calc(var(--at) * 1% - var(--lean) + 4px) 100%, calc(var(--at) * 1% - var(--lean) - 3px) 100%);
+}
+.compare b {
+  position: absolute;
+  bottom: clamp(14px, 3vw, 46px);
+  padding: 0.2em 0.6em 0.1em 0.4em;
+  font: clamp(24px, 3.4vw, 62px) / 1 var(--big);
+  pointer-events: none;
+}
+.compare .left {
+  left: var(--edge);
+  background: var(--paper);
+  color: var(--ink);
+  clip-path: var(--board);
+}
+.compare .right {
+  right: var(--edge);
+  padding: 0.2em 0.4em 0.1em 0.6em;
+  background: var(--red);
+  color: var(--ink);
+  clip-path: polygon(0.5em 0, 100% 0, 100% 100%, 0 100%);
+}
+.compare input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.compare:has(input:focus-visible) {
+  outline: 3px solid var(--paper);
+  outline-offset: -6px;
+}
+
+/* ------------------------------------------------ a day, in its order */
+.day {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(44px, 6vw, 100px) clamp(16px, 2.4vw, 44px);
+  padding: var(--gap) var(--edge) 0;
+}
+.day h2 {
+  grid-column: 1 / -1;
+}
+.day img {
+  clip-path: var(--cut);
+}
+.day .a {
+  grid-column: 1 / 8;
+}
+.day .b {
+  grid-column: 8 / -1;
+  align-self: end;
+}
+.day .c {
+  grid-column: 1 / 6;
+}
+.day .d {
+  grid-column: 6 / -1;
+}
+.day .e {
+  display: grid;
+  grid-column: 3 / 12;
+  grid-template-columns: 1.7fr 1fr;
+  align-items: end;
+  gap: 0 32px;
+}
+figcaption {
+  max-width: 46ch;
+  color: var(--soft);
+}
+/* As the trailer says it: over the picture, on a red board. */
+figcaption b {
+  position: relative;
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin: -0.62em 0 0.44em 0.5em;
+  padding: 0.22em 0.8em 0.12em 0.45em;
+  background: var(--red);
+  color: var(--ink);
+  font: clamp(25px, 2.5vw, 48px) / 1 var(--big);
+  clip-path: var(--board);
+  rotate: -1.5deg;
+}
+.e figcaption b {
+  margin-left: -2.2em;
+}
+
+/* ------------------------------------------------ the places */
+.city {
+  padding-top: var(--gap);
+  overflow: hidden;
+}
+.city h2,
+.city > p {
+  padding: 0 var(--edge);
+}
+.city > p {
+  max-width: calc(58ch + var(--edge));
+  margin: 0.8em 0 1.8em;
+  color: var(--soft);
+}
+.city ul {
+  display: flex;
+  gap: 8px;
+  height: clamp(340px, 40vw, 760px);
+  margin: 0 -5vw;
+  overflow: hidden;
+}
+.city li {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  transform: skewX(-7deg);
+  transition: flex 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.city li:first-child {
+  flex: 1.35;
+}
+.city li:last-child {
+  flex: 1.3;
+}
+.city ul:hover li {
+  flex: 1;
+}
+.city ul li:hover {
+  flex: 2.5;
+}
+.city img {
+  position: absolute;
+  left: -30%;
+  width: 160%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--look, 50%) center;
+  transform: skewX(7deg);
+}
+.city b {
+  position: absolute;
+  bottom: 22px;
+  left: 16px;
+  padding: 0.24em 0.9em 0.14em 0.5em;
+  background: var(--ink);
+  font: clamp(19px, 1.75vw, 34px) / 1 var(--big);
+  white-space: nowrap;
+  clip-path: var(--board);
+  transform: skewX(7deg);
+}
+/* The first one starts outside the screen, and leans further out below. */
+.city li:first-child b {
+  left: calc(7.4vw + 14px);
+}
+
+/* ------------------------------------------------ what he carries */
+.bag {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: start;
+  gap: 40px clamp(28px, 6vw, 110px);
+  padding: var(--gap) var(--edge) 0;
+}
+.about {
+  margin-top: 1.4em;
+  padding-top: 1.1em;
+  border-top: 3px solid var(--red);
+  font-size: 1.15em;
+}
+.about b {
+  display: block;
+  margin-bottom: 0.2em;
+  font: clamp(28px, 2.7vw, 50px) / 1 var(--big);
+}
+.about span {
+  display: block;
+  min-height: 2.9em;
+  max-width: 34ch;
+  color: var(--soft);
+}
+.slots {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+.slots button {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  background: var(--night);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 0;
+  transition: background 0.12s;
+}
+.slots .wide {
+  grid-column: span 2;
+  aspect-ratio: auto;
+}
+.slots button::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  background: url("/landing/morral.webp") calc(var(--i) / 14 * 100%) center / 1500% 100% no-repeat;
+}
+.slots .wide::before {
+  inset: 12% 6%;
+  background-position: calc(var(--i) / 13 * 100%) center;
+  background-size: 750% auto;
+}
+.slots button[aria-pressed="true"] {
+  background: var(--red);
+}
+
+/* ------------------------------------------------ before he plays */
+.ready {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 34px clamp(28px, 6vw, 110px);
+  padding: var(--gap) var(--edge);
+}
+.ready h2 {
+  grid-column: 1 / -1;
+}
+.ready li,
+.ready dl div {
+  padding: 0.62em 0;
+  border-top: 1px solid var(--line);
+}
+.ready dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.ready dd {
+  display: flex;
+  gap: 5px;
+}
+kbd {
+  padding: 0.28em 0.55em 0.18em;
+  background: var(--paper);
+  color: var(--ink);
+  font: 0.82em/1 var(--big);
+}
+
+/* ------------------------------------------------ the end */
+.end {
+  position: relative;
+  display: grid;
+}
+.end img {
+  grid-area: 1 / 1;
+  height: 100%;
+  min-height: 620px;
+  max-height: 100vh;
+  object-fit: cover;
+}
+.end::after {
+  content: "";
+  grid-area: 1 / 1;
+  background: linear-gradient(80deg, rgb(14 16 21 / 0.2), rgb(14 16 21 / 0.1) 42%, rgb(14 16 21 / 0.86) 72%);
+}
+.end div {
+  z-index: 1;
+}
+.end > div {
+  grid-area: 1 / 1;
+  align-self: center;
+  justify-self: end;
+  width: min(100%, 43vw);
+  padding: 40px var(--edge) 40px 0;
+}
+footer {
+  padding: 34px var(--edge) 44px;
+  background: var(--night);
+  color: var(--soft);
+  font-size: 0.86em;
+}
+footer p {
+  max-width: 96ch;
+}
+footer p + p {
+  margin-top: 0.7em;
+}
+footer a,
+footer button {
+  margin-right: 1.4em;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+footer a:hover,
+footer button:hover {
+  color: var(--paper);
+}
+#count i {
+  font-style: normal;
+}
+#count[aria-checked="true"] i::after {
+  content: "sí";
+}
+#count[aria-checked="false"] i::after {
+  content: "no";
+}
+
+dialog {
+  width: min(94vw, 160vh);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: right;
+}
+dialog.tall {
+  width: min(92vw, 48vh);
+}
+dialog::backdrop {
+  background: rgb(8 9 12 / 0.93);
+}
+dialog video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+dialog.tall video {
+  aspect-ratio: 9 / 16;
+}
+dialog button {
+  padding: 0.6em 0;
+  color: var(--paper);
+  font: 26px/1 var(--big);
+}
+#told {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 2;
+  width: max-content;
+  max-width: 92vw;
+  padding: 0.6em 1.1em;
+  background: var(--paper);
+  color: var(--ink);
+  translate: -50% 0;
+}
+#told:empty {
+  display: none;
+}
+
+/* ------------------------------------------------ a narrow screen */
+@media (max-width: 800px) {
+  .hero {
+    justify-content: flex-start;
+    padding: 30px var(--edge);
+  }
+  /* The title above, he in the middle, and what to do below. */
+  h1 {
+    margin-bottom: auto;
+  }
+  .hero::before {
+    background:
+      linear-gradient(to top, var(--ink) 26%, rgb(20 22 27 / 0.72) 38%, transparent 52%),
+      linear-gradient(to bottom, rgb(14 16 21 / 0.86), rgb(14 16 21 / 0.5) 30%, transparent 44%),
+      url("/portada.webp") 73% top / auto 80% no-repeat var(--ink);
+  }
+  h1 {
+    font-size: 23.5vw;
+  }
+  .what {
+    margin-top: 24px;
+  }
+  .compare img {
+    aspect-ratio: 4 / 5;
+    object-position: 42% center;
+  }
+  .compare {
+    --lean: 7%;
+  }
+  .day {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  .day figure:nth-of-type(n) {
+    grid-column: 1;
+  }
+  .day .e {
+    display: block;
+  }
+  .e figcaption b {
+    margin-left: 0.5em;
+  }
+  .city ul {
+    flex-direction: column;
+    height: auto;
+    margin: 0;
+  }
+  .city li,
+  .city li:first-child,
+  .city li:last-child,
+  .city ul:hover li,
+  .city ul li:hover {
+    flex: none;
+    aspect-ratio: 2 / 1;
+    transform: none;
+  }
+  .city img {
+    left: 0;
+    width: 100%;
+    transform: none;
+  }
+  .city b,
+  .city li:first-child b {
+    left: 0;
+    padding-left: var(--edge);
+    font-size: 25px;
+    transform: none;
+  }
+  .bag {
+    grid-template-columns: 1fr;
+  }
+  .slots {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .end img {
+    min-height: 88svh;
+    object-position: 38% center;
+  }
+  .end::after {
+    background: linear-gradient(to top, var(--ink) 8%, rgb(20 22 27 / 0.7) 34%, transparent 62%);
+  }
+  .end > div {
+    align-self: end;
+    justify-self: start;
+    width: 100%;
+    padding: 0 var(--edge) 34px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

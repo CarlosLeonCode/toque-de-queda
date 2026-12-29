@@ -11,3 +11,6 @@ export const HOST: string = import.meta.env.VITE_POSTHOG_HOST ?? "";
 /** The only addresses that count, such as "toque.netlify.app", so that the copies of
  *  other people do not. With none, every published copy counts. */
 export const SITES: readonly string[] = [];
+
+/** Whether this copy of the game counts at all: never while it is being made. */
+export const counts = import.meta.env.PROD && KEY !== "" && HOST !== "" && (SITES.length ? SITES.includes(location.hostname) : location.protocol === "https:");

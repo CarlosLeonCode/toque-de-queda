@@ -8,11 +8,7 @@ Decidido por el autor el 29 de diciembre de 2026: medir cuántas personas entran
 
 1. En PostHog, entrar a la configuración del proyecto y activar **Discard client IP data**. El país y la ciudad se siguen viendo, pero la dirección IP no se guarda.
 2. En el mismo lugar, poner la zona horaria en **America/Bogota**.
-3. Construir y subir `prototype/dist`:
-
-   ```bash
-   npm --prefix prototype run build
-   ```
+3. En Netlify, agregar las dos variables de la clave, como dice [13-publicacion.md](13-publicacion.md).
 
 ## Dónde está la clave
 
@@ -24,14 +20,14 @@ El asistente de PostHog la dejó en `prototype/.env`, que no está en git:
 | `VITE_POSTHOG_HOST` | La dirección que recibe los avisos |
 
 - **La *Personal API key*, que empieza por `phx_`, nunca va en el juego.** Esa sí permite leer los datos.
-- Para construir en otro computador, se copia `prototype/.env.example` como `.env` y se completa. Si algún día construye Netlify, los dos datos van en sus variables de entorno.
+- Para construir en otro computador, se copia `prototype/.env.example` como `.env` y se completa. Netlify construye el sitio sin ese archivo: los dos datos van en sus variables de entorno.
 - En `SITES`, en [stats.key.ts](../prototype/src/stats.key.ts), se puede escribir la dirección del juego, sin `https://`, para que no cuenten las copias publicadas en otro sitio.
 
 ## Qué se envía
 
 | Aviso | Cuándo | Qué lleva |
 |---|---|---|
-| `$pageview` | Al abrir la página | La dirección del juego y la página de la que viene |
+| `$pageview` | Al abrir la página de presentación (`/`) o el juego (`/game`) | La dirección abierta y la página de la que viene |
 | `juego_cargado` | Cuando la portada está lista | `partida` (nueva o guardada) y `segundos` de espera |
 | `carga_fallida` | Si el juego no abre | |
 | `partida empezada` | Al entrar por primera vez en esa visita | `partida`, `dia` y `hora`, la del computador de quien juega |
@@ -51,7 +47,7 @@ El asistente de PostHog la dejó en `prototype/.env`, que no está en git:
 - **Quién es quién:** un número al azar, guardado en el navegador, distingue a cada jugador. No hay nombre, correo ni cookies.
 - **Lo que PostHog agrega a cada aviso:** navegador, sistema, idioma, tamaño de pantalla y zona horaria. El país y la ciudad los calcula a partir de la conexión; la ciudad es aproximada.
 - **Lo que está apagado:** registrar clics, grabar la pantalla, mapas de calor y encuestas. Se apaga en `ONLY`, en `stats.ts`, y vale aunque el sitio de PostHog lo tenga activado.
-- **Se puede apagar** en Opciones, y entonces se borra ese número. Empieza apagado si el navegador pide que no lo sigan.
+- **Se puede apagar** en Opciones o al pie de la página de presentación, y entonces se borra ese número. Es el mismo ajuste en las dos. Empieza apagado si el navegador pide que no lo sigan.
 - **No cuentan** el juego en desarrollo ni el modo de prueba.
 
 ## Cómo leerlo
@@ -61,6 +57,7 @@ Cada pregunta es un gráfico de tipo *Trends*:
 | Pregunta | Cómo se arma |
 |---|---|
 | ¿Cuántos entran? | `$pageview`, usuarios únicos |
+| ¿Cuántos pasan de la presentación al juego? | Un gráfico de tipo *Funnel*: `$pageview` con *Path name* `/` y después `juego_cargado` |
 | ¿Cuántos juegan? | `partida empezada`, usuarios únicos |
 | ¿Desde dónde? | `partida empezada`, separado por país o ciudad |
 | ¿A qué horas? | `partida empezada`, separado por `hora` |
@@ -77,4 +74,4 @@ Cada pregunta es un gráfico de tipo *Trends*:
 - El plan gratis llega a un millón de avisos al mes y guarda los datos un año ([precios](https://posthog.com/pricing), revisado el 29 de diciembre de 2026). Una partida entera usa unos 100, según una estimación.
 - **Los nombres de los avisos no se cambian:** los gráficos de PostHog los buscan tal como están escritos.
 
-El código está en `prototype/src/stats.ts`. Si se agrega un dato, se agrega también aquí y en el texto de Opciones.
+El código está en `prototype/src/stats.ts`. Si se agrega un dato, se agrega también aquí, en el texto de Opciones y al pie de la página de presentación.
