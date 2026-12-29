@@ -41,6 +41,7 @@ export interface Mending {
  *  is on the screen meet. */
 export class Plight {
   readonly ordeals = new Ordeals();
+  onDeath: () => void = () => {};
   private father: Father | null = null;
   private state: State = "well";
   /** Seconds that it has lasted. */
@@ -151,6 +152,7 @@ export class Plight {
     if (game.wounds.count < 3) return hud.say(game.has("vendas") ? "Estás herido. Quédate quieto y presiona H para vendarte" : "Estás herido. Busca vendas en botiquines y droguerías", 4600);
     this.become("dying");
     this.fall();
+    this.onDeath();
   }
 
   private calmed(): void {

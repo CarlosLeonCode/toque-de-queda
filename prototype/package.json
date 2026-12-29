@@ -9,6 +9,7 @@
     "build": "tsc --noEmit && vite build"
   },
   "dependencies": {
+    "posthog-js": "^1.467.15",
     "three": "^0.188.0"
   },
   "devDependencies": {

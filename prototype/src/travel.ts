@@ -19,7 +19,7 @@ export class Travel {
   /** Whether he comes with what he rides, and has been put there already. */
   carry: (at: { level: string; x: number; z: number; yaw: number }) => boolean = () => false;
   /** He is there, and the rest of it may still have to come. */
-  onArrive: () => void = () => {};
+  onArrive: (level: string) => void = () => {};
   private busy = false;
   private readonly cover = document.createElement("div");
   private readonly title = document.createElement("h2");
@@ -56,7 +56,7 @@ export class Travel {
       game.join(level);
       const [x, y, z, yaw] = level.marks[mark ?? (level.marks.from_26 ? "from_26" : plan.start)]!;
       if (!this.carry({ level: name, x, z, yaw })) game.arrive({ level: name, x, y, z, yaw });
-      this.onArrive();
+      this.onArrive(name);
       game.save();
       await wait(Math.max(FADE, READ - (performance.now() - since)));
     } catch (error) {

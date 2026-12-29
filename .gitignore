@@ -6,6 +6,7 @@ __pycache__/
 *.log
 .vite/
 .env*
+!.env.example
 
 # Not for others to see: paths of the author's computer, pictures by other people, old trials.
 archivo/

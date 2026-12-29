@@ -17,10 +17,19 @@ export interface Options {
   frames: boolean;
   /** The whole screen is for the game. */
   whole: boolean;
+  /** His visits and minutes count, without his name (stats.ts). */
+  stats: boolean;
 }
 
 const KEY = "zompol-opciones";
-const USUAL: Options = { volume: 100, ambient: 100, effects: 100, infected: 100, music: 100, look: 100, frames: false, whole: false };
+
+/** Whether his browser asks every site not to follow him. */
+function refuses(): boolean {
+  const { globalPrivacyControl, doNotTrack } = navigator as Navigator & { globalPrivacyControl?: boolean };
+  return globalPrivacyControl === true || doNotTrack === "1";
+}
+
+const USUAL: Options = { volume: 100, ambient: 100, effects: 100, infected: 100, music: 100, look: 100, frames: false, whole: false, stats: true };
 
 const within = (value: unknown, low: number, high: number, usual: number) => (typeof value === "number" && Number.isFinite(value) ? Math.min(high, Math.max(low, value)) : usual);
 
@@ -36,9 +45,10 @@ function recall(): Options {
       look: within(saved.look, 20, 200, USUAL.look),
       frames: saved.frames === true,
       whole: saved.whole === true,
+      stats: typeof saved.stats === "boolean" ? saved.stats : !refuses(),
     };
   } catch {
-    return { ...USUAL };
+    return { ...USUAL, stats: !refuses() };
   }
 }
 

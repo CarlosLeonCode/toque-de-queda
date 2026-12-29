@@ -44,7 +44,7 @@ El autor firma como **CarlosLeonCode** (decidido el 28 de diciembre de 2026), si
 
 - La grabación de la Plaza de Bolívar es CC BY-NC: **el juego tampoco lo puede monetizar el autor** mientras la use.
 - La música del juego y de la radio (tema principal, cumbia, salsa, vallenato y carranga) fue creada por el autor con Suno para uso no comercial y aparece en los créditos del juego.
-- three.js es MIT: su aviso va en `LICENCIA-three.txt`.
+- three.js es MIT: su aviso va en `LICENCIA-three.txt`. posthog-js, que envía las estadísticas, es Apache 2.0 y MIT: el suyo va en `LICENCIA-posthog.txt`.
 - La letra del juego es propia (`art/src/letra.py`).
 - El centro comercial, el aeropuerto y otros lugares aparecen con su nombre real. Las marcas de productos están parodiadas. Esto no lo revisó un abogado.
 

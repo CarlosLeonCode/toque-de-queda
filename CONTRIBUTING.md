@@ -65,7 +65,8 @@ Todo lo nuevo tiene que pertenecer a la historia y enriquecerla. Un personaje, u
 
 | Qué | Por qué |
 |---|---|
-| Anuncios, pagos, rastreadores o cualquier forma de ganar dinero | La licencia no lo permite |
+| Anuncios, pagos o cualquier forma de ganar dinero | La licencia no lo permite |
+| Rastreadores, o más datos de quien juega | Solo se cuenta lo que dice [design/14-estadisticas.md](design/14-estadisticas.md) |
 | Modelos, música o código sin licencia clara, o sacados de otros juegos o tiendas | No se pueden publicar |
 | Logos y marcas reales | Aquí las marcas se parodian |
 | Fotos de otras personas, o texturas calcadas de fotos o de Google | Son de sus autores |

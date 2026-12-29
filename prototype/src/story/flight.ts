@@ -84,6 +84,8 @@ export class Flight {
   private readonly spots: Record<"bag" | Heir, Spot>;
   private readonly offered = new Set<Spot>();
   private readonly ending: Ending;
+  /** He has given the dose, and there is no way back. */
+  onChoice: (heir: Heir) => void = () => {};
   /** Seconds in this part of the terminal, and what of the wave has come. */
   private part: "hall" | "gates" | null = null;
   private time = 0;
@@ -305,6 +307,7 @@ export class Flight {
       return say(TEXT.flight.waits[heir], 3600);
     }
     this.ending.begin(heir, this.views);
+    this.onChoice(heir);
     this.tend();
   }
 }

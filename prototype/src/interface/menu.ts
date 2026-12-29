@@ -1,3 +1,4 @@
+import { counts } from "../stats";
 import type { Settings } from "./settings";
 import { Whole } from "./whole";
 import "./menu.css";
@@ -127,5 +128,8 @@ export class Menu {
     }
     frames.addEventListener("click", () => settings.set({ frames: !settings.now.frames }));
     settings.follow((now) => frames.setAttribute("aria-checked", String(now.frames)));
+    for (const id of ["count", "counted", "counting"]) find(id).hidden = !counts;
+    find("count").addEventListener("click", () => settings.set({ stats: !settings.now.stats }));
+    settings.follow((now) => find("count").setAttribute("aria-checked", String(now.stats)));
   }
 }

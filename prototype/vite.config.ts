@@ -13,6 +13,7 @@ const TEXTS = {
   "LICENCIA-codigo.txt": "licencias/PolyForm-Noncommercial-1.0.0.md",
   "LICENCIA-arte.txt": "licencias/CC-BY-NC-SA-4.0.txt",
   "LICENCIA-three.txt": "prototype/node_modules/three/LICENSE",
+  "LICENCIA-posthog.txt": "prototype/node_modules/posthog-js/LICENSE",
 };
 
 /** The mark in front tells the browser that it is UTF-8 when the host does not. */
@@ -42,4 +43,4 @@ function publish(): Plugin {
   };
 }
 
-export default defineConfig({ base: "./", plugins: [publish()], build: { chunkSizeWarningLimit: 1600 } });
+export default defineConfig({ base: "./", plugins: [publish()], build: { chunkSizeWarningLimit: 1800 } });

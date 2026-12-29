@@ -134,3 +134,10 @@ Viento y alarma lejana: generados con `prototype/tools/sonidos.py`, sin material
 ## Guías
 
 - Recomendaciones de diseño y pruebas en `design/10-guias.md`: basadas en [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills), licencia Apache 2.0. Sin código copiado.
+
+## Librerías
+
+| Qué es | Para qué | Licencia |
+|---|---|---|
+| [three.js](https://threejs.org) | Dibujar el juego | MIT |
+| [posthog-js](https://github.com/PostHog/posthog-js) | Enviar las estadísticas anónimas | Apache 2.0 y MIT |

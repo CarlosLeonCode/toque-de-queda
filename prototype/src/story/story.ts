@@ -20,6 +20,7 @@ import type { Stage } from "../stage";
 import { Burden } from "./burden";
 import { Crockery } from "./crockery";
 import { BUNDLE, BURIED, Dog, DOG_DAY, GRAVE, SHOVEL, YARD } from "./dog";
+import type { Heir } from "./ending";
 import { Errands, locate, type Spot } from "./errands";
 import { Larder } from "./food";
 import { type Home, HOMES } from "./homes";
@@ -121,6 +122,13 @@ export class Story implements StoryView {
   private waits = false;
   /** He stands in another part of the city, and the rest of it may still have to come. */
   onArrive: () => void = () => {};
+  /** Somebody has got the dose. */
+  onChoice: (heir: Heir) => void = () => {};
+  /** Food has been served: how many of them have eaten today, and whether with water. */
+  onShare: (plates: number, water: boolean) => void = () => {};
+  onErrand: (id: string) => void = () => {};
+  /** A night has ended in another home. */
+  onMove: (home: StoryState["home"], thrown: boolean) => void = () => {};
   private dream: string | null = null;
   private tells: string | null = null;
   /** What E finds in the homes after the first one, by level. */
@@ -183,6 +191,7 @@ export class Story implements StoryView {
       play: (steps) => this.play(steps),
       changed: () => this.changed(),
     });
+    this.flight.onChoice = (heir) => this.onChoice(heir);
     this.burden.dress((cargo, material) => (cargo === "plate" ? this.crockery.carried(this.state.served.lucia ?? "arepas", material) : new THREE.Mesh(cargo === "arms" ? NOTHING : cargo === "bag" ? this.refuge.shapes.bag : cargo === "dose" ? this.institute.vial : this.dog.shapes[cargo], material)));
     this.plates = new Plates(this.larder, {
       onOpen: () => (controls.suspend(this.plates.key, true), hud.raise(true)),
@@ -220,6 +229,7 @@ export class Story implements StoryView {
         if (id === "instituto_luz") this.institute.start();
         if (id === "medicinas_rincon") this.play([...TEXT.doctor.map((words, i) => [(i + 1) * 3.4, () => this.say(words)] as const), [14, () => this.mark("sabe_dosis")]]);
         this.mark(id, ...(flag ? [flag] : []));
+        this.onErrand(id);
       },
     });
   }
@@ -599,6 +609,7 @@ export class Story implements StoryView {
     const count = MOUTHS.filter((who) => state.served[who]).length;
     this.say([TEXT.table.served[count], state.water ? "" : TEXT.table.dry].filter(Boolean).join(" "));
     this.changed();
+    this.onShare(count, state.water);
   }
 
   /** Shows the plates where they are. */
@@ -1009,7 +1020,10 @@ export class Story implements StoryView {
     game.changed();
     const { wake, level } = this.home;
     game.arrive(this.moving === "ayuelos" ? { level, ...DOCK.him } : wake && { level, ...wake });
-    if (this.moving) this.onArrive();
+    if (this.moving) {
+      this.onArrive();
+      this.onMove(state.home, this.thrown);
+    }
     this.moving = null;
     this.thrown = false;
     this.changed();

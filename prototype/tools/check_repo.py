@@ -14,7 +14,7 @@ ZONE_LIMIT, FILE_LIMIT = 16_000_000, 20_000_000
 NEVER = [
     (r"\.blend\d*$", "los .blend se crean con los scripts de art/src"),
     (r"^(archivo|design/referencias|art/previews)/", "esa carpeta no es pública"),
-    (r"(^|/)\.env", "puede tener claves"),
+    (r"(^|/)\.env(?!\.example$)", "puede tener claves"),
 ]
 #: Folders of somebody's computer, in texts and inside pictures and models.
 PERSONAL = re.compile(rb"/(?:Users|home)/[A-Za-z][\w.-]+|[A-Z]:\\Users\\\w+")

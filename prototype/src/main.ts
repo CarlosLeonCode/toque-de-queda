@@ -35,6 +35,7 @@ import { BodyShade } from "./shade";
 import { storage, TESTING } from "./save";
 import { Sound } from "./sound";
 import { Stage } from "./stage";
+import { Stats } from "./stats";
 import { Story } from "./story/story";
 import { Torch } from "./torch";
 import { Travel } from "./travel";
@@ -52,6 +53,7 @@ const hud = new Hud();
 const settings = new Settings();
 const menu = new Menu(settings);
 settings.follow(({ frames }) => hud.showStats(frames));
+const stats = new Stats(settings);
 const canvas = document.querySelector<HTMLCanvasElement>("#view")!;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
 renderer.shadowMap.enabled = true;
@@ -221,8 +223,9 @@ async function boot(): Promise<void> {
   await drawIcons(renderer, catalog.shapes);
   await Promise.race([Promise.all([dressed, neighbours]), new Promise((late) => setTimeout(late, PATIENCE))]);
 
-  hud.ready(saved !== null, () => controls.start(), () => loop.restart());
+  hud.ready(saved !== null, () => controls.start(), () => (stats.restarted(story.date), loop.restart()));
   menu.ready();
+  stats.loaded(saved !== null, performance.now() / 1000);
   for (const event of ["pointerdown", "keydown"]) addEventListener(event, () => void sound.start());
   // The rest of the world comes while he looks around.
   let peopled = false, armed = false;
@@ -244,8 +247,14 @@ async function boot(): Promise<void> {
   const travel = new Travel(stage, loop, player, hud);
   travel.onLeave = () => horde.calm();
   travel.carry = (at) => ride.bring(at);
-  travel.onArrive = () => (peak.arrive(), insist());
+  travel.onArrive = (name) => (peak.arrive(), insist(), stats.travelled(name, story.date));
   story.onArrive = insist;
+  story.onChoice = (heir) => stats.end(heir);
+  story.onShare = (plates, water) => stats.shared(plates, water, story.date);
+  story.onErrand = (id) => stats.errand(id, story.date);
+  story.onMove = (home, thrown) => stats.moved(home, thrown, story.date);
+  plight.onDeath = () => stats.died(story.date, stage.level.name);
+  ride.onMount = (vehicle) => stats.rode(vehicle, story.date);
   const map = new CityMap(stage, controls, travel, story); // map
   map.free = () => !story.bound && controls.playing && plight.free && !player.held && !loop.reading; // map
   loop.onWay = (way) => void (story.bound ? hud.say(story.stays, 3200) : way.passage ? map.free() && travel.go(way) : map.open(way)); // map: before, travel.go(way)
@@ -256,7 +265,7 @@ async function boot(): Promise<void> {
     if (id === "linterna") torch.take(0.1);
   };
   const skip = document.querySelector<HTMLButtonElement>("#skip")!;
-  skip.addEventListener("click", () => (story.skipPrologue(), controls.start()));
+  skip.addEventListener("click", () => (stats.skipped(), story.skipPrologue(), controls.start()));
   controls.onPlaying = (mode) => {
     skip.hidden = !story.prologue;
     hud.playing(mode);
@@ -267,6 +276,7 @@ async function boot(): Promise<void> {
     menu.show(!mode);
     status.show(mode !== null);
     if (mode) story.begin();
+    if (mode) stats.begin(saved !== null, story.date);
     sound.hush(!mode);
   };
   controls.onWait = () => hud.say(controls.playing ? "Haz clic para mirar con el ratón" : "Espera un segundo y vuelve a hacer clic");
@@ -326,6 +336,7 @@ async function boot(): Promise<void> {
     loop.update(dt);
     story.update(controls.playing ? dt : 0, real);
     status.update(controls.playing ? dt : 0);
+    stats.update(controls.playing ? real : 0, story.date);
     if (++heard % LISTEN === 0) {
       sound.surround(isDay23() ? "viento" : "plaza", player.shelter);
       sound.listen(camera);
@@ -431,5 +442,6 @@ declare global {
 
 boot().catch((error: unknown) => {
   console.error(error);
+  stats.failed();
   hud.fail();
 });

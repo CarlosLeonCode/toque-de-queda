@@ -109,6 +109,7 @@ export class Ride {
   private met = new Map<Infected, number>();
   private dry = false;
   private taught = false;
+  onMount: (vehicle: "moto" | "carro" | "bus") => void = () => {};
   /** Where he stood when he took it. */
   private readonly from = new THREE.Vector3();
 
@@ -422,6 +423,7 @@ export class Ride {
     this.become("up");
     // The door of a bus opens by itself, and he goes in once it is open.
     if (about && kind.step) this.time = -DOOR;
+    this.onMount(kind.step ? "bus" : kind.car ? "carro" : "moto");
   }
 
   /** The door that he uses opens or shuts by itself, while no clip has his hand on it. */
