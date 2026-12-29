@@ -1,0 +1,322 @@
+/* What he holds before his eyes: the world goes on, dimmed, behind it. */
+#riddle {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: 1fr auto auto auto 1fr;
+  justify-items: center;
+  gap: clamp(8px, 1.6vh, 20px);
+  padding: 4vh 5vw;
+  background: radial-gradient(ellipse at center, rgb(10 11 15 / 0.62), rgb(10 11 15 / 0.9));
+  --unit: clamp(9px, min(1.05vw, 1.75vh), 22px);
+}
+#riddle h2 {
+  grid-row: 1;
+  align-self: end;
+  margin: 0;
+  padding: 0.3em 0.9em 0.22em;
+  background: var(--red);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.7em) 100%, 0 100%);
+  color: var(--ink);
+  font: calc(1.9 * var(--unit)) / 1.1 var(--big);
+}
+#riddle .face {
+  grid-row: 2;
+}
+#riddle .said {
+  grid-row: 3;
+  min-height: 1.4em;
+  margin: 0;
+  font: calc(1.5 * var(--unit)) / 1.35 var(--type);
+}
+#riddle .help {
+  grid-row: 4;
+  margin: 0;
+  color: var(--soft);
+  font: calc(1.12 * var(--unit)) / 1.2 var(--small);
+}
+#riddle button {
+  background: #2a2e37;
+  color: var(--paper);
+}
+#riddle button:hover {
+  background: #3a404c;
+}
+
+/* Papers. */
+#riddle .paper {
+  width: min(calc(46 * var(--unit)), 86vw);
+  padding: calc(2.6 * var(--unit)) calc(3 * var(--unit)) calc(2.8 * var(--unit));
+  background: #f4ecd6;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.55);
+  color: #22336b;
+  font: 700 calc(2 * var(--unit)) / 1.32 "Bradley Hand", "Segoe Print", "Ink Free", "Noteworthy", "Comic Sans MS", cursive;
+  rotate: -0.8deg;
+}
+#riddle .paper.ruled {
+  padding-left: calc(6 * var(--unit));
+  background: linear-gradient(to right, transparent calc(4.4 * var(--unit)), rgb(196 62 52 / 0.5) calc(4.4 * var(--unit)) calc(4.4 * var(--unit) + 2px), transparent calc(4.4 * var(--unit) + 2px)), #f4ecd6;
+}
+#riddle .paper b {
+  display: block;
+  color: #a33327;
+}
+#riddle .paper p {
+  margin: 0.55em 0 0;
+}
+#riddle .paper i {
+  display: block;
+  margin-top: 0.8em;
+  font-style: normal;
+  text-align: right;
+}
+#riddle .paper.print {
+  width: min(calc(36 * var(--unit)), 86vw);
+  border-top: calc(1.4 * var(--unit)) solid var(--red);
+  color: var(--ink);
+  font: 600 calc(1.7 * var(--unit)) / 1.35 var(--type);
+  text-align: center;
+  rotate: 0.6deg;
+}
+#riddle .paper.print b {
+  color: var(--ink);
+  font: calc(1.6 * var(--unit)) / 1.2 var(--small);
+}
+#riddle .paper.print p:nth-of-type(1) {
+  font: calc(4 * var(--unit)) / 1.05 var(--big);
+}
+#riddle .paper.photo {
+  width: min(calc(34 * var(--unit)), 80vw);
+  padding: calc(1.6 * var(--unit));
+  padding-bottom: calc(1.8 * var(--unit));
+  text-align: center;
+}
+#riddle .paper.photo b {
+  display: none;
+}
+#riddle .paper.photo p {
+  margin: 0;
+}
+#riddle .portrait {
+  margin-bottom: calc(1.1 * var(--unit));
+}
+#riddle svg {
+  display: block;
+  width: 100%;
+}
+
+/* The mailboxes. */
+#riddle .boxes {
+  display: grid;
+  grid-template-columns: repeat(4, calc(9.4 * var(--unit)));
+  gap: calc(0.35 * var(--unit));
+  padding: calc(1.2 * var(--unit));
+  background: #5c646e;
+}
+#riddle .boxes button {
+  padding: calc(0.62 * var(--unit)) 0 calc(0.46 * var(--unit));
+  background: #a9b1b8;
+  color: var(--ink);
+  font: calc(1.35 * var(--unit)) / 1.1 var(--big);
+}
+#riddle .boxes button:hover {
+  background: #c6cdd2;
+}
+#riddle .boxes button.ours {
+  background: #e2b84a;
+}
+#riddle .boxes button.tried {
+  background: #7b838c;
+  color: rgb(20 22 27 / 0.55);
+}
+#riddle .boxes button:focus {
+  outline: none;
+  background: var(--red);
+  color: var(--ink);
+}
+#riddle .boxes button.right {
+  background: var(--paper);
+}
+
+/* The fuse box. */
+#riddle .fuses {
+  display: grid;
+  grid-template-columns: auto calc(21 * var(--unit));
+  gap: calc(1.4 * var(--unit)) calc(2.4 * var(--unit));
+  align-items: center;
+  padding: calc(2.2 * var(--unit));
+  background: #59616b;
+  clip-path: var(--shape);
+}
+#riddle .sockets {
+  display: flex;
+  gap: calc(1.2 * var(--unit));
+}
+#riddle .socket {
+  display: grid;
+  justify-items: center;
+  gap: calc(0.9 * var(--unit));
+  width: calc(8.6 * var(--unit));
+  padding: calc(1 * var(--unit)) 0;
+  background: #333941;
+  font: calc(1.3 * var(--unit)) / 1.1 var(--small);
+}
+#riddle .socket.at {
+  box-shadow: inset 0 0 0 calc(0.28 * var(--unit)) var(--red);
+}
+#riddle .socket b {
+  font-weight: 400;
+}
+#riddle .socket i {
+  display: grid;
+  place-items: center;
+  width: calc(5 * var(--unit));
+  height: calc(12 * var(--unit));
+  background: radial-gradient(ellipse at center, #0d0f13 40%, #1b1f25 72%);
+  color: var(--ink);
+  font: normal calc(1.9 * var(--unit)) / 1 var(--big);
+}
+#riddle .socket i.fuse {
+  height: calc(10.4 * var(--unit));
+  margin: calc(0.8 * var(--unit)) 0;
+  border: solid #cfd4d8;
+  border-width: calc(1.7 * var(--unit)) 0;
+}
+#riddle .socket i.a10 {
+  width: calc(2.6 * var(--unit));
+  background: #e0674d;
+  font-size: calc(1.6 * var(--unit));
+}
+#riddle .socket i.a20 {
+  width: calc(4 * var(--unit));
+  background: #e6bd4b;
+}
+#riddle .socket i.a30 {
+  width: calc(5.6 * var(--unit));
+  background: #6fae78;
+}
+#riddle .fuses .label {
+  padding: calc(1.2 * var(--unit)) calc(1.4 * var(--unit)) calc(1.5 * var(--unit));
+  background: linear-gradient(to bottom, #efe5cc 54%, #6b5138 68%, #1a1512 82%);
+  color: var(--ink);
+  font: calc(1.4 * var(--unit)) / 1.5 var(--small);
+  rotate: 1deg;
+}
+#riddle .fuses .label p {
+  margin: 0.35em 0;
+}
+#riddle .fuses .burnt {
+  color: #1a1512;
+}
+#riddle .fuses .lever {
+  grid-column: 1 / -1;
+  justify-self: center;
+  background: var(--red);
+  color: var(--ink);
+  font-size: calc(1.6 * var(--unit));
+}
+
+/* The cuckoo clock. */
+#riddle .clock {
+  display: flex;
+  align-items: center;
+  gap: calc(3 * var(--unit));
+}
+#riddle .dial {
+  width: calc(31 * var(--unit));
+}
+#riddle .dial .wood {
+  fill: #5b3521;
+}
+#riddle .dial .plate {
+  fill: #efe5cc;
+}
+#riddle .dial text {
+  fill: #3a2417;
+  font: 17px var(--big);
+  text-anchor: middle;
+}
+#riddle .dial .hand,
+#riddle .dial circle {
+  fill: #a33327;
+}
+#riddle .clock .beside {
+  display: grid;
+  gap: calc(1.2 * var(--unit));
+  width: calc(22 * var(--unit));
+}
+#riddle .scrap {
+  padding: calc(1.2 * var(--unit)) calc(1.5 * var(--unit));
+  background: #f4ecd6;
+  color: #22336b;
+  font: 700 calc(1.8 * var(--unit)) / 1.3 "Bradley Hand", "Segoe Print", "Ink Free", "Noteworthy", "Comic Sans MS", cursive;
+  rotate: 1.2deg;
+}
+#riddle .scrap p {
+  margin: 0;
+}
+#riddle .turns {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  text-align: center;
+  font: calc(1.5 * var(--unit)) / 1.1 var(--small);
+}
+#riddle .turns button {
+  width: 2.2em;
+  padding: 0.35em 0;
+  font: calc(1.8 * var(--unit)) / 1 var(--type);
+}
+
+/* The padlock. */
+#riddle .lock {
+  display: grid;
+  justify-items: center;
+}
+#riddle .shackle {
+  width: calc(17 * var(--unit));
+  height: calc(9 * var(--unit));
+  border: calc(2 * var(--unit)) solid #b9c0c6;
+  border-bottom: 0;
+  border-radius: calc(8 * var(--unit)) calc(8 * var(--unit)) 0 0;
+}
+#riddle .wheels {
+  display: flex;
+  gap: calc(0.7 * var(--unit));
+  padding: calc(1.6 * var(--unit)) calc(2 * var(--unit));
+  background: linear-gradient(to bottom, #d9ae4c, #a87a2a);
+  clip-path: var(--shape);
+}
+#riddle .wheel {
+  display: grid;
+  width: calc(5.6 * var(--unit));
+  background: #22252c;
+}
+#riddle .wheel b {
+  padding: 0.16em 0 0.06em;
+  color: var(--paper);
+  font: calc(4.6 * var(--unit)) / 1 var(--big);
+  text-align: center;
+}
+#riddle .wheel.at b {
+  background: var(--red);
+  color: var(--ink);
+}
+#riddle .wheel button {
+  padding: 0.3em 0;
+  background: transparent;
+  color: var(--soft);
+  font: calc(1.2 * var(--unit)) / 1.2 var(--type);
+}
+#riddle .wheel button:hover {
+  color: var(--paper);
+}
+@media (max-width: 760px) {
+  #riddle .clock,
+  #riddle .fuses {
+    display: grid;
+    grid-template-columns: auto;
+    justify-items: center;
+  }
+}

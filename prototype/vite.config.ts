@@ -1,0 +1,45 @@
+import { readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { gzipSync } from "node:zlib";
+import { defineConfig, type Plugin } from "vite";
+
+/** Of the four recordings of Bogotá the game plays one; the others are for the test map. */
+const UNUSED = ["muestra", "sonido/chapinero.mp3", "sonido/voces.mp3", "sonido/flores.mp3"];
+
+/** The credits and licences that go beside the game, and where the project keeps them. */
+const TEXTS = {
+  "CREDITOS.txt": "CREDITS.md",
+  "LICENCIA.txt": "LICENCIA.md",
+  "LICENCIA-codigo.txt": "licencias/PolyForm-Noncommercial-1.0.0.md",
+  "LICENCIA-arte.txt": "licencias/CC-BY-NC-SA-4.0.txt",
+  "LICENCIA-three.txt": "prototype/node_modules/three/LICENSE",
+};
+
+/** The mark in front tells the browser that it is UTF-8 when the host does not. */
+const text = (path: string): string => `\uFEFF${readFileSync(resolve(import.meta.dirname, "..", path), "utf8")}`;
+
+/** What is only for the published game: nothing of the test map, levels and models
+ *  compressed (src/files.ts opens them), and the credits and licences beside it. */
+function publish(): Plugin {
+  let out = "";
+  return {
+    name: "publish",
+    configResolved: (config) => void (out = resolve(config.root, config.build.outDir)),
+    configureServer: ({ middlewares }) => {
+      for (const [name, path] of Object.entries(TEXTS)) middlewares.use(`/${name}`, (_, answer) => void answer.setHeader("content-type", "text/plain; charset=utf-8").end(text(path)));
+    },
+    closeBundle() {
+      for (const name of UNUSED) rmSync(join(out, name), { recursive: true, force: true });
+      for (const folder of ["level", "models"]) {
+        for (const name of readdirSync(join(out, folder))) {
+          const path = join(out, folder, name);
+          writeFileSync(`${path}.pack`, gzipSync(readFileSync(path), { level: 9 }));
+          rmSync(path);
+        }
+      }
+      for (const [name, path] of Object.entries(TEXTS)) writeFileSync(join(out, name), text(path));
+    },
+  };
+}
+
+export default defineConfig({ base: "./", plugins: [publish()], build: { chunkSizeWarningLimit: 1600 } });

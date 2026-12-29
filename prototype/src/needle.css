@@ -1,0 +1,24 @@
+/* The needle of the tank: a small mark in the corner, only while he rides. */
+#petrol {
+  right: calc(1.7 * var(--hud));
+  bottom: calc(4.6 * var(--hud));
+  width: 64px;
+  color: var(--paper);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+#petrol.on {
+  opacity: 0.9;
+}
+#petrol svg {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.75));
+}
+#petrol line {
+  transition: transform 0.8s;
+  transform-origin: 32px 32px;
+}
+#petrol.low line {
+  stroke: var(--taxi);
+}

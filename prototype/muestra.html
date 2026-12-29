@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Toque de queda · mapa de prueba</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      body { overflow: hidden; background: #a9cde6; font: 500 15px/1.4 system-ui, sans-serif; color: #1d2329; }
+      canvas { display: block; width: 100vw; height: 100vh; }
+      nav { position: fixed; top: 14px; left: 14px; right: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+      button { font: inherit; padding: 8px 14px; border: 0; border-radius: 8px; background: #fff; color: inherit; cursor: pointer; }
+      button:hover, button:focus-visible { background: #ffd23f; outline: none; }
+      #dot { position: fixed; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px #0006; pointer-events: none; }
+      #prompt { position: fixed; left: 50%; top: 56%; transform: translateX(-50%); padding: 6px 14px; border-radius: 8px; background: #1d2329; color: #fff; pointer-events: none; }
+      #prompt[hidden] { display: none; }
+      #help.small { opacity: 0.45; font-size: 12px; }
+      #sound { position: fixed; right: 14px; bottom: 14px; max-width: 46vw; padding: 8px 14px; border: 0; border-radius: 8px; background: #1d2329d9; color: #fff; font-size: 13px; text-align: right; }
+      #help { max-width: 50vw; position: fixed; left: 14px; bottom: 14px; padding: 8px 14px; border-radius: 8px; background: #ffffffd9; }
+    </style>
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <i id="dot"></i>
+    <p id="prompt" hidden></p>
+    <nav id="sections"></nav>
+    <p id="help">Cargando…</p>
+    <p id="sound">Clic en el mapa para activar el sonido</p>
+    <script type="module" src="/src/muestra.ts"></script>
+  </body>
+</html>

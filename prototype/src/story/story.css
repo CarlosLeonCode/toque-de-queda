@@ -1,0 +1,198 @@
+/* The note on J: a sheet from a school notebook, written by hand. */
+#note,
+#need span {
+  font-family: "Bradley Hand", "Segoe Print", "Ink Free", "Noteworthy", "Comic Sans MS", cursive;
+}
+#note {
+  position: fixed;
+  top: 26px;
+  right: 30px;
+  width: min(330px, 72vw);
+  zoom: 0.84;
+  padding: 20px 24px 26px 46px;
+  color: #22336b;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 32px;
+  background:
+    linear-gradient(to right, transparent 33px, rgb(196 62 52 / 0.55) 33px 35px, transparent 35px),
+    repeating-linear-gradient(to bottom, transparent 0 30px, rgb(70 110 170 / 0.28) 30px 32px) 0 19px,
+    #f4ecd6;
+  box-shadow: 0 10px 26px rgb(0 0 0 / 0.45);
+  /* Torn off along its top edge. */
+  clip-path: polygon(0 5px, 4% 1px, 9% 6px, 15% 2px, 22% 5px, 29% 0, 36% 5px, 44% 2px, 51% 6px, 58% 1px, 66% 5px, 73% 2px, 81% 6px, 88% 1px, 95% 5px, 100% 2px, 100% 100%, 0 100%);
+  transform: translate(24px, -18px) rotate(5deg);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.22s ease-out, opacity 0.18s, visibility 0s 0.22s;
+}
+#note.on {
+  transform: rotate(1.6deg);
+  opacity: 1;
+  visibility: visible;
+  transition: transform 0.22s ease-out, opacity 0.18s;
+}
+#note b {
+  display: block;
+  color: #a33327;
+}
+#note ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#note li.done span {
+  opacity: 0.55;
+  text-decoration: line-through 2.5px;
+}
+/* What comes in for a moment when the need changes. */
+#need {
+  top: 28px;
+  right: 0;
+  max-width: calc(50vw - 15 * var(--hud));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 26px 8px 14px;
+  background: #f4ecd6;
+  box-shadow: 0 5px 16px rgb(0 0 0 / 0.4);
+  color: #22336b;
+  font-size: 18px;
+  font-weight: 700;
+  text-shadow: none;
+  transform: translateX(105%) rotate(-0.8deg);
+  visibility: hidden;
+  transition: transform 0.35s ease-in, visibility 0s 0.35s;
+}
+#need.on {
+  transform: translateX(10px) rotate(-0.8deg);
+  visibility: visible;
+  transition: transform 0.35s ease-out;
+}
+#need kbd {
+  color: #22336b;
+  font: 15px/1.2 var(--big);
+  color: var(--ink);
+}
+
+/* Sharing the food: the same as the backpack. */
+#plates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 60px;
+  padding-top: 30px;
+}
+#plates header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 34px;
+  margin-bottom: 8px;
+}
+#plates header span,
+#plates .help {
+  color: var(--soft);
+  font: clamp(13px, 1vw, 19px)/1.2 var(--small);
+}
+#plates .slot:disabled {
+  background: rgb(243 234 214 / 0.09);
+}
+#plates .slot.gone i {
+  opacity: 0.25;
+}
+#plates .cloth {
+  display: flex;
+  gap: 14px;
+  height: calc(2 * var(--slot) + 6px);
+}
+.plate {
+  --dish: calc(1.42 * var(--slot));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(1.62 * var(--slot));
+  padding: 4px 0 2px;
+  background: transparent;
+  color: var(--paper);
+}
+.plate:hover {
+  background: rgb(243 234 214 / 0.08);
+}
+.plate:focus,
+.plate:focus-visible {
+  outline: none;
+  background: linear-gradient(160deg, #ec6a4b, #a93521);
+  clip-path: var(--shape);
+}
+/* Enamel with a blue rim, like the one at her door. */
+.plate span {
+  display: grid;
+  place-content: center;
+  width: var(--dish);
+  height: var(--dish);
+  border-radius: 50%;
+  background: radial-gradient(circle, #dfe3dc 0 53%, #c3cac6 54% 56%, #eef0e9 57% 63%, #2f6fa3 64% 70%, transparent 71%);
+}
+.plate i {
+  width: calc(0.95 * var(--slot));
+  height: calc(0.95 * var(--slot));
+  background: var(--icons) no-repeat;
+  background-size: var(--icons-size);
+}
+.plate em {
+  font: clamp(17px, 1.4vw, 28px)/1.3 var(--big);
+}
+.plate.glass {
+  width: calc(1.2 * var(--slot));
+}
+.plate.glass span {
+  width: calc(1.05 * var(--slot));
+  border-radius: 8px;
+  background: rgb(243 234 214 / 0.08);
+}
+.plate.had {
+  cursor: default;
+}
+.plate.had span {
+  opacity: 0.42;
+}
+#plates footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 24px;
+  min-height: 34px;
+  margin-top: 4px;
+  padding-top: 10px;
+}
+#plates footer p {
+  margin: 0;
+}
+#plates .about {
+  min-width: 22ch;
+  font: clamp(17px, 1.4vw, 28px)/1.2 var(--big);
+  text-align: right;
+}
+#plates .serve {
+  padding: 0.35em 1.3em 0.28em 0.9em;
+  background: var(--taxi);
+  color: var(--ink);
+  font: clamp(20px, 1.7vw, 34px)/1.1 var(--big);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.5em) 100%, 0 100%);
+}
+#plates .serve:hover {
+  background: #ee6b4d;
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  #note,
+  #note.on,
+  #need,
+  #need.on {
+    transition: none;
+  }
+}

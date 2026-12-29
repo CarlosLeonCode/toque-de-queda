@@ -1,0 +1,384 @@
+/* The start screen, and the pause: then the game itself is behind it. */
+#cover {
+  --edge: clamp(26px, 5.4vw, 130px);
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 3vh var(--edge) 11vh;
+  overflow: hidden;
+  transition: opacity 0.35s;
+}
+#cover::before,
+#cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+/* The street behind, as if somebody breathed while he looks at it. */
+#cover::before {
+  background: url("/portada.webp") center / cover var(--ink);
+  transform-origin: 68% 60%;
+  animation: breathe 26s ease-in-out infinite alternate;
+}
+#cover::after {
+  z-index: -1;
+  background:
+    linear-gradient(to top, rgb(14 16 21 / 0.85), transparent 26%),
+    linear-gradient(100deg, rgb(14 16 21 / 0.97) 12%, rgb(14 16 21 / 0.86) 30%, rgb(14 16 21 / 0.3) 47%, transparent 60%);
+}
+@keyframes breathe {
+  to {
+    transform: scale(1.055);
+  }
+}
+#cover.begun::before {
+  display: none;
+}
+#cover.begun::after {
+  background: linear-gradient(100deg, rgb(14 16 21 / 0.97) 14%, rgb(14 16 21 / 0.88) 36%, rgb(14 16 21 / 0.55) 60%, rgb(14 16 21 / 0.42));
+}
+#cover.reading::after {
+  background: linear-gradient(100deg, rgb(14 16 21 / 0.97) 30%, rgb(14 16 21 / 0.9) 70%, rgb(14 16 21 / 0.7));
+}
+#cover.gone {
+  opacity: 0;
+  pointer-events: none;
+}
+#cover.gone::before {
+  animation: none;
+}
+#cover:not(.gone) ~ #petrol,
+#cover:not(.gone) ~ #need,
+#cover:not(.gone) ~ #note {
+  visibility: hidden;
+}
+/* The title: the hour in its first O, and the order below it on a red board. */
+#brand {
+  flex: none;
+  font-size: clamp(64px, 11vw, 270px);
+}
+#brand h1 {
+  margin: 0;
+  font: 1em/0.78 var(--big);
+  transform: rotate(-2deg);
+  transform-origin: left;
+}
+#brand span {
+  display: block;
+  width: max-content;
+}
+#brand svg {
+  height: 0.7em;
+  margin: 0 0.046em 0 0.02em;
+  vertical-align: baseline;
+}
+#brand svg path + g,
+#brand g path {
+  fill: var(--red);
+}
+#brand .minute {
+  transform-origin: 35px 35px;
+  animation: tick 60s steps(60) infinite;
+}
+@keyframes tick {
+  to {
+    transform: rotate(360deg);
+  }
+}
+#brand span + span {
+  margin-top: 0.1em;
+  padding: 0.05em 0.24em 0 0.09em;
+  background: var(--red);
+  color: var(--ink);
+  font-size: 0.7em;
+  line-height: 1.02;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.16em) 100%, 0 100%);
+}
+#cover.reading #brand {
+  display: none;
+}
+#choices,
+#sure,
+.page {
+  margin-top: clamp(20px, 5.4vh, 80px);
+}
+#choices,
+#sure {
+  display: grid;
+  justify-items: start;
+}
+/* One line of a menu. A red board shoots in from the side behind the chosen one. */
+#choices button,
+#sure button,
+#cover .back,
+#options button,
+#options label {
+  position: relative;
+  isolation: isolate;
+  padding: 0.24em 1.3em 0.16em 0;
+  background: none;
+  color: rgb(243 234 214 / 0.78);
+  font: clamp(25px, 2.75vw, 62px)/1.12 var(--big);
+  text-align: left;
+  transition: transform 0.13s ease-out, color 0.08s;
+}
+#choices button::before,
+#sure button::before,
+#cover .back::before,
+#options button::before,
+#options label::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 calc(-1 * var(--edge) - 40px);
+  z-index: -1;
+  background: var(--red);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.55em) 100%, 0 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.13s ease-out;
+}
+#choices button:focus,
+#sure button:focus,
+#cover .back:focus,
+#options button:focus,
+#options label:focus-within {
+  outline: none;
+  color: var(--ink);
+  transform: translateX(0.42em);
+}
+#choices button:focus::before,
+#sure button:focus::before,
+#cover .back:focus::before,
+#options button:focus::before,
+#options label:focus-within::before {
+  transform: none;
+}
+#cover #go {
+  font-size: clamp(33px, 3.8vw, 86px);
+  color: var(--paper);
+}
+#cover #go:focus {
+  color: var(--ink);
+}
+#go b {
+  font-weight: 400;
+}
+#go small {
+  margin-left: 0.7em;
+  font: 0.44em var(--small);
+  vertical-align: 0.24em;
+}
+#go small:empty {
+  display: none;
+}
+#cover.loading #go {
+  color: var(--soft);
+}
+#bar {
+  display: block;
+  width: clamp(230px, 24vw, 560px);
+  height: 0.3em;
+  margin-top: 0.12em;
+  background: rgb(243 234 214 / 0.18);
+  mask: repeating-linear-gradient(110deg, #000 0 0.24em, transparent 0.24em 0.32em);
+}
+#bar i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--red);
+}
+#cover:not(.loading) #bar {
+  display: none;
+}
+#sure p {
+  max-width: 24em;
+  margin: 0 0 14px;
+  font-size: clamp(18px, 1.5vw, 32px);
+}
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: min(1240px, 88vw);
+  max-height: 86vh;
+  min-height: 0;
+  margin: 0 0 0 calc(-1 * var(--edge));
+  padding: 4px 30px 4px var(--edge);
+  overflow: hidden auto;
+  scrollbar-width: none;
+}
+.page h2 {
+  margin: 0 0 0.34em;
+  font: clamp(44px, 5.6vw, 128px)/0.85 var(--big);
+}
+.page h2::after {
+  content: "";
+  display: block;
+  width: 1.5em;
+  height: 0.09em;
+  margin-top: 0.12em;
+  background: var(--red);
+  transform: skewX(-24deg);
+}
+.page h3 {
+  margin: 0.7em 0 0.2em;
+  color: var(--rose);
+  font: clamp(17px, 1.45vw, 30px)/1.1 var(--big);
+}
+.page p {
+  margin: 0 0 0.35em;
+  max-width: 66ch;
+  font-size: clamp(15.5px, 1.2vw, 25px);
+}
+.page a {
+  color: inherit;
+}
+#cover .back {
+  flex: none;
+  margin-top: 0.7em;
+}
+/* What is chosen in a line stands at its right end. */
+#options {
+  gap: 0.1em;
+}
+#options label,
+#options button[role="switch"] {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  width: min(100%, 25em);
+  font-size: clamp(21px, 2vw, 45px);
+}
+#options label span,
+#options button span {
+  flex: 1;
+}
+#options output,
+#options button[role="switch"] i {
+  width: 3.1em;
+  font-style: normal;
+  text-align: right;
+}
+#options button[role="switch"] i::before {
+  content: "‹ ";
+  opacity: 0.5;
+}
+#options button[role="switch"] i::after {
+  content: "No ›";
+}
+#options button[aria-checked="true"] i::after {
+  content: "Sí ›";
+}
+#options input {
+  flex: none;
+  width: 8.4em;
+  height: 0.8em;
+  margin: 0;
+  appearance: none;
+  background: linear-gradient(to right, currentcolor calc(100% * var(--share, 0)), rgb(243 234 214 / 0.2) 0);
+  color: inherit;
+  font-size: 1em;
+  cursor: pointer;
+  mask: repeating-linear-gradient(108deg, #000 0 0.3em, transparent 0.3em 0.42em);
+}
+#options label:focus-within input {
+  background: linear-gradient(to right, var(--ink) calc(100% * var(--share, 0)), rgb(20 22 27 / 0.28) 0);
+}
+#options input:focus-visible {
+  outline: none;
+}
+#options input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+  height: 1px;
+}
+#options input::-moz-range-thumb {
+  width: 1px;
+  height: 1px;
+  border: 0;
+  background: none;
+}
+#keys .groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 0 5vw;
+  width: 100%;
+}
+#keys h3 {
+  margin: 0.55em 0 0.3em;
+}
+#keys dl {
+  margin: 0;
+  font: clamp(15px, 1.2vw, 26px)/1.2 var(--small);
+}
+#keys dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 0.3em 0.5em 0.3em 0.6em;
+}
+#keys dl div:nth-child(odd) {
+  background: linear-gradient(to right, rgb(243 234 214 / 0.09), rgb(243 234 214 / 0.03));
+}
+#keys dd {
+  margin: 0;
+  color: var(--soft);
+  white-space: nowrap;
+}
+#keys kbd + kbd {
+  margin-left: 5px;
+}
+#version,
+#legend {
+  position: absolute;
+  bottom: 3.6vh;
+  margin: 0;
+  font: clamp(13px, 1.02vw, 22px)/1.4 var(--small);
+}
+#version {
+  left: var(--edge);
+  opacity: 0.45;
+}
+#legend {
+  right: var(--edge);
+  display: flex;
+  align-items: center;
+  gap: 1.7em;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.9);
+}
+#legend kbd {
+  margin-right: 0.35em;
+}
+#legend button {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-shadow: inherit;
+}
+#legend button:hover {
+  color: var(--rose);
+}
+#cover:not(.reading) .esc {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  #cover,
+  #cover button,
+  #cover label,
+  #cover button::before,
+  #cover label::before {
+    transition: none;
+  }
+  #cover::before,
+  #brand .minute {
+    animation: none;
+  }
+}

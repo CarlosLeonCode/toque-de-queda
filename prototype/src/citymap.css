@@ -1,0 +1,179 @@
+#citymap {
+  position: fixed;
+  inset: 0;
+  z-index: 4; /* under the cover of a trip */
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+  background: #1d2128;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.16s, visibility 0s 0.16s;
+  user-select: none;
+}
+#citymap.on {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.16s;
+}
+/* The cover needs this long to hide it. */
+#citymap.leaving {
+  transition: opacity 0s 0.5s, visibility 0s 0.5s;
+  pointer-events: none;
+}
+#citymap svg {
+  grid-area: 2 / 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: visible;
+}
+#citymap header,
+#citymap footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 14px clamp(16px, 3vw, 40px);
+}
+#citymap header {
+  grid-area: 1 / 1;
+  justify-content: space-between;
+}
+#citymap h2 {
+  margin: 0;
+  font: clamp(40px, 4.8vw, 110px)/0.9 var(--big);
+}
+#citymap footer {
+  grid-area: 3 / 1;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  min-height: 92px;
+  border-top: 3px solid var(--red);
+  background: var(--panel);
+}
+#citymap footer div {
+  flex: 1 1 340px;
+}
+#citymap h3 {
+  margin: 0;
+  font: clamp(26px, 2.5vw, 56px)/1 var(--big);
+}
+#citymap footer p {
+  margin: 2px 0 0;
+  color: var(--soft);
+  font-size: 16px;
+}
+#citymap .go {
+  padding: 0.3em 1.3em 0.24em 0.9em;
+  font-size: clamp(24px, 2.2vw, 48px);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.5em) 100%, 0 100%);
+}
+#citymap .go kbd {
+  margin-left: 0.4em;
+  font-size: 0.7em;
+  vertical-align: 0.12em;
+}
+#citymap .why {
+  font: clamp(20px, 1.8vw, 40px)/1.1 var(--big);
+  color: rgb(243 234 214 / 0.7);
+}
+#citymap small {
+  font: clamp(14px, 1.05vw, 22px)/1.4 var(--small);
+  color: rgb(243 234 214 / 0.72);
+}
+#citymap text {
+  font-family: var(--small);
+  fill: var(--paper);
+}
+#citymap .streets text {
+  font-size: 20px;
+  fill: rgb(243 234 214 / 0.66);
+}
+#citymap .streets .big {
+  font-size: 25px;
+  fill: var(--paper);
+}
+#citymap .north {
+  font-family: var(--big) !important;
+  font-size: 26px;
+}
+.place {
+  cursor: pointer;
+  outline: none;
+}
+.place .near {
+  fill: transparent;
+}
+.place:hover .near {
+  fill: rgb(243 234 214 / 0.07);
+}
+.place.chosen .near {
+  fill: rgb(22 24 29 / 0.78);
+  stroke: var(--taxi);
+  stroke-width: 5;
+}
+.place .ground {
+  fill: #3a4049;
+}
+.road .label {
+  font-size: 23px;
+  stroke: #1d2128;
+  stroke-width: 6;
+  paint-order: stroke;
+}
+.place .name {
+  font-family: var(--big) !important;
+  font-size: 30px;
+  stroke: #16181d;
+  stroke-width: 6;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.place .state {
+  font-size: 21px;
+  stroke: #16181d;
+  stroke-width: 5;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.place:not([data-state="here"], [data-state="open"]) .drawing {
+  filter: grayscale(0.75) brightness(0.55);
+}
+#citymap .place:not([data-state="here"], [data-state="open"]) text {
+  fill: rgb(243 234 214 / 0.66);
+}
+.place .pin {
+  display: none;
+}
+.place[data-state="here"] .pin {
+  display: inline;
+  fill: var(--taxi);
+}
+.place .pin text {
+  font-family: var(--big) !important;
+  font-size: 24px;
+  fill: var(--ink) !important;
+}
+.place .pin g {
+  animation: pin 1.1s ease-in-out infinite alternate;
+}
+@keyframes pin {
+  to {
+    transform: translateY(-7px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #citymap,
+  #citymap.on {
+    transition: none;
+  }
+  .place .pin g {
+    animation: none;
+  }
+}
+#citymap h2 small {
+  margin-left: 0.6em;
+  color: var(--red);
+  font: 0.46em var(--big);
+  vertical-align: 0.1em;
+}

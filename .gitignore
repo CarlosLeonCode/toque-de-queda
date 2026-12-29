@@ -1,0 +1,20 @@
+node_modules/
+prototype/dist/
+.DS_Store
+__pycache__/
+.atl/
+*.log
+.vite/
+.env*
+
+# Not for others to see: paths of the author's computer, pictures by other people, old trials.
+archivo/
+concept/*
+!concept/style-09-blender.png
+design/referencias/
+art/previews/
+calle26-plano.png
+
+# They keep the name of who saved them. art/src makes them again.
+*.blend
+*.blend1

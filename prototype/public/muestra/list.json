@@ -1,0 +1,292 @@
+[
+ {
+  "title": "Objetos",
+  "models": [
+   {
+    "file": "armas.glb?1798429426",
+    "label": "",
+    "split": true
+   },
+   {
+    "file": "tienda_parodias.glb?1798420039",
+    "label": "",
+    "split": true
+   },
+   {
+    "file": "objetos.glb?1798420036",
+    "label": "",
+    "split": true
+   },
+   {
+    "file": "colombianos.glb?1798420037",
+    "label": "",
+    "split": true
+   },
+   {
+    "file": "comida.glb?1798412397",
+    "label": "",
+    "split": true
+   }
+  ]
+ },
+ {
+  "title": "Gente",
+  "models": [
+   {
+    "file": "ropa.glb?1798420863",
+    "label": "El papá con la ropa",
+    "wear": true
+   },
+   {
+    "file": "padre.glb?1798438167",
+    "label": "El papá"
+   },
+   {
+    "file": "lucia.glb?1798421088",
+    "label": "Lucía"
+   },
+   {
+    "file": "dona_rosa.glb?1798410761",
+    "label": "Doña Rosa",
+    "clips": "vecinos_clips.glb?1798410830"
+   },
+   {
+    "file": "don_hernando.glb?1798410820",
+    "label": "Don Hernando",
+    "clips": "vecinos_clips.glb?1798410830"
+   },
+   {
+    "file": "don_alvaro.glb?1798410821",
+    "label": "Don Álvaro",
+    "clips": "vecinos_clips.glb?1798410830"
+   },
+   {
+    "file": "vecino_camiseta.glb?1798410822",
+    "label": "El de la camiseta",
+    "clips": "vecinos_clips.glb?1798410830"
+   },
+   {
+    "file": "vecina_cartera.glb?1798410822",
+    "label": "La señora de la cartera",
+    "clips": "vecinos_clips.glb?1798410830"
+   },
+   {
+    "file": "domiciliario.glb?1798410823",
+    "label": "Domiciliario",
+    "clips": "vecinos_clips.glb?1798410830"
+   },
+   {
+    "file": "peaton_a.glb?1798410824",
+    "label": "Peatón",
+    "clips": "vecinos_clips.glb?1798410830"
+   },
+   {
+    "file": "peaton_b.glb?1798410824",
+    "label": "Peatona",
+    "clips": "vecinos_clips.glb?1798410830"
+   },
+   {
+    "file": "peaton_c.glb?1798410824",
+    "label": "Peatón",
+    "clips": "vecinos_clips.glb?1798410830"
+   },
+   {
+    "file": "perro.glb?1798410758",
+    "label": "El perro"
+   },
+   {
+    "file": "infectado_ruana.glb?1798427095",
+    "label": "Señor de las arepas",
+    "clips": "infectados_clips.glb?1798427096"
+   },
+   {
+    "file": "infectado_hincha.glb?1798427095",
+    "label": "Infectado de amarillo",
+    "clips": "infectados_clips.glb?1798427096"
+   },
+   {
+    "file": "infectado_senora.glb?1798427095",
+    "label": "Infectada",
+    "clips": "infectados_clips.glb?1798427096"
+   }
+  ]
+ },
+ {
+  "title": "Vehículos",
+  "models": [
+   {
+    "file": "taxi.glb?1798409438",
+    "label": "Taxi"
+   },
+   {
+    "file": "moto_ns.glb?1798419922",
+    "label": "Pulsera 200"
+   },
+   {
+    "file": "moto.glb?1798409453",
+    "label": "Moto"
+   },
+   {
+    "file": "moto_negra.glb?1798409453",
+    "label": "Moto negra"
+   },
+   {
+    "file": "moto_domicilios.glb?1798409453",
+    "label": "Moto de domicilios"
+   },
+   {
+    "file": "casco.glb?1798408962",
+    "label": "Casco"
+   },
+   {
+    "file": "bicicleta.glb?1798408962",
+    "label": "Bicicleta"
+   },
+   {
+    "file": "sedan.glb?1798409427",
+    "label": "Sedán"
+   },
+   {
+    "file": "compacto.glb?1798409456",
+    "label": "Compacto"
+   },
+   {
+    "file": "camioneta.glb?1798409428",
+    "label": "Camioneta"
+   },
+   {
+    "file": "buseta_azul.glb?1798409597",
+    "label": "Buseta azul, Día 23"
+   },
+   {
+    "file": "buseta_azul_centro.glb?1798409598",
+    "label": "Buseta azul, Día 0"
+   },
+   {
+    "file": "bus_azul.glb?1798409543",
+    "label": "Bus azul, Día 23"
+   },
+   {
+    "file": "bus_azul_centro.glb?1798409544",
+    "label": "Bus azul, Día 0"
+   },
+   {
+    "file": "bus_articulado.glb?1798337774",
+    "label": "Bus rojo"
+   }
+  ]
+ },
+ {
+  "title": "Calle y negocios",
+  "models": [
+   {
+    "file": "carrito_arepas.glb?1798337774",
+    "label": "Carrito de arepas"
+   },
+   {
+    "file": "carrito_dulces.glb?1798413206",
+    "label": "",
+    "split": true,
+    "floor": true
+   },
+   {
+    "file": "paradero.glb?1798413207",
+    "label": "Paradero"
+   },
+   {
+    "file": "callejero.glb?1798413207",
+    "label": "",
+    "split": true,
+    "floor": true
+   },
+   {
+    "file": "tienda.glb?1798420073",
+    "label": "",
+    "split": true,
+    "floor": true
+   },
+   {
+    "file": "calle.glb?1798337775",
+    "label": "",
+    "split": true,
+    "floor": true
+   }
+  ]
+ },
+ {
+  "title": "Casas",
+  "models": [
+   {
+    "file": "casa_candelaria_abierta.glb?1798417919",
+    "label": "Casa azul",
+    "home": true,
+    "rooms": true
+   },
+   {
+    "file": "casa_terracota_abierta.glb?1798417113",
+    "label": "Tienda",
+    "home": true,
+    "rooms": true
+   },
+   {
+    "file": "casa_blanca_abierta.glb?1798417118",
+    "label": "Casa blanca",
+    "home": true,
+    "rooms": true
+   },
+   {
+    "file": "casa_verde_abierta.glb?1798412963",
+    "label": "Panadería",
+    "home": true,
+    "rooms": true
+   },
+   {
+    "file": "casa_ocre_abierta.glb?1798413341",
+    "label": "Casa ocre",
+    "home": true,
+    "rooms": true
+   },
+   {
+    "file": "casa_candelaria_b_abierta.glb?1798417946",
+    "label": "Casa azul, la otra",
+    "home": true,
+    "rooms": true
+   }
+  ]
+ },
+ {
+  "title": "La torre",
+  "models": [
+   {
+    "file": "torre_fachada.glb?1798415794",
+    "label": "Fachada",
+    "tower": true
+   },
+   {
+    "file": "torre.glb?1798415793",
+    "label": "Interior",
+    "tower": true
+   },
+   {
+    "file": "apartamento.glb?1798417991",
+    "label": "Apartamento 502",
+    "tower": true
+   },
+   {
+    "file": "apto_501.glb?1798417008",
+    "label": "Apartamento 501",
+    "tower": true
+   },
+   {
+    "file": "apto_503.glb?1798417991",
+    "label": "Apartamento 503",
+    "tower": true
+   },
+   {
+    "file": "monserrate.glb?1798337776",
+    "label": "Monserrate",
+    "far": true
+   }
+  ]
+ }
+]

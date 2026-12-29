@@ -1,0 +1,42 @@
+#travel {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-content: center;
+  gap: 14px;
+  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s;
+}
+#travel.on {
+  opacity: 1;
+}
+#travel h2 {
+  margin: 0;
+  font: clamp(54px, 7.4vw, 170px)/0.86 var(--big);
+}
+#travel i {
+  height: clamp(8px, 0.8vw, 18px);
+  background: rgb(243 234 214 / 0.18);
+  overflow: hidden;
+  mask: repeating-linear-gradient(110deg, #000 0 14px, transparent 14px 19px);
+}
+#travel i::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--taxi);
+  transform: scaleX(var(--share, 0));
+  transform-origin: left;
+}
+/* There: the same line as under the title of the game. */
+#travel i.done::after {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  #travel {
+    transition: none;
+  }
+}

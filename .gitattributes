@@ -1,0 +1,10 @@
+* text=auto
+*.bin binary
+*.glb binary
+*.mp3 binary
+*.webp binary
+*.woff binary
+
+# Made by the scripts of art/src and prototype/tools: nobody reads their changes line by line.
+prototype/public/level/** linguist-generated -diff
+prototype/public/muestra/** linguist-generated -diff
