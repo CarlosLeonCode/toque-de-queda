@@ -15,11 +15,20 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" as="image" href="/portada.webp" />
+    <link rel="preload" as="image" href="/landing/inicio.webp" />
     <link rel="stylesheet" href="/src/landing/landing.css" />
   </head>
   <body>
+    <nav class="top" aria-label="Secciones">
+      <a href="#historia">La historia</a>
+      <a href="#tu-dia">Un día</a>
+      <a href="#bogota">Bogotá</a>
+      <a href="#morral">El morral</a>
+      <a href="#antes">Antes de empezar</a>
+      <a class="play" href="/game">Jugar</a>
+    </nav>
     <header class="hero">
+      <img src="/landing/inicio.webp" width="1470" height="1080" alt="El papá camina por la carrera Séptima con un grupo de infectados detrás" fetchpriority="high" />
       <h1 aria-label="Toque de queda">
         <span aria-hidden="true">T<svg viewBox="0 0 70 70"><path fill="currentColor" fill-rule="evenodd" d="M20 0h30l20 20v30L50 70H20L0 50V20zm5 12L12 25v20l13 13h20l13-13V25L45 12z"/><path class="hand" d="M37.500 32v7H19l-3-3.500 3-3.500z"/><path class="hand minute" d="M31.500 38V19l3.500-4 3.500 4v19z"/></svg>que</span>
         <span aria-hidden="true">de queda</span>
@@ -34,7 +43,7 @@
     </header>
 
     <main>
-      <section class="intro">
+      <section class="intro" id="historia" aria-label="La historia">
         <p>Eres un papá en La Candelaria. Afuera, la ciudad está infectada. Cada día sales a buscar comida y vuelves a la casa a repartirla.</p>
         <p>Lo más difícil no está en la calle. Detrás de una puerta está Lucía, tu hija, y nadie puede saber lo que le pasa.</p>
       </section>

@@ -35,6 +35,8 @@ function publish(): Plugin {
       middlewares.use((asked, answer, next) => {
         const { pathname, searchParams, search } = new URL(asked.url ?? "/", "http://localhost");
         const old = pathname === "/dev" ? "?dev" : pathname === "/" && searchParams.has("dev") ? search : null;
+        // As Netlify does: without it /game/ would show the other page.
+        if (pathname === "/game/") return void answer.writeHead(302, { location: `/game${search}` }).end();
         if (old === null) return next();
         answer.writeHead(302, { location: `/game${old}` }).end();
       });

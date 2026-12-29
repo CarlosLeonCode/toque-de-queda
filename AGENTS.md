@@ -60,7 +60,7 @@ Un padre intenta proteger a su familia, que son su esposa, su hija Lucía y su p
 npm --prefix prototype run dev
 ```
 
-- Página de presentación: http://localhost:5173/ (`prototype/index.html` y `prototype/src/landing/`; sus imágenes y el tráiler liviano, en `prototype/public/landing/`). No cuenta los finales ni menciona Monserrate, que es un mapa oculto. En teléfonos ofrece enviar el enlace, porque ahí el juego no funciona
+- Página de presentación: http://localhost:5173/ (`prototype/index.html` y `prototype/src/landing/`; sus imágenes y el tráiler liviano, en `prototype/public/landing/`). No cuenta los finales ni menciona Monserrate, que es un mapa oculto. **No usa la portada del juego:** con la misma imagen, el autor la confundió con el menú. En teléfonos ofrece enviar el enlace, porque ahí el juego no funciona
 - Juego: http://localhost:5173/game (`prototype/game.html`)
 - Mapa de prueba, con todos los modelos: http://localhost:5173/muestra.html
 - Modo de prueba, para saltar a cualquier día o zona: http://localhost:5173/game?dev (ver `GUIA-DE-PRUEBAS.md`; el código está en `prototype/src/dev.ts` y no sale en la versión publicada). Con **G** se vuela sobre el mapa con una cámara libre (`freecam.ts`)
