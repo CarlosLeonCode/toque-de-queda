@@ -467,6 +467,13 @@ const CENTRO: Placed[] = [
   ["centro-piso-1", "sedante", -913.36, 4.493, 67.27, 0.22],
   ["centro-piso-2", "fosforos", -916.61, 4.495, 65.75, -0.00],
   ["centro-piso-3", "arroz", -915.61, 4.735, 63.76, 0.13],
+  ["centro-compraventa-5", "revolver", -939.50, 1.130, 22.15, 0.18],
+  ["centro-compraventa-6", "balas_revolver", -937.70, 1.130, 22.18, 0.05],
+  ["centro-puesto-3", "martillo", -920.55, 0.915, -17.45, 0.12],
+  ["centro-libreria-4", "cuchillo", -1023.40, 0.930, 9.85, -0.10],
+  ["centro-septima-3", "balas_pistola", -893.60, 0.975, 36.35, 0.22],
+  ["centro-piso-4", "escopeta_doble", -914.30, 4.493, 66.85, 0.35],
+  ["centro-piso-5", "cartuchos", -915.10, 4.495, 66.20, -0.12],
 ];
 
 /** San Victorino, the Décima and Carrera 9: a chemist, backpacks, tools, a kitchen, a passage, a flat. */

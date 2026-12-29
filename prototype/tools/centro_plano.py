@@ -352,8 +352,49 @@ def far_city():
     """Plain towers at their real height, further than one can walk."""
     import centro
     part, rng = kit.Part(), random.Random(3)
+    placed = []
     for n, (x, z, wide, deep, storeys) in enumerate((
         (158, -30 - 175, 24, 18, 17), (196, -196, 22, 22, 21), (232, -160, 26, 18, 13), (92, -190, 18, 18, 14), (70, -168, 20, 16, 11), (212, -20, 26, 22, 6), (214, 24, 22, 18, 4), (182, 36, 20, 26, 5), (172, 76, 24, 20, 4), (240, 60, 26, 18, 5),
         (196, 62, 18, 14, 9), (160, 52, 14, 18, 5), (98.5, 128, 20, 20, 12), (126, 110, 24, 18, 16), (72, 112, 24, 16, 13), (150, 118, 22, 18, 8))):
         centro.far_tower(part, x, z, wide * deep, storeys, n, (("cover", "cream", "stone_lt", "slab_c", "kerb")[n % 5], ("cover_dk", "cream_dk", "stone", "stone_dk", "slab_a")[n % 5], "seat_dk"))
+        placed.append((x, z, 0.5 * math.hypot(wide, deep)))
     part.finish("far_towers")
+    # Dense 360-degree Bogotá skyline ring in `far_roofs` (unbaked, excluded from walk.bin).
+    sky = kit.Part()
+    walls = ("cover", "cream", "stone_lt", "slab_c", "kerb", "cover_dk", "stone")
+    caps = ("stone_dk", "cover_dk", "cream_dk")
+    def clear_c(cx, cz, w, d):
+        pad = max(w, d) * 0.65
+        return not (-55 - pad < cx < 165 + pad and -125 - pad < cz < 110 + pad)
+    def fits_c(cx, cz, w, d, gap=5.0):
+        rad = 0.5 * math.hypot(w, d)
+        return all(math.hypot(cx - ox, cz - oz) >= rad + or_ + gap for ox, oz, or_ in placed)
+    for k in range(105):
+        w, d = rng.uniform(14, 26), rng.uniform(11, 20)
+        h = rng.choice((14, 18, 24, 30, 38, 48, 60))
+        for attempt in range(8):
+            a = math.tau * k / 105 + rng.uniform(-.035, .035) + attempt * 0.025
+            r = rng.uniform(165, 290)
+            cx, cz = 55 + r * math.cos(a), -5 + r * math.sin(a)
+            if clear_c(cx, cz, w, d) and fits_c(cx, cz, w, d, 5.0):
+                placed.append((cx, cz, 0.5 * math.hypot(w, d)))
+                turn = Matrix.Rotation(a + rng.choice((0, math.pi / 2)), 3, "Z")
+                sky.box((w, d, h), (cx, cz, h / 2 - 1.9), rng.choice(walls), turn=turn)
+                if h >= 24:
+                    sky.box((w * 0.56, d * 0.56, 2.6), (cx, cz, h + 1.3 - 1.9), rng.choice(caps), turn=turn)
+                break
+    for k in range(95):
+        w, d = rng.uniform(18, 32), rng.uniform(14, 24)
+        h = rng.choice((16, 22, 30, 42, 56, 72))
+        for attempt in range(8):
+            a = math.tau * k / 95 + rng.uniform(-.035, .035) + attempt * 0.025
+            r = rng.uniform(295, 480)
+            cx, cz = 55 + r * math.cos(a), -5 + r * math.sin(a)
+            if fits_c(cx, cz, w, d, 6.0):
+                placed.append((cx, cz, 0.5 * math.hypot(w, d)))
+                turn = Matrix.Rotation(a + rng.uniform(-.08, .08), 3, "Z")
+                sky.box((w, d, h), (cx, cz, h / 2 - 1.9), rng.choice(walls), turn=turn)
+                if h >= 28:
+                    sky.box((w * 0.56, d * 0.56, 2.6), (cx, cz, h + 1.3 - 1.9), rng.choice(caps), turn=turn)
+                break
+    sky.finish("far_roofs")

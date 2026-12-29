@@ -177,7 +177,50 @@ FAR = (
 def far_city():
     import centro
     import kit
+    import math, random
+    from mathutils import Matrix
     part = kit.Part()
+    placed = []
     for n, (x, z, wide, deep, storeys) in enumerate(FAR):
         centro.far_tower(part, x, z, wide * deep, storeys, n + 40, (("cover", "cream", "stone_lt", "slab_c", "kerb")[n % 5], ("cover_dk", "cream_dk", "stone", "stone_dk", "slab_a")[n % 5], "seat_dk"))
+        placed.append((x, z, 0.5 * math.hypot(wide, deep)))
     part.finish("far_towers")
+    # Dense 360-degree Bogotá skyline ring in `far_roofs` (unbaked, excluded from walk.bin).
+    rng, sky = random.Random(11), kit.Part()
+    walls = ("cover", "cream", "stone_lt", "slab_c", "kerb", "cover_dk", "stone")
+    caps = ("stone_dk", "cover_dk", "cream_dk")
+    def clear_o(cx, cz, w, d):
+        pad = max(w, d) * 0.65
+        return not (-180 - pad < cx < 20 + pad and -85 - pad < cz < 130 + pad)
+    def fits_o(cx, cz, w, d, gap=5.0):
+        rad = 0.5 * math.hypot(w, d)
+        return all(math.hypot(cx - ox, cz - oz) >= rad + or_ + gap for ox, oz, or_ in placed)
+    for k in range(110):
+        w, d = rng.uniform(14, 26), rng.uniform(11, 20)
+        h = rng.choice((12, 16, 22, 28, 36, 46, 58))
+        for attempt in range(8):
+            a = math.tau * k / 110 + rng.uniform(-.035, .035) + attempt * 0.025
+            r = rng.uniform(150, 270)
+            cx, cz = -80 + r * math.cos(a), 20 + r * math.sin(a)
+            if clear_o(cx, cz, w, d) and fits_o(cx, cz, w, d, 5.0):
+                placed.append((cx, cz, 0.5 * math.hypot(w, d)))
+                turn = Matrix.Rotation(a + rng.choice((0, math.pi / 2)), 3, "Z")
+                sky.box((w, d, h), (cx, cz, h / 2 - 1.9), rng.choice(walls), turn=turn)
+                if h >= 22:
+                    sky.box((w * 0.56, d * 0.56, 2.5), (cx, cz, h + 1.25 - 1.9), rng.choice(caps), turn=turn)
+                break
+    for k in range(100):
+        w, d = rng.uniform(18, 32), rng.uniform(14, 24)
+        h = rng.choice((15, 22, 30, 42, 54, 68))
+        for attempt in range(8):
+            a = math.tau * k / 100 + rng.uniform(-.035, .035) + attempt * 0.025
+            r = rng.uniform(275, 460)
+            cx, cz = -80 + r * math.cos(a), 20 + r * math.sin(a)
+            if fits_o(cx, cz, w, d, 6.0):
+                placed.append((cx, cz, 0.5 * math.hypot(w, d)))
+                turn = Matrix.Rotation(a + rng.uniform(-.08, .08), 3, "Z")
+                sky.box((w, d, h), (cx, cz, h / 2 - 1.9), rng.choice(walls), turn=turn)
+                if h >= 28:
+                    sky.box((w * 0.56, d * 0.56, 2.5), (cx, cz, h + 1.25 - 1.9), rng.choice(caps), turn=turn)
+                break
+    sky.finish("far_roofs")

@@ -15,30 +15,30 @@ DOORS = [
 ]
 # name: spot (x, z, height of the floor), what to do, what he says. The spots are marks of the level.
 REMARKS = {
-    "mira_tablero": (5, -34.6, K, 2.6, 1.6, "Mirar el tablero", "Todo cancelado. Menos uno: la 34."),
-    "mira_lista": (-10.6, -67.6, K, 1.5, .8, "Leer la lista", "Los tachados no volvieron a la fila."),
-    "mira_dibujos": (-29.4, -74.8, K, 1.3, .8, "Mirar los dibujos", "Un avión, una casa, un perro. Alguien esperó aquí con sus hijos."),
-    "mira_radio": (33, -78.6, K, 1.0, .6, "Oír la radio", "«...pista libre hasta que amanezca. Repito: no hay otro vuelo.»"),
-    "mira_registro": (28.75, -77.2, K, 1.6, .9, "Leer el registro", "Siete vuelos. Dos ya no contestan."),
-    "mira_cama": (29.4, -72.0, K, .4, .7, "Mirar la cama", "Tendida. Quien dormía aquí pensaba volver."),
-    "mira_turnos": (34.9, -62.5, K, 1.6, .9, "Leer los turnos", "Diez nombres. Ocho tachados."),
-    "mira_comida": (31.85, -66.9, K, .85, .35, "Leer el papel", "Comida para dos. Para un día más."),
-    "mira_ambulancia": (2.6, -3.0, 0, .8, .7, "Mirar la camilla", "La bajaron con prisa. Nadie la volvió a subir."),
-    "mira_mostrador": (29.0, -102.6, K, 1.2, .7, "Leer la planilla", "«Sobran sillas. Faltan los que no pasaron el control.»"),
+    "mira_tablero": (5, -34.6, K, 2.6, 1.6, "Mirar el tablero", "Todo cancelado en Bogotá. Menos uno: puerta 34."),
+    "mira_lista": (-10.6, -67.6, K, 1.5, .8, "Leer la lista", "Los nombres tachados no volvieron a la fila de embarque."),
+    "mira_dibujos": (-29.4, -74.8, K, 1.3, .8, "Mirar los dibujos", "Un avión, una casa, un perro. Alguien esperó aquí días con sus hijos."),
+    "mira_radio": (33, -78.6, K, 1.0, .6, "Oír la radio", "«… pista libre hasta que amanezca. Repito: este es el último vuelo.»"),
+    "mira_registro": (28.75, -77.2, K, 1.6, .9, "Leer el registro", "Siete vuelos en la semana. Los dos últimos ya no contestan."),
+    "mira_cama": (29.4, -72.0, K, .4, .7, "Mirar la cama", "Bien tendida. Quien dormía aquí todavía pensaba volver."),
+    "mira_turnos": (34.9, -62.5, K, 1.6, .9, "Leer los turnos", "Diez nombres en la hoja. Ocho están tachados."),
+    "mira_comida": (31.85, -66.9, K, .85, .35, "Leer el papel", "Comida para dos. Alcanza para un día más."),
+    "mira_ambulancia": (2.6, -3.0, 0, .8, .7, "Mirar la camilla", "La bajaron de afán. Nadie se quedó a volverla a subir."),
+    "mira_mostrador": (29.0, -102.6, K, 1.2, .7, "Leer la planilla", "«Sobran sillas. Faltan los que no pasaron el control de síntomas.»"),
     "mira_puestos": (-12.8, -138.6, APRON, .8, .7, "Leer la hoja", "«Un puesto por persona sana. Sin excepciones.»"),
 }
 TOP, DESK = K + 1.065, K + 1.12
 LOOT = [
-    ("drogueria-sedante", "sedante", 52.4, TOP, -46.4, .4), ("drogueria-vendas", "vendas", 48.4, 1.53, -40.9, 1.2), ("drogueria-alcohol", "alcohol", 48.4, 1.53, -47.9, .2),
-    ("cafe-ponque", "ponque", 52.1, K + 1.06, -31.4, .3), ("cafe-cafe", "cafe", 47.8, K + 1.07, -28.4, .9), ("cafe-agua", "agua", 47.5, K + 1.07, -33.6, 0),
-    ("sala-pilas", "pilas", 8.9, DESK, -60.0, .5), ("sala-cinta", "cinta", 21.2, DESK, -60.0, 1.1), ("sala-chaqueta", "chaqueta", 2, K + .46, -23.0, .3),
-    ("control-vendas", "vendas", -15.6, K + .77, -65.3, .2), ("control-alcohol", "alcohol", -15.6, K + .77, -69.9, .8),
+    ("drogueria-sedante", "sedante", 52.4, TOP, -46.4, .4), ("drogueria-vendas", "vendas", 48.4, 1.53, -40.9, 1.2), ("drogueria-alcohol", "alcohol", 48.4, 1.53, -47.9, .2), ("drogueria-agua", "agua", 52.4, TOP, -45.6, .1), ("drogueria-vendas-2", "vendas", 52.4, TOP, -47.2, .7),
+    ("cafe-ponque", "ponque", 52.1, K + 1.06, -31.4, .3), ("cafe-cafe", "cafe", 47.8, K + 1.07, -28.4, .9), ("cafe-agua", "agua", 47.5, K + 1.07, -33.6, 0), ("cafe-arepas", "arepas", 52.1, K + 1.06, -32.2, .5), ("cafe-botella", "botella", 47.8, K + 1.07, -29.2, .2),
+    ("sala-pilas", "pilas", 8.9, DESK, -60.0, .5), ("sala-cinta", "cinta", 21.2, DESK, -60.0, 1.1), ("sala-chaqueta", "chaqueta", 2, K + .46, -23.0, .3), ("sala-revolver", "revolver", 9.6, DESK, -60.0, 1.5), ("sala-balas-rev", "balas_revolver", 10.2, DESK, -60.0, .3), ("sala-botella", "botella", 20.5, DESK, -60.0, .6),
+    ("control-vendas", "vendas", -15.6, K + .77, -65.3, .2), ("control-alcohol", "alcohol", -15.6, K + .77, -69.9, .8), ("control-pistola", "pistola", -15.6, K + .77, -66.1, 1.2), ("control-balas-1", "balas_pistola", -15.6, K + .77, -66.8, .4), ("control-balas-2", "balas_pistola", -15.6, K + .77, -69.1, .9),
     ("ambulancia-sedante", "sedante", -.35, .98, -4.15, .4), ("ambulancia-vendas", "vendas", -1.0, .98, -4.05, 1.2),
-    ("bandas-morral", "morral_chico", 11.6, K + .64, -64.4, .6), ("bandas-tenis", "tenis", 20.6, K + .64, -64.3, .3), ("bandas-tubo", "tubo", 25.2, K + .03, -75.4, .7),
-    ("personal-chocolate", "chocolate", 32.62, K + .75, -66.95, .2), ("personal-malta", "malta", 32.72, K + .75, -67.25, .1), ("personal-linterna", "linterna", 33.02, K + .75, -67.1, 1.4),
-    ("radio-pilas", "pilas", 36.6, K + .75, -73.6, .3), ("radio-portatil", "radio_portatil", 36.6, K + .75, -74.4, 1.57),
-    ("espera-agua", "agua", -28.9, K + .08, -98.6, .4), ("espera-atun", "atun", 9.9, K + .03, -97.4, .9),
-    ("pista-vendas", "vendas", -12.8, APRON + .77, -138.2, .5), ("pista-fosforos", "fosforos", -12.8, APRON + .77, -139.1, 1.0),
+    ("bandas-morral", "morral_chico", 11.6, K + .64, -64.4, .6), ("bandas-tenis", "tenis", 20.6, K + .64, -64.3, .3), ("bandas-tubo", "tubo", 25.2, K + .03, -75.4, .7), ("bandas-machete", "machete", 12.6, K + .64, -64.4, 1.4), ("bandas-botella", "botella", 19.6, K + .64, -64.3, .2), ("bandas-lata", "lata_vacia", 24.5, K + .03, -75.4, .4),
+    ("personal-chocolate", "chocolate", 32.62, K + .75, -66.95, .2), ("personal-malta", "malta", 32.72, K + .75, -67.25, .1), ("personal-linterna", "linterna", 33.02, K + .75, -67.1, 1.4), ("personal-bolillo", "bolillo", 33.4, K + .75, -67.0, .9), ("personal-cinta", "cinta", 32.1, K + .75, -67.1, .3),
+    ("radio-pilas", "pilas", 36.6, K + .75, -73.6, .3), ("radio-portatil", "radio_portatil", 36.6, K + .75, -74.4, 1.57), ("radio-escopeta", "escopeta_celador", 36.6, K + .75, -73.0, 1.57), ("radio-cartuchos", "cartuchos", 36.6, K + .75, -75.0, .4),
+    ("espera-agua", "agua", -28.9, K + .08, -98.6, .4), ("espera-atun", "atun", 9.9, K + .03, -97.4, .9), ("espera-escopeta", "escopeta_doble", -28.0, K + .08, -98.6, 1.2), ("espera-cartuchos", "cartuchos", -27.2, K + .08, -98.6, .5), ("espera-atun-2", "atun", 10.7, K + .03, -97.4, .2),
+    ("pista-vendas", "vendas", -12.8, APRON + .77, -138.2, .5), ("pista-fosforos", "fosforos", -12.8, APRON + .77, -139.1, 1.0), ("pista-balas", "balas_pistola", -12.8, APRON + .77, -137.4, .3), ("pista-cartuchos", "cartuchos", -12.8, APRON + .77, -139.8, .7), ("pista-botella", "botella", -12.0, APRON + .03, -138.6, .4),
 ]
 
 

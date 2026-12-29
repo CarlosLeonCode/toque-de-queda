@@ -819,7 +819,7 @@ def aircraft(livery="estado", open_=True, seed=1):
             k = (j + 1) % count
             if open_ and STATIONS[i][0] == 4.6 and TURNS[j] in (-9, 10, 29):
                 continue
-            part.face([rings[i][j], rings[i + 1][j], rings[i + 1][k], rings[i][k]][::-1], tint(i, j))
+            part.face([rings[i][j], rings[i + 1][j], rings[i + 1][k], rings[i][k]], tint(i, j))
     part.face(rings[0], back_)
     part.face(rings[-1][::-1], "column_dk")
     for side in (1, -1):                                        # windows, outlines of doors, the name
@@ -850,11 +850,12 @@ def aircraft(livery="estado", open_=True, seed=1):
         rings_ = [[V((side * x, l + c * u, z + t * v)) for u, v in foil] for x, l, c, t, z in sections]
         part.loft(rings_, "roof_b", colors=lambda i, j: ("roof", "roof", "roof_b", "roof_b", "roof_b", "roof_dk")[j])
         part.loft([[V((side * x, l + c * u, z + .16 * v)) for u, v in ((0, -.5), (0, .5), (1, .5), (1, -.5))] for x, l, c, z in ((16.6, 21.35, 1.5, MID + .05), (17.0, 22.2, .7, MID + 1.75))], tail)
-        y0, z0 = 12.6, 1.62                                     # the engine
-        part.lathe([(.90, .0), (1.10, .25), (1.18, 1.1), (1.08, 2.7), (.78, 3.6)], 14, (side * 5.75, y0, z0), "white", "Y", caps=(False, False), colors=("chrome", tail, back_, back_))
-        part.lathe([(1.04, .30), (.98, .32), (.0, .33)], 14, (side * 5.75, y0, z0), "ink", "Y", caps=(False, False))
-        part.lathe([(.02, -.1), (.30, .30)], 10, (side * 5.75, y0 + .05, z0), "chrome", "Y")
-        part.lathe([(.62, 3.4), (.42, 4.3), (.05, 4.7)], 12, (side * 5.75, y0, z0), "column_dk", "Y")
+        y0, z0 = 12.6, 1.62                                     # the engine (flipped 180 deg so intake faces -Y nose)
+        flip_y = Matrix.Rotation(math.pi, 3, "Z")
+        part.lathe([(.90, .0), (1.10, .25), (1.18, 1.1), (1.08, 2.7), (.78, 3.6)], 14, (side * 5.75, y0, z0), "white", "Y", turn=flip_y, caps=(False, False), colors=("chrome", tail, back_, back_))
+        part.lathe([(1.04, .30), (.98, .32), (.0, .33)], 14, (side * 5.75, y0, z0), "ink", "Y", turn=flip_y, caps=(False, False))
+        part.lathe([(.02, -.1), (.30, .30)], 10, (side * 5.75, y0 + .05, z0), "chrome", "Y", turn=flip_y)
+        part.lathe([(.62, 3.4), (.42, 4.3), (.05, 4.7)], 12, (side * 5.75, y0, z0), "column_dk", "Y", turn=flip_y)
         part.box((.30, 3.4, .9), (side * 5.75, y0 + 3.0, z0 + 1.15), "roof_b", .05)
         part.loft([[V((side * x, l + c * u, z + (.26 if x < 3 else .12) * v)) for u, v in foil] for l, c, x, z in ((31.2, 3.3, .9, MID + .9), (33.9, 1.4, 6.2, MID + 1.35))], "roof", colors=lambda i, j: tail if j < 3 else "roof_b")
         for k in (0, 1):                                        # the main wheels
@@ -911,7 +912,7 @@ def cabin():
         for (t0, s0), (t1, s1) in zip(prof, prof[1:]):
             if a == 4.6 and t0 in (-9, 10, 29):
                 continue
-            part.face([spot(t0, s0, a), spot(t1, s1, a), spot(t1, s1, b), spot(t0, s0, b)][::-1], "white" if 10 <= t0 < 160 else "white_dk")
+            part.face([spot(t0, s0, a), spot(t1, s1, a), spot(t1, s1, b), spot(t0, s0, b)], "white" if 10 <= t0 < 160 else "white_dk")
     for l, face in ((y0, 1), (y1, -1)):                           # what closes it at both ends
         ring = [spot(t, s, l) for t, s in prof]
         part.face(ring if face < 0 else ring[::-1], "white_dk")
@@ -948,7 +949,7 @@ def cabin_light():
     part.box((.5, .5, .03), (0, 5.1, MID + 1.80), "lens", slot=GLOW)
     for side in (1, -1):                                          # and its windows, seen from the waiting room
         for n in range(12):
-            l, x = 6.5 + n * .533, side * (1.975 * math.cos(.21) + .018)
+            l, x = 6.5 + n * .533, side * (1.975 * math.cos(.21) + .028)
             ring = [V((x, l - .12, MID + .28)), V((x, l + .12, MID + .28)), V((x - side * .055, l + .12, MID + .62)), V((x - side * .055, l - .12, MID + .62))]
             part.face(ring if side > 0 else ring[::-1], "lens", GLOW)
     return part

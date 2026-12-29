@@ -75,8 +75,8 @@ def corridor(b):
     hang("pairs", None, 103.0, SOUTH)
     hang("bite", None, 65.8, SOUTH, 1.25)
     hang("pets", None, 88.6, SOUTH, 1.2)
-    b.look("lee_novena", 85.6, 102.4, y + 1.7, "Leer el cartel", "Fiebre, pierde el control, no conoce a los suyos.", .5)
-    b.look("lee_animales", 68.4, 102.4, y + 1.7, "Leer el cartel", "«No entre a la casa un animal herido.»", .5)
+    b.look("lee_novena", 85.6, 102.4, y + 1.7, "Leer el cartel", "Síntomas de la novena ola: fiebre, pérdida de control y ya no reconoce a los suyos.", .5)
+    b.look("lee_animales", 68.4, 102.4, y + 1.7, "Leer el cartel", "«No ingrese a su vivienda ningún animal herido.»", .5)
     for x, wall in ((56.2, NORTH), (98.4, NORTH), (60.6, SOUTH), (91.8, SOUTH)):
         hang("extinguisher", d.extinguisher, x, wall, .35)
     _hang(b, "clock", d.clock, 82.85, 96.8, EAST, y + 2.1)
@@ -95,7 +95,7 @@ def corridor(b):
     b.look("mira_evacuacion", 80.6, 104.6, y + 1.7, "Mirar el plano", "Hay otra salida, por el último laboratorio.", .55)
     _hang(b, "families", lambda: d.family_wall(2.4, 1.25, 1), 82.86, 99.4, EAST, y + 1.0)
     _hang(b, "goodbye", lambda: d.goodbye(1), 82.84, 99.4, EAST, y)
-    b.look("mira_familias", 82.6, 99.4, y + 1.6, "Mirar las hojas", "Todos buscan a alguien.", .8)
+    b.look("mira_familias", 82.6, 99.4, y + 1.6, "Mirar las hojas", "Fotos pegadas una encima de otra. Toda la ciudad busca a alguien.", .8)
     b.put("solid_cooler_0", None, 81.4, 101.4, 30, y)
     b.put("solid_pallet_left", lambda: i.pallet(3, 6), 76.6, 96.3, 4, y)
     b.put("paper_tag", lambda: d.label("LLEVAR", .42, .20, "yellow"), 76.6, 96.94, 0, y + .55)
@@ -152,7 +152,7 @@ def fittings(b):
     hang("words_exit", lambda: d.painted("SALIDA", .24, -1, "zocalo_blue"), 103.9, NORTH, 1.95)
     hang("words_exit_w", lambda: d.painted("SALIDA", .24, -1, "zocalo_blue"), 54.2, SOUTH, 1.95)
     hang("shifts", d.shifts, 48.6, SOUTH, 1.15)
-    b.look("lee_turnos", 48.6, 104.6, y + 1.65, "Leer los turnos", "Cada noche vino menos gente.", .6)
+    b.look("lee_turnos", 48.6, 104.6, y + 1.65, "Leer los turnos", "Cada noche llegó menos gente a recibir el turno.", .6)
     hang("washing", d.washing, 51.0, SOUTH, .95)
     b.put("solid_lockers", lambda: d.lockers(5, 0), 105.0, south, SOUTH, y)
     b.look("mira_casilleros", 105.0, 104.4, y + 1.3, "Mirar los casilleros", "Una lonchera, un abrigo, unos zapatos.", .8)
@@ -162,7 +162,7 @@ def fittings(b):
     b.put("solid_chairs_0", lambda: d.chair_pile(0), 47.55, 103.7, WEST, y)
     b.put("solid_chairs_1", lambda: d.chair_pile(3), 106.45, 103.3, EAST, y)
     b.put("solid_chairs_0", None, 77.0, 111.25, SOUTH, b.Y1)
-    b.look("mira_barricada", 47.7, 103.6, y + .9, "Mirar las sillas", "Las pusieron para que algo no entrara.", .7)
+    b.look("mira_barricada", 47.7, 103.6, y + .9, "Mirar las sillas", "Las apilaron de afán para impedir que algo entrara.", .7)
     b.put("solid_chair_down_0", lambda: d.chair_down(0), 58.7, 104.3, 60, y)
     b.put("solid_chair_down_1", lambda: d.chair_down(1), 91.6, 102.7, 200, y)
     b.put("solid_chair_down_0", None, 70.0, 104.2, 100, b.Y1)
@@ -264,7 +264,7 @@ def north_rooms(b):
         b.put("paper_vials_0", lambda: d.vials(0), x, z, turn, bench)
     b.put("paper_coats_0", lambda: d.coats(2, 0), 50.4, back, SOUTH, y)
     _hang(b, "cold_rule", lambda: d.poster("MUESTRAS", ("EL CALOR LAS DAÑA.", "CIERRE SIEMPRE BIEN."), 1.05, .8, "wall_blue_dk"), 55.6, back, SOUTH, y + 1.25)
-    b.look("mira_neveras", 57.9, 97.3, y + 1.2, "Mirar la nevera", "La dejaron abierta. No queda nada.", .55)
+    b.look("mira_neveras", 57.9, 97.3, y + 1.2, "Mirar la nevera", "Abierta y apagada. No quedó ni un frasco.", .55)
     b.zone.thing("in-muestras-alcohol", "alcohol", 56.4, 95.9, y + 1.3)
     # The pharmacy: the sedatives went first.
     _hang(b, "signature", lambda: d.poster("SEDANTES", ("SOLO CON DOS FIRMAS",), .95, .55, "zocalo_red"), 70.86, 97.6, EAST, y + 1.4)
@@ -287,7 +287,7 @@ def north_rooms(b):
     for x, z, turn in ((103.3, 97.6, 90), (103.5, 100.2, 80)):
         b.put("paper_vials_3", None, x, z, turn, bench)
     _hang(b, "white_cold", lambda: d.whiteboard(("NO ES LA OCTAVA", "EL CALOR LA MUEVE", "EL FRÍO LA DUERME"), 2.2, 1.1, ("red_light", "ink", "zocalo_blue"), 2, .14), 104.6, back, SOUTH, y + 1.2)
-    b.look("lee_frio", 104.6, 101.8, y + 1.7, "Leer el tablero", "«El frío la duerme.»", .7)
+    b.look("lee_frio", 104.6, 101.8, y + 1.7, "Leer el tablero", "«A baja temperatura la infección se duerme.»", .7)
     _hang(b, "pairs", None, 98.4, back, SOUTH, y + 1.15)
     b.put("paper_coats_suit", lambda: d.coats(2, 3, 1.4, "suit"), 106.88, 97.2, EAST, y)
     b.zone.thing("in-lab-2-vendas", "vendas", 104.4, 95.9, y + 1.3)
@@ -306,7 +306,7 @@ def boxes(seed=0, count=11):
 def south_rooms(b):
     y, front, table = b.Y0, 105.03, b.Y0 + .76
     bench = y + .92
-    b.look("mira_carpeta", 53.2, 106.4, y + .3, "Hojear una carpeta", "«La octava tardaba semanas. La Novena, tres días.»", .5)
+    b.look("mira_carpeta", 53.2, 106.4, y + .3, "Hojear una carpeta", "«La octava ola tardaba semanas. La novena, apenas tres días.»", .5)
     _hang(b, "spines", lambda: d.label("OCTAVA OLA", .80, .22, "wall_ochre"), 47.14, 108.4, WEST, y + 1.7)
     b.put("paper_spill_2", None, 58.6, 110.2, 10, y + .012)
     # The registry: how many came, and what they had with them.
@@ -325,7 +325,7 @@ def south_rooms(b):
     # The guards: a radio, their boots, a game on a crate.
     b.put("solid_table", None, 82.4, 105.75, 0, y)
     b.put("paper_radio", d.radio_set, 82.2, 105.72, SOUTH, table)
-    b.look("oye_radio", 82.2, 105.8, y + 1.0, "Escuchar la radio", "Solo queda ruido.", .5)
+    b.look("oye_radio", 82.2, 105.8, y + 1.0, "Escuchar la radio", "Solo estática. Nadie contesta desde el otro lado.", .5)
     _hang(b, "relief", lambda: d.whiteboard(("RELEVO", "LUNES: SÍ", "MARTES: SÍ", "MIÉRCOLES: NO LLEGÓ"), 1.7, 1.1, ("ink", "zocalo_green", "zocalo_green", "red_light"), 4, .12), 88.4, front, NORTH, y + 1.15)
     b.look("lee_relevo", 88.4, 105.2, y + 1.6, "Leer el tablero", "El relevo del miércoles no llegó.", .6)
     b.put("paper_helmets", lambda: d.coats(3, 2, 1.4, "army"), 90.86, 107.3, EAST, y)
@@ -337,12 +337,14 @@ def south_rooms(b):
     _hang(b, "bite", None, 82.4, front, NORTH, y + 1.3)
     b.put("paper_rations", d.rations, 82.9, 105.8, 0, table)
     b.zone.thing("in-guardia-atun", "atun", 82.95, 105.6, y + 1.1)
+    b.zone.thing("in-guardia-revolver", "revolver", 82.4, 105.6, y + 1.1, .9)
+    b.zone.thing("in-guardia-balas", "balas_revolver", 81.9, 105.6, y + 1.1, .1)
     for up, turn in ((0, 90), (.5, 84)):
         b.put("solid_chest", None, 79.8, 107.6, turn, y + up)
     b.put("solid_chest", None, 80.0, 108.9, 60, y)
     # The last laboratory: twelve tries, one dose.
     _hang(b, "white_trials", lambda: d.whiteboard(("PRUEBAS 1 A 10: NADA", "PRUEBA 11: CAMA 4 DESPERTÓ", "PRUEBA 12: QUEDA UNA DOSIS"), 2.7, 1.15, ("seat", "zocalo_green", "red_light"), 5, .15), 102.8, front, NORTH, y + 1.2)
-    b.look("lee_pruebas", 102.8, 105.2, y + 1.7, "Leer el tablero", "«Prueba 12: queda una dosis.»", .8)
+    b.look("lee_pruebas", 102.8, 105.2, y + 1.7, "Leer el tablero", "«Prueba 12: estable. Queda una sola dosis.»", .8)
     b.put("paper_coats_0", None, 95.4, front, NORTH, y)
     _hang(b, "bite", None, 91.14, 108.2, WEST, y + 1.25)
     for x, z, turn in ((93.0, 111.2, 176), (97.6, 108.4, 10), (99.0, 111.25, 184)):
@@ -378,7 +380,7 @@ def cold(b):
     b.put("paper_coats_suit", None, 69.34, 121.7, WEST, y)
     b.put("paper_coats_suits", lambda: d.coats(3, 5, 1.4, "suit"), 84.66, 124.6, EAST, y)
     _hang(b, "degrees", lambda: d.poster("GRADOS", ("LUNES: -70", "MARTES: -68", "JUEVES: -21", "VIERNES: +9"), .85, 1.15, "wall_blue_dk"), 78.2, 127.98, SOUTH, y + 1.1)
-    b.look("lee_grados", 78.2, 127.8, y + 1.6, "Leer la hoja", "Se fue la luz y se perdió el frío.", .5)
+    b.look("lee_grados", 78.2, 127.8, y + 1.6, "Leer la hoja", "Se cortó la luz y se perdió casi todo el lote en frío.", .5)
     _hang(b, "suit_rule", None, 74.0, 127.98, SOUTH, y + 1.15)
     for x, z, turn in ((72.2, 121.0, 12), (73.0, 121.3, -40)):
         b.put("solid_cooler_0", None, x, z, turn, y)
@@ -430,7 +432,7 @@ def above(b):
     b.put("solid_suitcase_director", lambda: b.suitcase(1), 65.6, 101.2, 30, y)
     # The meeting room: how it spread, from quarter to quarter.
     _hang(b, "city", d.city, 74.86, 107.9, EAST, y + 1.05)
-    b.look("mira_ciudad", 74.7, 107.9, y + 1.7, "Mirar el mapa", "Cada punto rojo es un barrio.", .8)
+    b.look("mira_ciudad", 74.7, 107.9, y + 1.7, "Mirar el mapa", "Un mapa de Bogotá. Cada punto rojo es un barrio cerrado.", .8)
     _hang(b, "cases", None, 71.6, 105.03, NORTH, y + 1.05)
     for n, (x, z) in enumerate(((64.9, 108.75), (66.6, 109.3), (68.4, 108.8), (69.4, 109.25))):
         b.put("paper_cup", cup, x, z, 60 * n, y + .75)

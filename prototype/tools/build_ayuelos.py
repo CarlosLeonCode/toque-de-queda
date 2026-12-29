@@ -976,6 +976,37 @@ def make():
     HERE.deliver(VEHICLES, PIECES)
 
 
+def horizon():
+    """Keep the eastern hills and ground, and replace the sparse default boxes with a
+    dense multi-colour Bogotá ring staying safely under the 16 MB budget."""
+    HERE.horizon()
+    old = bpy.data.objects.get("far_roofs")
+    if old:
+        bpy.data.objects.remove(old)
+    x0, z0, x1, z1 = HERE.ground.walk
+    middle = Vector(((x0 + x1) / 2, -(z0 + z1) / 2, 0))
+    rng, part = random.Random(17), kit.Part()
+    walls = ("brick", "brick_dk", "brick_b", "brick_c", "stone", "stone_lt", "wall_white_dk", "tile_d")
+    reach = max(x1 - x0, z1 - z0) / 2 + 52
+    placed = []
+    for k in range(125):
+        w, d = rng.uniform(14, 28), rng.uniform(11, 22)
+        h = rng.choice((11, 14, 18, 24, 30, 38, 48))
+        rad = 0.5 * math.hypot(w, d)
+        for attempt in range(8):
+            a = math.tau * k / 125 + rng.uniform(-.03, .03) + attempt * 0.025
+            far = rng.uniform(reach, reach + 150) if k % 2 == 0 else rng.uniform(reach + 150, reach + 275)
+            cx, cy = middle.x + far * math.cos(a), middle.y + far * math.sin(a)
+            if all(math.hypot(cx - ox, cy - oy) >= rad + or_ + 6.0 for ox, oy, or_ in placed):
+                placed.append((cx, cy, rad))
+                turn = Matrix.Rotation(a + rng.choice((0, math.pi / 2)), 3, "Z")
+                part.box((w, d, h), (cx, cy, h / 2 - 2), rng.choice(walls), turn=turn)
+                if h >= 28 and k % 2 == 0:
+                    part.box((w * 0.56, d * 0.56, 2.4), (cx, cy, h + 1.2 - 2), "stone_dk", turn=turn)
+                break
+    part.finish("far_roofs")
+
+
 if __name__ == "__main__":
     start = (-9.5, 0, -45.8, math.pi)
-    HERE.run(make, floors(), marks=dict(start=start, to_centro=(-9.5, 0, -48.2, 0), **DRIVEN, **refuge.MARKS, **shops.MARKS), views=VIEWS, plain=("flats", "mall", "bridge", "pavement", "works"))
+    HERE.run(make, floors(), marks=dict(start=start, to_centro=(-9.5, 0, -48.2, 0), **DRIVEN, **refuge.MARKS, **shops.MARKS), views=VIEWS, plain=("flats", "mall", "bridge", "pavement", "works"), horizon=horizon)

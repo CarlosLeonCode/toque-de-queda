@@ -225,10 +225,21 @@ def horizon(middle, way, roofs=(150, 250)):
         part.face([(q.x, q.y, -5), (p.x, p.y, -5), (p.x, p.y, h), (q.x, q.y, g)], "hill_b")
     part.finish("far_hills")
     part = kit.Part()
+    placed = []
     for k in range(64):
-        a, far = math.tau * k / 64 + rng.uniform(-.03, .03), rng.uniform(*roofs)
         wide, tall = rng.uniform(10, 24), rng.choice((9, 12, 15, 18, 24, 33))
-        part.box((wide, wide * .7, tall), (middle.x + far * math.cos(a), middle.y + far * math.sin(a), tall / 2 - 2), "tile_d", turn=Matrix.Rotation(a, 3, "Z"))
+        r = 0.5 * math.hypot(wide, wide * .7)
+        for attempt in range(8):
+            a = math.tau * k / 64 + rng.uniform(-.045, .045) + attempt * 0.03
+            far = rng.uniform(*roofs)
+            cx, cy = middle.x + far * math.cos(a), middle.y + far * math.sin(a)
+            if all(math.hypot(cx - ox, cy - oy) >= r + or_ + 6.0 for ox, oy, or_ in placed):
+                placed.append((cx, cy, r))
+                turn = Matrix.Rotation(a, 3, "Z")
+                part.box((wide, wide * .7, tall), (cx, cy, tall / 2 - 2), "tile_d", turn=turn)
+                if tall >= 18:
+                    part.box((wide * 0.56, wide * .7 * 0.56, 2.2), (cx, cy, tall + 1.1 - 2), "stone_dk", turn=turn)
+                break
     part.finish("far_roofs")
     earth = kit.Part()
     earth.face([(-500, -500, -1.9), (500, -500, -1.9), (500, 500, -1.9), (-500, 500, -1.9)], "asphalt")
@@ -913,11 +924,75 @@ def hills():
     part.box((16, 16, 14), c, "plate", turn=Matrix.Rotation(math.radians(26), 3, "Z"))
     part.box((5, 5, 22), c + Vector((0, 6, 4)), "plate", turn=Matrix.Rotation(math.radians(26), 3, "Z"))
     part.finish("far_hills")
+    # Dense Bogotá city rings surrounding the cemetery: inner collar close to the walls,
+    # mid-distance blocks filling the flat void, and taller Centro Internacional / Calle 26 towers.
+    # All stay inside `far_roofs` (unbaked, excluded from walk.bin) to keep cementerio.bin < 16 MB.
     rng = random.Random(2)
-    for k in range(90):                              # the city in between
-        a, far = math.tau * k / 90 + rng.uniform(-.03, .03), rng.uniform(290, 420)
-        wide, high = rng.uniform(12, 26), rng.choice((7, 9, 12, 15, 18, 24, 36)) * (1.25 if -40 < math.degrees(a) < 80 else .7)
-        near.box((wide, wide * .7, high), (far * math.cos(a), far * math.sin(a), high / 2 - 2), rng.choice(("brick", "stone_lt", "brick_dk", "wall_white_dk", "stone")), turn=Matrix.Rotation(a, 3, "Z"))
+    wall_tones = ("brick", "brick_dk", "clay_a", "stone_lt", "stone", "wall_white_dk", "steel_dk")
+    cap_tones = ("stone_dk", "brick_dk", "steel_dk", "clay_b")
+
+    placed_far = []
+
+    def add_bldg(cx, cz, w, d, h, ang, color, cap=True):
+        placed_far.append((cx, cz, 0.5 * math.hypot(w, d)))
+        turn = Matrix.Rotation(ang, 3, "Z")
+        near.box((w, d, h), (cx, cz, h / 2 - 1.9), color, turn=turn)
+        if cap and h >= 14:
+            cw, cd, ch = w * 0.56, d * 0.56, rng.uniform(1.8, 3.2)
+            near.box((cw, cd, ch), (cx, cz, h + ch / 2 - 1.9), rng.choice(cap_tones), turn=turn)
+
+    def fits_far(cx, cz, w, d, gap=6.0):
+        rad = 0.5 * math.hypot(w, d)
+        return all(math.hypot(cx - ox, cz - oz) >= rad + or_ + gap for ox, oz, or_ in placed_far)
+
+    def clear_of_play(cx, cz, w, d):
+        pad = max(w, d) * 0.65
+        return not (-138 - pad < cx < 118 + pad and -148 - pad < cz < 120 + pad)
+
+    # 3. Prominent skyline clusters first (Centro Internacional east + apartment towers behind the gate).
+    for cx, cz, w, d, h, ang, col in (
+        (165, 95, 20, 16, 48, 0.12, "brick"),
+        (192, 68, 22, 18, 62, -0.05, "steel_dk"),
+        (175, 140, 18, 15, 44, 0.18, "stone_lt"),
+        (120, 175, 22, 16, 52, 0.04, "brick_dk"),
+        (78, 188, 19, 16, 46, -0.08, "clay_a"),
+        (35, 196, 20, 16, 58, 0.02, "brick"),
+        (-15, 192, 18, 16, 42, -0.03, "stone"),
+        (-62, 185, 22, 17, 50, 0.06, "brick_dk"),
+        (-168, 82, 20, 16, 40, 0.08, "clay_a"),
+        (-182, -12, 18, 16, 46, -0.04, "brick"),
+        (248, -110, 24, 18, 68, 0.15, "steel_dk"),
+        (272, 12, 22, 19, 76, 0.08, "stone_lt"),
+    ):
+        add_bldg(cx, cz, w, d, h, ang, col, cap=True)
+
+    # 1. Inner collar (135..235 m): tight neighborhood apartments visible over the cemetery walls.
+    for k in range(110):
+        w, d = rng.uniform(13, 24), rng.uniform(10, 18)
+        for attempt in range(8):
+            a = math.tau * k / 110 + rng.uniform(-.035, .035) + attempt * 0.025
+            far = rng.uniform(140, 232)
+            cx, cz = far * math.cos(a), far * math.sin(a)
+            if clear_of_play(cx, cz, w, d) and fits_far(cx, cz, w, d, 6.0):
+                deg = math.degrees(a)
+                # Taller behind the gate (+Z south) and toward Centro Internacional (+X east).
+                tall = rng.choice((12, 16, 20, 24, 30, 38)) if (-35 < deg < 135) else rng.choice((9, 12, 16, 22, 28))
+                add_bldg(cx, cz, w, d, tall, a + rng.choice((0, math.pi / 2)), rng.choice(wall_tones))
+                break
+
+    # 2. Outer city ring (235..430 m): dense skyline bridging to the eastern hills and horizon.
+    for k in range(120):
+        w, d = rng.uniform(16, 30), rng.uniform(12, 22)
+        for attempt in range(8):
+            a = math.tau * k / 120 + rng.uniform(-.035, .035) + attempt * 0.025
+            far = rng.uniform(238, 428)
+            cx, cz = far * math.cos(a), far * math.sin(a)
+            if fits_far(cx, cz, w, d, 6.0):
+                deg = math.degrees(a)
+                tall = rng.choice((14, 18, 24, 32, 42, 54)) if (-40 < deg < 125) else rng.choice((11, 15, 20, 28, 36))
+                add_bldg(cx, cz, w, d, tall, a + rng.uniform(-.08, .08), rng.choice(wall_tones), cap=tall >= 24)
+                break
+
     near.finish("far_roofs")
     earth = kit.Part()
     earth.face([(-500, -500, -1.9), (500, -500, -1.9), (500, 500, -1.9), (-500, 500, -1.9)], "asphalt")

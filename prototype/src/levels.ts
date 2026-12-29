@@ -166,9 +166,9 @@ export const LEVELS: Record<string, LevelPlan> = {
     // He never lies: he only avoids saying it. Keep these lines short. Lucía's door,
     // the bed and the table belong to the story: src/story.
     remarks: [
-      { spot: { mark: "use_drawing", ahead: 0.7, up: 0.92, radius: 0.18 }, words: "Mirar el dibujo", line: "Lo dibujó Lucía." },
-      { spot: { mark: "use_radio", ahead: 0.79, up: 0.88, radius: 0.14 }, words: "Oír la radio", line: "Solo se oye estática." },
-      { spot: { mark: "use_door_basuras", ahead: 0.62, up: 1.2, radius: 0.45 }, words: "Shut de basuras", line: "Está tapado." },
+      { spot: { mark: "use_drawing", ahead: 0.7, up: 0.92, radius: 0.18 }, words: "Mirar el dibujo", line: "Lo dibujó Lucía, antes del toque de queda." },
+      { spot: { mark: "use_radio", ahead: 0.79, up: 0.88, radius: 0.14 }, words: "Oír la radio", line: "Solo estática. Hace días no entra señal." },
+      { spot: { mark: "use_door_basuras", ahead: 0.62, up: 1.2, radius: 0.45 }, words: "Shut de basuras", line: "Está tapado hace semanas." },
     ],
   },
   // The mall on the way to the airport and what is around it, out of doors.
@@ -196,14 +196,14 @@ export const LEVELS: Record<string, LevelPlan> = {
     ],
     stores: [],
     remarks: [
-      { spot: { mark: "reglas", ahead: 1.6, up: 1.95, radius: 0.9 }, words: "Leer las reglas", line: "Cero infectados. Sin excepciones." },
-      { spot: { mark: "cuarentena", ahead: 1.45, up: 1.35, radius: 0.5 }, words: "Leer la nota", line: "«Mi hijo solo tiene gripa. Por favor.»" },
-      { spot: { mark: "raciones", ahead: 1.45, up: 1.85, radius: 0.9 }, words: "Mirar las raciones", line: "Comida para 43. Cada taza, anotada." },
-      { spot: { mark: "aportes", ahead: 1.45, up: 1.75, radius: 0.8 }, words: "Leer el tablero", line: "Quien come, aporta." },
-      { spot: { mark: "enfermeria", ahead: 1.2, up: 0.95, radius: 0.5 }, words: "Leer los apuntes", line: "«Instituto, cuarto frío. Queda una sola.»" },
-      { spot: { mark: "cai", ahead: 2.2, up: 1.7, radius: 0.9 }, words: "Leer el tablero", line: "Cuatro patrullas salieron. Volvió una." },
-      { spot: { mark: "martha", ahead: 2.4, up: 1.45, radius: 0.5 }, words: "Leer la nota", line: "«Sigo aquí. Martha, caja 4.»" },
-      { spot: { mark: "radio", ahead: 1.5, up: 1.0, radius: 0.5 }, words: "Oír la radio", line: "«Último vuelo. Aeropuerto. Esperen aviso.»" },
+      { spot: { mark: "reglas", ahead: 1.6, up: 1.95, radius: 0.9 }, words: "Leer las reglas", line: "Cero infectados. Sin excepciones ni segundas oportunidades." },
+      { spot: { mark: "cuarentena", ahead: 1.45, up: 1.35, radius: 0.5 }, words: "Leer la nota", line: "«Mi hijo solo tiene gripa. Por favor, no nos cierren.»" },
+      { spot: { mark: "raciones", ahead: 1.45, up: 1.85, radius: 0.9 }, words: "Mirar las raciones", line: "Comida para 43. Cada taza y cada pan, anotados." },
+      { spot: { mark: "aportes", ahead: 1.45, up: 1.75, radius: 0.8 }, words: "Leer el tablero", line: "Quien come, aporta. Nadie vive de fiado." },
+      { spot: { mark: "enfermeria", ahead: 1.2, up: 0.95, radius: 0.5 }, words: "Leer los apuntes", line: "«Instituto, cuarto frío. Queda una sola dosis.»" },
+      { spot: { mark: "cai", ahead: 2.2, up: 1.7, radius: 0.9 }, words: "Leer el tablero", line: "Salieron cuatro patrullas. Solo volvió una." },
+      { spot: { mark: "martha", ahead: 2.4, up: 1.45, radius: 0.5 }, words: "Leer la nota", line: "«Sigo aquí adentro. Martha, caja 4.»" },
+      { spot: { mark: "radio", ahead: 1.5, up: 1.0, radius: 0.5 }, words: "Oír la radio", line: "«Último vuelo desde el aeropuerto. Esperen confirmación.»" },
     ],
   },
   // The old cemetery: the gate on Calle 26, the oval gallery, the chapel, and the florists of Carrera 19.

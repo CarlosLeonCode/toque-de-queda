@@ -1880,6 +1880,78 @@
       "turn": 42,
       "solid": true,
       "scale": 1.25
+    },
+    {
+      "file": "plaza",
+      "node": "buganvilia_chica",
+      "label": "buganvilia_panaderia_atras",
+      "x": -11.68,
+      "y": 21.85,
+      "z": 2.55,
+      "turn": -90,
+      "solid": false,
+      "scale": 0.92,
+      "story": "Detalle culata panaderia"
+    },
+    {
+      "file": "plaza",
+      "node": "jardinera",
+      "label": "jardinera_panaderia_atras",
+      "x": -11.74,
+      "y": 20.4,
+      "z": 0.72,
+      "turn": -90,
+      "solid": false,
+      "story": "Detalle culata panaderia"
+    },
+    {
+      "file": "plaza",
+      "node": "matera_geranio",
+      "label": "solid_matera_panaderia_a",
+      "x": -12.02,
+      "y": 18.75,
+      "z": 0,
+      "turn": 25,
+      "solid": true,
+      "scale": 1.0,
+      "story": "Detalle culata panaderia"
+    },
+    {
+      "file": "plaza",
+      "node": "matera_helecho",
+      "label": "solid_matera_panaderia_b",
+      "x": -12.02,
+      "y": 22.05,
+      "z": 0,
+      "turn": -35,
+      "solid": true,
+      "scale": 1.0,
+      "story": "Detalle culata panaderia"
+    },
+    {
+      "file": "callejero",
+      "node": "aviso_pan",
+      "label": "aviso_pan_atras",
+      "x": -11.73,
+      "y": 20.4,
+      "z": 1.52,
+      "turn": -90,
+      "solid": false,
+      "scale": 0.92,
+      "story": "Detalle culata panaderia"
+    },
+    {
+      "file": "callejero",
+      "node": "grafiti_firmas",
+      "label": "firmas_panaderia_atras",
+      "x": -11.73,
+      "y": 19.05,
+      "z": 1.05,
+      "turn": -90,
+      "solid": false,
+      "scale": 0.62,
+      "day": 23,
+      "story": "Detalle culata panaderia"
     }
   ],
   "blocks": [

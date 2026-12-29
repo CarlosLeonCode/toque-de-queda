@@ -19,6 +19,8 @@ import sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+from mathutils import Matrix
+
 import predio as p
 import ayuelos
 import calle
@@ -362,7 +364,7 @@ def hall():
         put("solid_waiting", u.waiting, x, z, turn, y)
     put("solid_machine", lambda: u.machine("MECATO"), 70.0, 85.6, 90, y)
     put("solid_planter", lambda: ayuelos.planter(2, 1.5), 70.6, 90.6, 0, y)
-    look("mira_escaner", 82.6, 86.1, y + 1.7, "Mirar el escáner", "Apagado hace días.", .6)
+    look("mira_escaner", 82.6, 86.1, y + 1.7, "Mirar el escáner", "Apagado hace días. Ya nadie revisaba a la entrada.", .6)
     papers(y, ((78.6, 90.4), (75.0, 87.4), (80.8, 87.8), (76.4, 93.6)), 2)
     zone.thing("in-sede-agua", "agua", 71.2, 88.5, y + 1.4)
     zone.checks["reception"] = (77.6, 89, y)
@@ -584,7 +586,7 @@ def ground_floor():
     stand(u.lantern(), "solid_lamp_guards", 88.25, 110.8, 0, y + .76)
     zone.glows.append((88.0, 110.5, y + 1.3, .5, (79, 105, 91, 111.7, y, y + TALL)))
     put("solid_chest", None, 80.0, 105.9, 0, y)
-    look("mira_tarjeta", 87.3, 110.8, y + .8, "Mirar la tarjeta", "Sin corriente no abre nada.", .35)
+    look("mira_tarjeta", 87.3, 110.8, y + .8, "Mirar la tarjeta", "Sin corriente eléctrica no abre ninguna puerta.", .35)
     put("solid_bench_wall", None, 94.4, 111.2, 180, y)
     put("solid_bench_wall", None, 100.0, 111.2, 180, y)
     put("solid_bench_island", None, 97.2, 108.2, 0, y)
@@ -635,7 +637,7 @@ def upper_floor():
         if k != 3:
             put("solid_swivel", None, 64.7 + 1.15 * k, 110.3, 10 * k, y)
     stand(u.board(("1. MUESTRAS", "2. GENTE"), 2.8, 1.15), "solid_board_meeting", 59.2, 108.6, 90, y + .95)
-    look("mira_plan", 59.2, 108.6, y + 1.5, "Leer el tablero", "Primero las muestras. Después, la gente.", .7)
+    look("mira_plan", 59.2, 108.6, y + 1.5, "Leer el tablero", "«Primero asegurar las muestras. Después, evacuar a la gente.»", .7)
     for k in range(3):
         put(f"solid_servers_{k % 2}", lambda: i.servers(k), 72.8 + .68 * k, 111.2, 180, y)
     # Those who were watched, and those who were locked in.
@@ -735,7 +737,7 @@ def cold_wing():
     zone.glows.append((73.6, 133.6, y + 1.9, 1.0, cold))
     for x, z, turn in ((69.7, 130.0, 90), (69.7, 132.2, 90), (78.55, 129.6, -90), (78.55, 134.8, -90)):
         put("solid_rack", lambda: u.rack(1.6, 1.9, 3), x, z, turn, y)
-    look("mira_congelador", 74.4, 134.9, y + 1.0, "Mirar el congelador", "Vacío. Se llevaron lo que había.", .8)
+    look("mira_congelador", 74.4, 134.9, y + 1.0, "Mirar el congelador", "Vacío. Alcanzaron a llevarse lo que quedaba.", .8)
     # Beside it the way on, and the machines.
     for z in (130.2, 133.6):
         put("solid_drum", drum, 84.2, z, 10, y)
@@ -754,6 +756,8 @@ def cold_wing():
     zone.thing("in-frio-sedante", "sedante", 69.86, 132.2, y + 1.3)
     zone.thing("in-frio-alcohol", "alcohol", 83.8, 126.4, y + 1.1)
     zone.thing("in-maquinas-cinta", "cinta", 77.0, 143.2, y + 1.1)
+    zone.thing("in-maquinas-pata", "pata_de_cabra", 76.4, 143.2, y + 1.1, 1.1)
+    zone.thing("in-maquinas-botella", "botella", 77.6, 143.2, y + 1.1, .4)
     zone.checks.update({"lock": (77, 124, y), "cold room": (74.4, 131.6, y), "beside": (82, 132, y), "machines": (81, 141.6, y)})
 
 
@@ -778,8 +782,11 @@ def booth():
     put("solid_swivel", None, 127.0, 50.6, -70, y)
     stand(u.lantern(), "solid_lamp_booth", 125.6, 50.1, 0, y + .75)
     stand(u.keys(), "solid_keys", 128.3, 52.3, -90, y + 1.2)
-    look("mira_llaves", 128.2, 52.3, y + 1.45, "Mirar las llaves", "Falta la del cuarto frío.", .45)
+    look("mira_llaves", 128.2, 52.3, y + 1.45, "Mirar las llaves", "Colgadas todas, menos la del cuarto frío.", .45)
     zone.thing("in-garita-linterna", "linterna", 125.65, 51.1, y + 1.0, 1.2)
+    zone.thing("in-garita-pistola", "pistola", 125.1, 51.1, y + 1.0, .6)
+    zone.thing("in-garita-balas", "balas_pistola", 124.6, 51.1, y + 1.0, .2)
+    zone.thing("in-garita-bolillo", "bolillo", 126.2, 51.1, y + 1.0, 1.3)
     zone.checks["booth"] = (127.3, 51.6, y)
 
 
@@ -892,6 +899,9 @@ def compound():
     zone.thing(f"{camp}-atun", "atun", 10.4 + ax, 63.3 + az, KERB + .9)
     zone.thing(f"{camp}-agua", "agua", 20.7 + bx, 61.8 + bz, KERB + 1.1)
     zone.thing(f"{camp}-gasolina", "gasolina", 26.4, 61.6, KERB + .6)
+    zone.thing(f"{camp}-escopeta", "escopeta_celador", 35.1, 58.1, KERB + 1.1, 1.4)
+    zone.thing(f"{camp}-cartuchos", "cartuchos", 35.1, 58.8, KERB + 1.1, .3)
+    zone.thing(f"{camp}-botella", "botella", 34.4, 57.5, KERB + 1.1, .5)
     zone.checks.update({"tent 1": (29.2, 57.6, GRASS), "tent 2": (36.6, 55.2, GRASS), "tent 3": (33.6, 75.4, GRASS), "tunnel": (tx, tz, KERB), "circle": (47, 56.2, GRASS), "fallen fence": (64.2, 49.6, GRASS), "parking": (140, 110, KERB), "drive": (75, 67.5, KERB), "portal": (77, 82, KERB),
                         "court ab": (62, 132, GRASS), "court bc": (92, 136, GRASS), "court ab end": (60, 170, GRASS), "cross ab": (62, 150, KERB), "back": (77, 187, KERB), "left lawn": (25, 120, GRASS), "right lawn": (124, 150, GRASS), "link a": (47, 116, KERB)})
 
@@ -1247,20 +1257,49 @@ def around():
         r = rng.uniform(5, 9)
         i26.clump(belt, p.V((x, -z, rng.uniform(3.2, 4.6))), r, rng.uniform(9, 14), rng.choice((LEAF, LEAF_DK, LEAF_DK, "hill_d")), rng, 6)
     walls_ = (("tile_b", "tile_d"), (BRICK, BRICK_DK), ("wall_white_dk", "stone"), ("bus_grey", "steel_dk"), ("stone_lt", "stone_dk"), (BRICK, BRICK_DK))
+    placed = []
+    def fits_i(x, z, w, d, gap=6.0):
+        rad = 0.5 * math.hypot(w, d)
+        return all(math.hypot(x - ox, z - oz) >= rad + or_ + gap for ox, oz, or_ in placed)
+    for x, z, w, d, h, ang, col in (
+        (260, 220, 22, 18, 56, 0.08, BRICK), (310, 110, 24, 18, 68, -0.05, "steel_dk"),
+        (190, -140, 22, 17, 52, 0.1, BRICK_DK), (-140, 195, 22, 18, 50, -0.08, "stone_lt"),
+        (-165, 28, 20, 16, 46, 0.04, BRICK), (65, 290, 24, 18, 58, 0.02, "stone"),
+        (28, -168, 22, 18, 54, -0.06, BRICK), (-125, -135, 20, 16, 44, 0.09, "wall_white_dk"),
+    ):
+        placed.append((x, z, 0.5 * math.hypot(w, d)))
+        roofs.box((w, d, h), (x, -z, h / 2 - 2), col, turn=Matrix.Rotation(ang, 3, "Z"))
+        roofs.box((w * 0.56, d * 0.56, 2.8), (x, -z, h + 1.4 - 2), "stone_dk", turn=Matrix.Rotation(ang, 3, "Z"))
     for k in range(120):
-        a, far_ = math.tau * k / 120 + rng.uniform(-.02, .02), rng.uniform(250, 390)
-        x, z = 75 + far_ * math.cos(a), 88 - far_ * math.sin(a)
-        if way(x, z):
-            continue
         w, d, n = rng.uniform(14, 34), rng.uniform(12, 24), rng.choice((3, 4, 5, 5, 6, 8, 11, 14))
         light, dark = rng.choice(walls_)
-        q = [(x - w / 2, z - d / 2), (x + w / 2, z - d / 2), (x + w / 2, z + d / 2), (x - w / 2, z + d / 2)]
-        for j in range(4):
-            front = face_of(roofs, q[(j + 1) % 4], q[j], 0)
-            front.panel(0, front.long, -2, 3 * n + .6, light if j % 2 else dark)
-            for m in range(1, n):
-                front.panel(.8, front.long - .8, 3 * m + .9, 3 * m + 2.1, "seat_dk" if (m + k) % 6 else "glass", .12)
-        roofs.face([(a_, -b_, 3 * n + .6) for a_, b_ in q[::-1]], "zocalo_grey")
+        for attempt in range(8):
+            a, far_ = math.tau * k / 120 + rng.uniform(-.03, .03) + attempt * 0.025, rng.uniform(250, 390)
+            x, z = 75 + far_ * math.cos(a), 88 - far_ * math.sin(a)
+            if not way(x, z) and fits_i(x, z, w, d, 6.0):
+                placed.append((x, z, 0.5 * math.hypot(w, d)))
+                q = [(x - w / 2, z - d / 2), (x + w / 2, z - d / 2), (x + w / 2, z + d / 2), (x - w / 2, z + d / 2)]
+                for j in range(4):
+                    front = face_of(roofs, q[(j + 1) % 4], q[j], 0)
+                    front.panel(0, front.long, -2, 3 * n + .6, light if j % 2 else dark)
+                    for m in range(1, n):
+                        front.panel(.8, front.long - .8, 3 * m + .9, 3 * m + 2.1, "seat_dk" if (m + k) % 6 else "glass", .12)
+                roofs.face([(a_, -b_, 3 * n + .6) for a_, b_ in q[::-1]], "zocalo_grey")
+                break
+    # Closer inner ring (170..248 m) so surrounding Bogotá clearly reads with clear spacing.
+    inner_walls = (BRICK, BRICK_DK, "wall_white_dk", "stone", "stone_lt", "tile_b")
+    for k in range(95):
+        w, d, h = rng.uniform(14, 26), rng.uniform(11, 20), rng.choice((12, 16, 22, 28, 36, 46))
+        for attempt in range(8):
+            a, far_ = math.tau * k / 95 + rng.uniform(-.03, .03) + attempt * 0.025, rng.uniform(170, 246)
+            x, z = 75 + far_ * math.cos(a), 88 - far_ * math.sin(a)
+            if not way(x, z) and fits_i(x, z, w, d, 6.0):
+                placed.append((x, z, 0.5 * math.hypot(w, d)))
+                turn = Matrix.Rotation(a + rng.choice((0, math.pi / 2)), 3, "Z")
+                roofs.box((w, d, h), (x, -z, h / 2 - 2), rng.choice(inner_walls), turn=turn)
+                if h >= 22:
+                    roofs.box((w * 0.56, d * 0.56, 2.4), (x, -z, h + 1.2 - 2), "stone_dk", turn=turn)
+                break
     belt.finish("far_belt")
     roofs.finish("far_roofs")
     for n, x in enumerate(range(214, 380, 15)):                                              # the lawn between the carriageways goes on

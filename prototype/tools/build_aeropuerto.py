@@ -1305,12 +1305,45 @@ def far():
         part.face([(q.x, q.y, -20), (p.x, p.y, -20), (p.x, p.y, h), (q.x, q.y, g)], "hill_b")
     part.finish("far_hills")
     part = Part()
-    for k in range(90):
-        a, r = math.tau * k / 90 + rng.uniform(-.03, .03), rng.uniform(420, 620)
-        if 55 < math.degrees(a) < 150:                               # the runways: nothing stands there
-            r += 330
-        wide, tall = rng.uniform(16, 44), rng.choice((7, 9, 9, 12, 14, 18, 26))
-        part.box((wide, wide * .6, tall), (middle.x + r * math.cos(a), middle.y + r * math.sin(a), UNDER + tall / 2 - 1), "tile_d", turn=Matrix.Rotation(a, 3, "Z"))
+    # Multi-colour Bogotá skyline surrounding the airport (keeping runways 55..150 deg clear).
+    wall_cols = ("tile_d", "tile_b", "stone_lt", "stone", "wall_white_dk", "slab_c", "steel_dk")
+    cap_cols = ("stone_dk", "tile_d")
+    placed = []
+    def fits_a(cx, cy, w, d, gap=8.0):
+        rad = 0.5 * math.hypot(w, d)
+        return all(math.hypot(cx - ox, cy - oy) >= rad + or_ + gap for ox, oy, or_ in placed)
+    for k in range(110):
+        w, d = rng.uniform(16, 30), rng.uniform(12, 22)
+        tall = rng.choice((10, 14, 18, 24, 30, 38))
+        for attempt in range(8):
+            a, r = math.tau * k / 110 + rng.uniform(-.035, .035) + attempt * 0.025, rng.uniform(220, 410)
+            deg = math.degrees(a) % 360
+            if 50 < deg < 155:
+                break
+            cx, cy = middle.x + r * math.cos(a), middle.y + r * math.sin(a)
+            if fits_a(cx, cy, w, d, 8.0):
+                placed.append((cx, cy, 0.5 * math.hypot(w, d)))
+                turn = Matrix.Rotation(a + rng.choice((0, math.pi / 2)), 3, "Z")
+                part.box((w, d, tall), (cx, cy, UNDER + tall / 2 - 1), rng.choice(wall_cols), turn=turn)
+                if tall >= 22:
+                    part.box((w * 0.56, d * 0.56, 2.4), (cx, cy, UNDER + tall + 1.2 - 1), rng.choice(cap_cols), turn=turn)
+                break
+    for k in range(110):
+        wide, tall = rng.uniform(18, 42), rng.choice((9, 12, 16, 20, 28, 38, 52))
+        deep = wide * .65
+        for attempt in range(8):
+            a, r = math.tau * k / 110 + rng.uniform(-.035, .035) + attempt * 0.025, rng.uniform(420, 640)
+            deg = math.degrees(a) % 360
+            if 55 < deg < 150:                               # the runways: nothing stands there
+                r += 330
+            cx, cy = middle.x + r * math.cos(a), middle.y + r * math.sin(a)
+            if fits_a(cx, cy, wide, deep, 10.0):
+                placed.append((cx, cy, 0.5 * math.hypot(wide, deep)))
+                turn = Matrix.Rotation(a, 3, "Z")
+                part.box((wide, deep, tall), (cx, cy, UNDER + tall / 2 - 1), rng.choice(wall_cols), turn=turn)
+                if tall >= 28:
+                    part.box((wide * 0.56, deep * 0.56, 2.6), (cx, cy, UNDER + tall + 1.3 - 1), rng.choice(cap_cols), turn=turn)
+                break
     part.finish("far_roofs")
     part = Part()
     r = 700
