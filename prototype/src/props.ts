@@ -41,6 +41,8 @@ export const THINGS = "things";
 
 /** Every thing lying around in one level, in two draws, one more for the shade under them and
  *  one for the outline of the one being looked at. */
+const MODEL_ALIAS: Partial<Record<ItemId, ItemId>> = { disco_carranga: "casete_cumbia" };
+
 export class Props {
   readonly group = new THREE.Group();
   readonly shapes: Shapes;
@@ -58,15 +60,18 @@ export class Props {
     const palettes = new Set<THREE.Texture>();
     const models = Object.fromEntries(
       ITEM_IDS.map((id) => {
-        const node = gltf.scene.getObjectByName(id);
+        const node = gltf.scene.getObjectByName(MODEL_ALIAS[id] ?? id);
         if (!node) throw new Error(`No model for ${id}`);
         const faces: [THREE.BufferGeometry[], THREE.BufferGeometry[]] = [[], []];
         node.traverse((part) => {
           if (!(part instanceof THREE.Mesh)) return;
           const material = part.material as THREE.MeshStandardMaterial;
-          paint(part.geometry, material.map!);
-          palettes.add(material.map!);
-          faces[material.name.includes("glass") ? 1 : 0].push(part.geometry);
+          const geometry = MODEL_ALIAS[id] ? part.geometry.clone() : part.geometry;
+          if (!geometry.getAttribute("tint")) {
+            paint(geometry, material.map!);
+            palettes.add(material.map!);
+          }
+          faces[material.name.includes("glass") ? 1 : 0].push(geometry);
         });
         return [id, faces.map((list) => (list.length ? mergeGeometries(list) : NOTHING))];
       }),

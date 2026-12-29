@@ -6,6 +6,7 @@ import { type Gesture, GESTURES, Gestures } from "./gestures";
 import { airMaterial, type Materials } from "./materials";
 import { type Armory, Fingers, type Grips, type Held } from "./armory";
 import { type Blow, BLOWS, Blows } from "./blows";
+import { applyDance, type Dance, DANCE_BPM } from "./dance";
 import { Drill } from "./drill";
 import { BODY_CLIPS, clipOf, STEPS } from "./guns";
 import type { ItemId } from "./items";
@@ -131,6 +132,12 @@ export class Father implements Taker {
   private swing = 0;
   glowing = 0;
   haze = 0;
+  /** Music genre currently heard near him, for dancing when standing still. */
+  groove: Dance | null = null;
+  private lastGroove: Dance = "cumbia";
+  private danceTime = 0;
+  private danceWeight = 0;
+  private danceNow = false;
   readonly lens: Lens = { position: new THREE.Vector3(), way: new THREE.Vector3(0, 0, -1) };
   private readonly mixer: THREE.AnimationMixer;
   /** Every clip in two halves, legs and the rest, which may play different ones. */
@@ -466,6 +473,17 @@ export class Father implements Taker {
     for (const side of ["forearml", "forearmr"]) bones[side]!.rotateZ(blows.shake * 0.04 * free);
     neck.rotateY(this.look * 0.4);
     head.rotateY(this.look * 0.6);
+    if (this.groove) this.lastGroove = this.groove;
+    const dancing = this.groove !== null && this.moving < 0.15 && free > 0.5 && whole < 0.2 && !this.sunk && !this.drill.aim && !this.blows.thing;
+    this.danceWeight = damp(this.danceWeight, dancing ? 1 : 0, 5, dt);
+    this.danceNow = this.danceWeight > 0.01;
+    if (this.danceNow) {
+      const bpm = DANCE_BPM[this.groove ?? this.lastGroove];
+      if (!Number.isFinite(this.danceTime)) this.danceTime = 0;
+      this.danceTime = (this.danceTime + dt * (bpm / 60) * Math.PI * 2) % (Math.PI * 8);
+    } else {
+      this.danceTime = 0;
+    }
     this.height = 1.78 - 0.4 * this.crouch;
   }
 
@@ -494,6 +512,9 @@ export class Father implements Taker {
   private stretch(): void {
     const { gestures, bones, ordeals, bandage, blows, weapon, drill } = this;
     const holds = weapon && blows.thing ? smoothstep(blows.drawn, 0, 0.7) : 0;
+    if (this.danceNow && !gestures.lead && !holds && !drill.aim) {
+      applyDance(bones, this.groove ?? this.lastGroove, this.danceTime, this.danceWeight);
+    }
     this.fist("mango_r", holds);
     this.fist("puno_r", Math.max(gestures.fist, ordeals.fist) * (1 - holds));
     if (drill.aim) this.level(drill.aim, smoothstep(drill.aimed, 0, 1) * (1 - ordeals.whole));

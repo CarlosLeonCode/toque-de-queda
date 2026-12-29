@@ -86,12 +86,17 @@ Todas vienen de [Freesound](https://freesound.org) con licencia [CC0 1.0](https:
 
 Todas vienen de [Freesound](https://freesound.org). **Cambios:** se recortó cada una, se igualó el volumen y las que se repiten se unieron por los extremos; el latido suena cuatro veces más rápido que el original.
 
-**Música, con licencia que obliga a dar crédito:**
+**Música del juego y de la radio (creada con Suno):**
 
-| Archivo | Título original | Autor | Licencia |
+Generadas por el autor con [Suno](https://suno.com) para uso no comercial. Se igualó el volumen, se dejó un margen de entrada para el bucle y se convirtieron a MP3.
+
+| Archivo | Título original | Autor / Herramienta | Uso |
 |---|---|---|---|
-| `radio_cumbia` | [Cumbia](https://freesound.org/s/663170/) | Tomentum+ | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| `radio_salsa` | [salsa loop intro 110 bpm.wav](https://freesound.org/s/252624/) | oymaldonado | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `tema` | Bogotá Rain | CarlosLeonCode (`woliware`) con Suno | No comercial |
+| `radio_cumbia` | Fiesta en los Tambores | CarlosLeonCode (`woliware`) con Suno | No comercial |
+| `radio_vallenato` | Vallenato Parrandero | CarlosLeonCode (`woliware`) con Suno | No comercial |
+| `radio_salsa` | Vuelta y Va | CarlosLeonCode (`woliware`) con Suno | No comercial |
+| `radio_carranga` | Mueva la Alpargata | CarlosLeonCode (`woliware`) con Suno | No comercial |
 
 **Con licencia [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/):**
 
@@ -113,6 +118,9 @@ Todas vienen de [Freesound](https://freesound.org). **Cambios:** se recortó cad
 | `trueno` | [Rolling thunder closer rain drops ms 77mel 190903.flac](https://freesound.org/s/574386/) | TRP |
 | `neon` | [neon tube fluorescent light hum cu2.flac](https://freesound.org/s/454098/) | kyles |
 | `latido` | [Paulheartbeat.wav](https://freesound.org/s/152388/) | deleted_user_2104797 |
+| `palomas` | [Pigeons flying](https://freesound.org/people/mcmikai/sounds/532180/) | mcmikai |
+| `arma_vacia` | [Empty Weapon Dry Fire](https://freesound.org/people/Qvantor/sounds/881271/) | Qvantor |
+| `cinta` | [Duct Tape Tear](https://freesound.org/people/sdavega/sounds/883272/) | sdavega |
 
 ## Hecho para el proyecto
 

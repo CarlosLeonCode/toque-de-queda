@@ -83,7 +83,8 @@ LATER = {
     "cruje_3": ("460505.mp3", 77.0, 81.0, 1.2, 0.5),
 }
 # Over and over: file, start, end, seconds in which its end turns into its beginning.
-TUNES = {"estatica": ("717474.mp3", 0.1, 10.7, 1.5), "cumbia": ("663170.mp3", 0.0, 64.0, 0), "salsa": ("252624.mp3", 1.4, 31.4, 0)}
+# cumbia, salsa and vallenato are custom Suno tracks placed directly in public/sonido/.
+TUNES = {"estatica": ("717474.mp3", 0.1, 10.7, 1.5)}
 HOLDS = {
     "ascensor": ("138268.mp3", 17.0, 38.0, 3),
     "silbido": ("202519.mp3", 8.0, 62.0, 3),

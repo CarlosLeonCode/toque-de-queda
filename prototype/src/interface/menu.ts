@@ -16,6 +16,8 @@ export class Menu {
   private shown = true;
   /** Another thing is chosen, or it is taken: something is heard. */
   onMove: (taken: boolean) => void = () => {};
+  /** Called when the Options page is opened (so audio can start immediately). */
+  onOpenOptions: () => void = () => {};
   /** What opened the page that is there. */
   private opener: HTMLElement | null = null;
 
@@ -48,6 +50,12 @@ export class Menu {
     find("place").textContent = day === null ? "" : `Día ${day}`;
   }
 
+  /** Shows what soundscape/channels are active inside Options. */
+  soundDetail(text: string): void {
+    const el = document.getElementById("sound-detail");
+    if (el) el.textContent = text;
+  }
+
   /** The game goes on, or waits behind this. */
   show(shown: boolean): void {
     this.shown = shown;
@@ -66,6 +74,10 @@ export class Menu {
     return [...this.cover.querySelectorAll<HTMLElement>("button:enabled:not(#full), input, a[href]")].filter((item) => item.offsetParent !== null);
   }
 
+  get optionsOpen(): boolean {
+    return this.shown && !find("options").hidden;
+  }
+
   private get page(): HTMLElement | undefined {
     return PAGES.map(find).find(({ hidden }) => !hidden);
   }
@@ -77,6 +89,7 @@ export class Menu {
     page.hidden = false;
     page.scrollTop = 0;
     this.cover.classList.add("reading");
+    if (button.dataset.page === "options") this.onOpenOptions();
     page.querySelector<HTMLElement>("input, .back")!.focus({ preventScroll: true });
   }
 
@@ -103,7 +116,7 @@ export class Menu {
 
   private bind(settings: Settings): void {
     const frames = find("frames");
-    for (const name of ["volume", "look"] as const) {
+    for (const name of ["volume", "ambient", "effects", "infected", "music", "look"] as const) {
       const slider = find<HTMLInputElement>(name);
       slider.addEventListener("input", () => settings.set({ [name]: slider.valueAsNumber }));
       settings.follow((now) => {

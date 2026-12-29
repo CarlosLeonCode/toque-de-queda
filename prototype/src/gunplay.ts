@@ -49,6 +49,7 @@ interface Parts {
 export class Gunplay {
   readonly drill = new Drill();
   onClash: (clash: Clash, at: THREE.Vector3 | undefined, pitch: number) => void = () => {};
+  onEmpty: () => void = () => {};
   /** Somebody will not get up again. */
   onFinish: (who: Infected) => void = () => {};
   private id: ItemId | null = null;
@@ -100,7 +101,10 @@ export class Gunplay {
     if (!gun || !id) return;
     if (drill.busy) this.enough = true;
     else if (this.count(id)) this.wish = "fire";
-    else this.parts.hud.say(this.spare(gun) ? `Sin ${gun.round}s. R para recargar` : `Sin ${gun.round}s, y no llevas más`);
+    else {
+      this.onEmpty();
+      this.parts.hud.say(this.spare(gun) ? `Sin ${gun.round}s. R para recargar` : `Sin ${gun.round}s, y no llevas más`);
+    }
   }
 
   load(): void {

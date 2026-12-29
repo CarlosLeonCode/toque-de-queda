@@ -1,4 +1,4 @@
-import type * as THREE from "three";
+import * as THREE from "three";
 import type { Views } from "./cameras";
 import type { Controls } from "./controls";
 import { FreeCamera } from "./freecam";
@@ -6,16 +6,18 @@ import type { Game } from "./game";
 import type { Horde } from "./horde";
 import type { Hud } from "./hud";
 import { Belongings } from "./inventory";
-import type { ItemId } from "./items";
+import { BAGS, type Group, isKept, ITEM_IDS, type ItemId, kind } from "./items";
 import { DISTRICTS, LEVELS } from "./levels";
 import type { Player } from "./player";
 import { pour, type Position, type Saved, TESTING } from "./save";
+import type { Sound, Tune } from "./sound";
 import type { Stage } from "./stage";
 import { HOMES } from "./story/homes";
 import { DOCK } from "./story/refuge";
 import { FLIGHT, GOES, planOf } from "./story/script";
 import { FIRST_DAY, fresh, LEAVING, type StoryState } from "./story/state";
 import type { Story } from "./story/story";
+import type { Torch } from "./torch";
 import type { Travel } from "./travel";
 import "./dev.css";
 
@@ -90,11 +92,29 @@ interface Parts {
   hud: Hud;
   camera: THREE.PerspectiveCamera;
   views: Views;
+  torch: Torch;
+  sound: Sound;
 }
 
 const NOTES = "zompol-fallas";
 
-export function panel({ game, player, stage, story, horde, travel, controls, hud, camera, views }: Parts): void {
+const CASSETTES: readonly { item: ItemId; label: string; tune: Tune | null }[] = [
+  { item: "radio_portatil", label: "Estática (radio)", tune: "estatica" },
+  { item: "casete_cumbia", label: "Cumbia", tune: "cumbia" },
+  { item: "casete_salsa", label: "Salsa", tune: "salsa" },
+  { item: "casete_vallenato", label: "Vallenato", tune: "vallenato" },
+  { item: "disco_carranga", label: "Carranga (disco)", tune: "carranga" },
+];
+
+const ITEM_GROUPS: readonly { title: string; groups: readonly Group[] }[] = [
+  { title: "Armas", groups: ["arma"] },
+  { title: "Munición", groups: ["municion"] },
+  { title: "Salud", groups: ["salud"] },
+  { title: "Ruido, herramientas y moto", groups: ["ruido", "herramienta", "moto"] },
+  { title: "Comida y agua", groups: ["comida", "agua"] },
+];
+
+export function panel({ game, player, stage, story, horde, travel, controls, hud, camera, views, torch, sound }: Parts): void {
   if (!TESTING) return;
   const root = document.createElement("aside");
   root.id = "dev";
@@ -152,6 +172,210 @@ export function panel({ game, player, stage, story, horde, travel, controls, hud
   button(help, "Lo que pide el día", () => {
     for (const { met } of planOf(story.day).needs) if ("item" in met) for (let i = 0; i < met.count; i++) game.give(met.item);
   });
+
+  const hours = row("Hora del día");
+  for (const [label, phase] of [["Tarde", 0], ["Atardecer", 0.5], ["Noche", 1]] as const) {
+    button(hours, label, () => {
+      stage.sky.weather.setTime(phase);
+      stage.rooms.night = stage.sky.weather.darkness;
+      hud.say(`${label} (${Math.round(phase * 100)} %)`, 1800);
+    });
+  }
+
+  const section = (title: string, open = false) => {
+    const details = document.createElement("details"), summary = document.createElement("summary"), body = document.createElement("div");
+    details.open = open;
+    summary.textContent = title;
+    details.append(summary, body);
+    root.append(details);
+    return { details, body };
+  };
+
+  // Helper to sync clothes & bag buttons with live state.
+  const wearButtons = new Map<ItemId, HTMLButtonElement>();
+  const bagButtons = new Map<number, HTMLButtonElement>();
+  const syncGear = () => {
+    const worn = new Set(game.belongings.clothes.worn.values());
+    for (const [id, it] of wearButtons) it.setAttribute("aria-pressed", String(worn.has(id)));
+    for (const [slots, it] of bagButtons) it.setAttribute("aria-pressed", String(game.belongings.pack.size === slots));
+  };
+
+  // Atuendos y morrales.
+  const outfits = section("Atuendos y morrales", false);
+  for (const id of ITEM_IDS.filter((one) => kind(one).part)) {
+    const it = document.createElement("button");
+    it.type = "button";
+    it.textContent = kind(id).name;
+    it.title = kind(id).part!;
+    it.addEventListener("click", () => {
+      const changed = game.belongings.change(id);
+      if (changed === false) return hud.say("Primero saca algo del morral para quitar esa prenda", 2600);
+      game.dress();
+      game.changed();
+      syncGear();
+      const isOn = [...game.belongings.clothes.worn.values()].includes(id);
+      hud.say(`${isOn ? "Puesto" : "Quitado"}: ${kind(id).name}`, 1600);
+    });
+    wearButtons.set(id, it);
+    outfits.body.append(it);
+  }
+  const bagsRow = document.createElement("div");
+  bagsRow.style.marginTop = "6px";
+  for (const bag of BAGS) {
+    const it = document.createElement("button");
+    it.type = "button";
+    it.textContent = `${bag.name} (${bag.slots})`;
+    it.addEventListener("click", () => {
+      if (game.belongings.pack.used > bag.slots + game.belongings.pack.extra) return hud.say("No cabe lo que llevas en ese morral", 2400);
+      game.belongings.pack.size = bag.slots;
+      game.dress();
+      game.changed();
+      syncGear();
+      hud.say(`Equipado: ${bag.name}`, 1600);
+    });
+    bagButtons.set(bag.slots, it);
+    bagsRow.append(it);
+  }
+  outfits.details.append(bagsRow);
+
+  // Linterna y luces.
+  const lights = section("Linterna y luces", false);
+  const removeAll = (ids: readonly ItemId[]) => {
+    for (const id of ids) while (game.belongings.pack.remove(id)) {}
+    game.changed();
+  };
+  button(lights.body, "Dar linterna", () => {
+    game.give("linterna");
+    torch.take(0.1);
+    game.changed();
+    hud.say("Linterna agregada", 1600);
+  });
+  button(lights.body, "Prender / apagar", () => {
+    if (!game.has("linterna")) return hud.say("No tienes linterna todavía", 1800);
+    torch.on = !torch.on;
+    hud.say(torch.on ? "Linterna encendida" : "Linterna apagada", 1500);
+  });
+  button(lights.body, "Velas + fósforos + pilas", () => {
+    for (const id of ["velas", "velas", "fosforos", "fosforos", "pilas", "pilas"] as const) game.give(id);
+    game.changed();
+    hud.say("Velas, fósforos y pilas agregados", 1800);
+  });
+  button(lights.body, "Quitar luces", () => {
+    torch.on = false;
+    removeAll(["linterna", "velas", "fosforos"]);
+    hud.say("Sin luces: ya puedes probar el aviso de buscar linterna", 2400);
+  });
+
+  // Radio y casetes (muestra qué audio existe realmente).
+  const media = section("Radio y casetes", false);
+  const statusLine = document.createElement("p");
+  statusLine.className = "note";
+  media.details.insertBefore(statusLine, media.body);
+  let stopTune: (() => void) | null = null;
+  const tuneButtons: { btn: HTMLButtonElement; tune: Tune | null; label: string }[] = [];
+  const syncTunes = () => {
+    const ok: string[] = [], missing: string[] = [];
+    for (const entry of tuneButtons) {
+      const works = entry.tune !== null && sound.has(entry.tune);
+      entry.btn.classList.toggle("ok", works);
+      entry.btn.classList.toggle("bad", !works);
+      entry.btn.textContent = `${works ? "✓" : "✗"} ${entry.label}`;
+      (works ? ok : missing).push(entry.label);
+    }
+    statusLine.textContent = `Audio real: ${ok.length} OK (${ok.join(", ") || "ninguno"})${missing.length ? ` · Sin audio: ${missing.join(", ")}` : ""}`;
+  };
+  button(media.body, "Kit radio + pilas + casetes", () => {
+    game.belongings.pack.grow(16);
+    for (const id of ["radio_portatil", "pilas", "pilas", "casete_cumbia", "casete_salsa", "casete_vallenato", "disco_carranga"] as const) game.give(id);
+    game.dress();
+    game.changed();
+    syncGear();
+    hud.say("Radio, pilas, 3 casetes y disco de carranga agregados", 2400);
+  });
+  button(media.body, "Probar palomas", () => {
+    sound.flock(new THREE.Vector3(player.position.x, player.position.y + 1, player.position.z));
+    hud.say("Probando aleteo real de palomas (CC0)", 1800);
+  });
+  button(media.body, "Probar clic vacío", () => {
+    sound.dryFire();
+    hud.say("Probando clic de arma vacía (CC0)", 1800);
+  });
+  button(media.body, "Probar cinta", () => {
+    sound.tape();
+    hud.say("Probando cinta al reparar (CC0)", 1800);
+  });
+  button(media.body, "Probar tema (Bogotá Rain)", async () => {
+    await sound.start();
+    syncTunes();
+    if (!sound.hasTheme) return hud.say("El tema principal no está cargado", 2200);
+    stopTune?.();
+    stopTune = null;
+    sound.previewTheme(true, 0.7);
+    hud.say("Probando tema principal: Bogotá Rain", 2400);
+  });
+  button(media.body, "Detener audio", () => {
+    stopTune?.();
+    stopTune = null;
+    sound.previewTheme(false);
+    hud.say("Audio detenido", 1400);
+  });
+  for (const { item, label, tune } of CASSETTES) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.addEventListener("click", async () => {
+      game.give(item);
+      game.changed();
+      await sound.start();
+      syncTunes();
+      if (!tune || !sound.has(tune)) {
+        return hud.say(`${kind(item).name}: NO tiene archivo de audio cargado (sin soporte en radio.ts/sound.ts)`, 3400);
+      }
+      stopTune?.();
+      sound.previewTheme(false);
+      const ahead = new THREE.Vector3(player.position.x - Math.sin(player.yaw) * 1.4, player.position.y + 0.4, player.position.z - Math.cos(player.yaw) * 1.4);
+      stopTune = sound.radio(tune, ahead);
+      hud.say(`Probando ${label} · el personaje baila en 3ra persona`, 2600);
+    });
+    tuneButtons.push({ btn, tune, label });
+    media.body.append(btn);
+  }
+  media.details.addEventListener("toggle", () => media.details.open && syncTunes());
+
+  // Todo lo que se puede encontrar, agrupado por tipo.
+  const loot = section("Todo el botín (objetos)", false);
+  button(loot.body, "Morral 16 + vaciar", () => {
+    game.belongings.pack.piles.length = 0;
+    game.belongings.pack.grow(16);
+    game.dress();
+    game.changed();
+    syncGear();
+    hud.say("Morral grande vacío", 1600);
+  });
+  button(loot.body, "Todas las armas + balas", () => {
+    game.belongings.pack.grow(16);
+    for (const id of ITEM_IDS.filter((one) => (kind(one).group === "arma" && one !== "machete_funda") || kind(one).group === "municion")) game.give(id);
+    game.dress();
+    game.changed();
+    syncGear();
+    hud.say("Armas y munición entregadas (lo que no cabe queda en el piso)", 2600);
+  });
+  for (const { title, groups } of ITEM_GROUPS) {
+    const sub = document.createElement("details");
+    const sum = document.createElement("summary");
+    const grid = document.createElement("div");
+    sum.textContent = title;
+    sub.append(sum, grid);
+    for (const id of ITEM_IDS.filter((one) => isKept(one) && one !== "machete_funda" && groups.includes(kind(one).group))) {
+      button(grid, kind(id).name, () => {
+        const fit = game.give(id);
+        game.changed();
+        hud.say(`${kind(id).name}${fit ? " en el morral" : " dejado en el piso"}`, 1600);
+      });
+    }
+    loot.details.append(sub);
+  }
+  syncGear();
+  syncTunes();
 
   const faults = row("Fallas marcadas con P");
   const list = document.createElement("pre");

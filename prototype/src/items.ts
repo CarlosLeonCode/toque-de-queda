@@ -89,6 +89,7 @@ export const ITEMS = {
   casete_salsa: { name: "Casete de salsa", group: "musica", size: 1, stack: 3 },
   casete_vallenato: { name: "Casete de vallenato", group: "musica", size: 1, stack: 3 },
   casete_cumbia: { name: "Casete de cumbia", group: "musica", size: 1, stack: 3 },
+  disco_carranga: { name: "Disco de carranga", group: "musica", size: 1, stack: 2 },
   llave_moto: { name: "Llave de la moto", group: "moto", size: 1, stack: 1 },
   gasolina: { name: "Gasolina", the: "la", group: "moto", size: 2, stack: 1 },
   ruana_doblada: { name: "Ruana", the: "la", group: "ropa", size: 0, stack: 1, part: "hombros" },

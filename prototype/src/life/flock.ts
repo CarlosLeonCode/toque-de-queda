@@ -173,6 +173,7 @@ export class Flock implements Piece {
       bird.vz = v * 2.3;
       bird.vy = 0;
     }
+    stuff.wings?.(home.x, stuff.floor(home.x, home.z) + 0.8, home.z);
     stuff.noise(HEARD, home.x, home.z);
   }
 

@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { Body, Door, type Swing } from "./muestra-cuerpo";
+import { applyDance, type Dance, DANCE_BPM, DANCE_NAMES, DANCES, type DanceBones, findDanceBones } from "./dance";
 import { ENGINES, MOTORS, type EngineName, type Motor } from "./motor";
 import { type Bed, type Clash, type Cry, type Floor, Sound } from "./sound";
 
@@ -131,15 +132,63 @@ function shadows(object: THREE.Object3D): void {
 }
 
 /** Plays every clip in turn, a few seconds each. */
-const players: { root: THREE.Object3D; mixer: THREE.AnimationMixer; clips: THREE.AnimationClip[]; now: number; left: number; pitch: number; cry: { name: Cry; wait: number } | null }[] = [];
+const players: { root: THREE.Object3D; mixer: THREE.AnimationMixer; clips: THREE.AnimationClip[]; now: number; left: number; pitch: number; cry: { name: Cry; wait: number } | null; danceBones?: DanceBones; danceRest?: [THREE.Bone, THREE.Quaternion][] }[] = [];
+const dancers: (typeof players)[number][] = [];
+let activeDance: Dance | null = null;
+let danceTime = 0;
+let stopDanceMusic: (() => void) | null = null;
+const danceBar = element("dance");
+const danceButtons = new Map<Dance | null, HTMLButtonElement>();
+function setDance(next: Dance | null, jump = false): void {
+  activeDance = next;
+  danceTime = 0;
+  stopDanceMusic?.();
+  stopDanceMusic = null;
+  for (const [key, btn] of danceButtons) btn.setAttribute("aria-pressed", String(key === next));
+  for (const dancer of dancers) {
+    dancer.mixer.stopAllAction();
+    if (next) {
+      const idle = dancer.clips.find((clip) => clip.name === "idle") ?? dancer.clips[0];
+      if (idle) dancer.mixer.clipAction(idle).play();
+    } else {
+      dancer.left = 0;
+    }
+  }
+  const lead = dancers[0];
+  if (next && lead) {
+    const pos = lead.root.getWorldPosition(new THREE.Vector3());
+    if (jump && body.position.distanceTo(pos) > 6) visit(pos.x, pos.y, pos.z + 2.6, 0);
+    void sound.start().then(() => {
+      if (activeDance !== next) return;
+      stopDanceMusic?.();
+      stopDanceMusic = sound.radio(next, pos);
+    });
+  }
+}
+for (const key of [null, ...DANCES] as const) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.textContent = key === null ? "Normal" : DANCE_NAMES[key];
+  btn.setAttribute("aria-pressed", String(key === null));
+  btn.addEventListener("click", () => (setDance(key, true), btn.blur()));
+  danceButtons.set(key, btn);
+  danceBar.append(btn);
+}
 /** The infected: how deep each voice is, and what is heard in each movement after how many seconds. */
 const VOICES: Record<string, number> = { infectado_ruana: 0.88, infectado_hincha: 1, infectado_senora: 1.24 };
 const CALLS: Record<string, { name: Cry; wait: number }> = {
   idle: { name: "vaga", wait: 0.6 }, search: { name: "vaga", wait: 0.4 }, walk: { name: "vaga", wait: 0.8 }, chase: { name: "persigue", wait: 0.1 }, notice: { name: "sospecha", wait: 0.4 },
   grab: { name: "agarra", wait: 0.25 }, pushed: { name: "empujado", wait: 0.05 }, fall: { name: "cae", wait: 0.45 },
 };
-function perform(root: THREE.Object3D, clips: THREE.AnimationClip[], pitch = 0): void {
-  if (clips.length) players.push({ root, mixer: new THREE.AnimationMixer(root), clips, now: pitch ? (players.length * 3) % clips.length : -1, left: 0, pitch, cry: null });
+function perform(root: THREE.Object3D, clips: THREE.AnimationClip[], pitch = 0, dances = false): void {
+  if (!clips.length) return;
+  const entry: (typeof players)[number] = { root, mixer: new THREE.AnimationMixer(root), clips, now: pitch ? (players.length * 3) % clips.length : -1, left: 0, pitch, cry: null };
+  if (dances) {
+    entry.danceBones = findDanceBones(root);
+    entry.danceRest = Object.values(entry.danceBones).filter((b): b is THREE.Bone => !!b).map((b) => [b, b.quaternion.clone()]);
+    dancers.push(entry);
+  }
+  players.push(entry);
 }
 
 const NAMES: Record<string, string> = {
@@ -521,11 +570,11 @@ async function build(): Promise<void> {
         const wearer = await loader.loadAsync(base + father[0].file);
         shadows(wearer.scene);
         model.add(wearer.scene);
-        perform(wearer.scene, father[1].animations);
-        perform(model.children.find((child) => child.name.endsWith("_rig")) ?? model, father[1].animations);
+        perform(wearer.scene, father[1].animations, 0, true);
+        perform(model.children.find((child) => child.name.endsWith("_rig")) ?? model, father[1].animations, 0, true);
         whole.push({ object: model, label: entry.label });
       } else {
-        perform(model, entry.clips ? (moves.get(entry.clips) ?? []) : gltf.animations, VOICES[entry.file.split(".")[0]!]);
+        perform(model, entry.clips ? (moves.get(entry.clips) ?? []) : gltf.animations, VOICES[entry.file.split(".")[0]!], entry.file.startsWith("padre."));
         if (/^moto[._]/.test(entry.file)) model.rotation.z = -0.166; // it rests on its stand
         whole.push({ object: model, label: entry.label });
         const name = entry.file.split(".")[0]!.replace(/_centro$/, "");
@@ -674,7 +723,15 @@ renderer.setAnimationLoop((now) => {
   sound.wander(dt, body.position, !sunny);
   sun.target.position.copy(body.position);
   sun.position.copy(body.position).add(SUN);
+  if (activeDance) danceTime = (danceTime + dt * (DANCE_BPM[activeDance] / 60) * Math.PI * 2) % (Math.PI * 8);
   for (const player of players) {
+    if (activeDance && player.danceBones) {
+      if (player.danceRest) for (const [bone, q] of player.danceRest) bone.quaternion.copy(q);
+      player.mixer.update(dt);
+      player.root.updateMatrixWorld(true);
+      applyDance(player.danceBones, activeDance, danceTime, 1);
+      continue;
+    }
     player.left -= dt;
     if (player.left <= 0) {
       player.now = (player.now + 1) % player.clips.length;

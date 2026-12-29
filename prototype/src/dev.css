@@ -3,14 +3,14 @@
   top: 16px;
   right: 16px;
   z-index: 90;
-  width: 292px;
+  width: 332px;
   max-height: calc(100vh - 32px);
   overflow: auto;
   padding: 14px 16px 16px;
   border-radius: 8px;
   background: rgb(18 20 25 / 0.94);
   color: #f3ead6;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.4;
 }
 #dev[hidden] {
@@ -18,20 +18,45 @@
 }
 #dev h2 {
   margin: 12px 0 6px;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
-  opacity: 0.75;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.72;
 }
 #dev h2:first-child {
   margin-top: 0;
 }
+#dev details {
+  margin: 8px 0 0;
+  border-top: 1px solid rgb(243 234 214 / 0.14);
+  padding-top: 6px;
+}
+#dev summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin-bottom: 6px;
+  user-select: none;
+}
+#dev summary:hover {
+  opacity: 1;
+}
+#dev p.note {
+  margin: 4px 0 6px;
+  font-size: 12px;
+  opacity: 0.78;
+}
 #dev div {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
 }
 #dev button {
-  padding: 5px 9px;
+  padding: 4px 8px;
   border: 1px solid rgb(243 234 214 / 0.28);
   border-radius: 5px;
   background: none;
@@ -46,6 +71,14 @@
 #dev button[aria-pressed="true"] {
   border-color: #f7b011;
   color: #f7b011;
+}
+#dev button.ok {
+  border-color: rgb(94 214 142 / 0.65);
+  color: #8ee8b2;
+}
+#dev button.bad {
+  border-color: rgb(235 95 75 / 0.65);
+  color: #ff9d8e;
 }
 #dev pre {
   margin: 6px 0;

@@ -98,8 +98,12 @@ async function boot(): Promise<void> {
   const loop = (game = new Game(stage, catalog, materials, player, controls, views, hud, camera, saved));
   const garage = new Garage(stage, materials, renderer, scene, camera, saved?.vehicles ?? []);
   const sound = new Sound(["plaza", "viento"]);
-  settings.follow(({ volume }) => (sound.volume = volume / 100));
+  settings.follow(({ volume, ambient, effects, infected, music }) => {
+    sound.volume = volume / 100;
+    sound.channels({ ambient: ambient / 100, effects: effects / 100, infected: infected / 100, music: music / 100 });
+  });
   menu.onMove = (taken) => sound.tick(taken);
+  menu.onOpenOptions = () => void sound.start();
   const horde = new Horde(stage, materials, renderer, scene, camera);
   const story = new Story({ game: loop, player, stage, hud, horde, sound, controls, materials, shapes: catalog.shapes, camera }, saved?.story ?? null);
   loop.onJoin = (joined) => (garage.join(joined), story.join(joined));
@@ -136,6 +140,8 @@ async function boot(): Promise<void> {
   const fight = new Fight({ player, game: loop, horde, plight, hud, controls, torch, stage, materials, camera, views });
   story.brace(fight);
   fight.onClash = (clash, at, pitch) => sound.clash(clash, at, pitch);
+  fight.onEmpty = () => sound.dryFire();
+  fight.onTape = () => sound.tape();
   fight.onBreak = (at) => sound.shatter(at);
   scene.add(fight.missile);
   const uses = new Uses({ game: loop, fight, plight, story, torch, hud, sound });
@@ -143,6 +149,7 @@ async function boot(): Promise<void> {
   const ride = new Ride({ game: loop, garage, horde, hud, controls, player, stage, torch, views, camera, sound });
   const life = new Life({ stage, materials, renderer, scene, camera, player, horde, people, say: (words) => story.telling || hud.say(words, 3200) });
   life.story = story;
+  life.wings = (x, y, z) => sound.flock(new THREE.Vector3(x, y, z));
   const pulse = new Pulse({ sound, horde, player, wounds: loop.wounds });
   const riddles = new Riddles({ game: loop, player, stage, hud, horde, sound, views, controls, story });
   riddles.join(level);
@@ -253,7 +260,10 @@ async function boot(): Promise<void> {
   controls.onPlaying = (mode) => {
     skip.hidden = !story.prologue;
     hud.playing(mode);
-    if (!mode) menu.where(story.date);
+    if (!mode) {
+      menu.where(story.date);
+      menu.soundDetail(sound.detail);
+    }
     menu.show(!mode);
     status.show(mode !== null);
     if (mode) story.begin();
@@ -282,7 +292,7 @@ async function boot(): Promise<void> {
     if (code === "KeyT" && TESTING) setMood(stage.sky.weather.name === "dia23" ? "dia0" : "dia23");
     loop.press(code);
   };
-  panel({ game: loop, player, stage, story, horde, travel, controls, hud, camera, views }); // dev
+  panel({ game: loop, player, stage, story, horde, travel, controls, hud, camera, views, torch, sound }); // dev
   addEventListener("keydown", (event) => {
     if (event.code !== "F3" || event.repeat) return;
     event.preventDefault();
@@ -293,6 +303,7 @@ async function boot(): Promise<void> {
   let last = performance.now();
   let clock = 0, heard = 0;
   let spent = 0, frames = 0, worst = 0;
+  let warnedDay = -1;
 
   renderer.setAnimationLoop((now) => {
     const real = Math.max(0, (now - last) / 1000);
@@ -320,7 +331,14 @@ async function boot(): Promise<void> {
       sound.listen(camera);
     }
     if (controls.playing && !peak.silent) sound.wander(dt, player.position, isDay23());
+    const wantTheme = menu.optionsOpen || (!!controls.playing && !map.shown && story.crucial && !radio.on && !sound.anyRadio);
+    sound.theme(wantTheme ? (menu.optionsOpen ? 0.45 : 0.32) : 0, menu.optionsOpen ? 0.6 : 1.5);
+    stage.sky.weather.flowing = !!controls.playing && !map.shown;
     stage.update(dt, clock, camera, renderer.domElement.height);
+    if (controls.playing && !story.prologue && stage.sky.weather.darkness >= 0.65 && warnedDay !== story.date && !loop.has("linterna")) {
+      warnedDay = story.date;
+      hud.say("Está cayendo la noche. Necesito una linterna.", 4200);
+    }
     life.update(dt, clock);
     uses.update(controls.playing ? dt : 0);
     radio.update(controls.playing ? dt : 0);
@@ -334,6 +352,7 @@ async function boot(): Promise<void> {
       body.father.group.visible = views.outside;
       body.father.glowing = torch.shining;
       body.father.haze = torch.haze;
+      body.father.groove = radio.on ? radio.groove(player.position) : sound.groove;
       if (views.outside) body.father.update(dt, player, stage.climate, camera, torch.raised);
       body.shade.update(renderer, stage.climate);
     }
@@ -384,6 +403,10 @@ async function boot(): Promise<void> {
       body?.father.face(player);
     },
     setMood: (name) => setMood(name, true),
+    setTime: (phase: number) => {
+      stage.sky.weather.setTime(phase);
+      stage.rooms.night = stage.sky.weather.darkness;
+    },
     setView,
     inside: { peak, riddles, radio, story, life, puddles, people, folk, horde, plight, fight, sound, torch, player, camera, views, stage, game: loop, garage, ride, controls, scene, renderer, father: () => body?.father, hands: () => hands },
   };
@@ -398,6 +421,7 @@ declare global {
       /** Metres and radians in Three.js space: the street runs along -z. */
       teleport(x: number, z: number, yaw?: number, pitch?: number, y?: number): void;
       setMood(name: MoodName): void;
+      setTime(phase: number): void;
       setView(name: ViewName): void;
       /** The running parts, for checks that need more than a picture. */
       inside: Record<string, unknown>;

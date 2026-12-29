@@ -31,7 +31,12 @@
       <section id="options" class="page" aria-label="Opciones" hidden>
         <h2>Opciones</h2>
         <button id="whole" type="button" role="switch" aria-checked="false"><span>Pantalla completa</span><i></i></button>
-        <label><span>Volumen</span><input id="volume" type="range" min="0" max="100" step="5" /><output></output></label>
+        <label><span>Volumen general</span><input id="volume" type="range" min="0" max="100" step="5" /><output></output></label>
+        <label><span>Ambiente y viento</span><input id="ambient" type="range" min="0" max="100" step="5" /><output></output></label>
+        <label><span>Pasos, puertas y mundo</span><input id="effects" type="range" min="0" max="100" step="5" /><output></output></label>
+        <label><span>Infectados</span><input id="infected" type="range" min="0" max="100" step="5" /><output></output></label>
+        <label><span>Música y radio</span><input id="music" type="range" min="0" max="100" step="5" /><output></output></label>
+        <p id="sound-detail" style="margin:6px 0 10px;font-size:0.85em;opacity:0.78;max-width:46ch;"></p>
         <label><span>Sensibilidad del ratón</span><input id="look" type="range" min="20" max="200" step="10" /><output></output></label>
         <button id="frames" type="button" role="switch" aria-checked="false"><span>Cuadros por segundo</span><i></i></button>
         <button class="back" type="button">Volver</button>
@@ -88,8 +93,8 @@
         <p>© 2026 CarlosLeonCode. Este juego se puede ver, compartir y modificar, sin ganar dinero con él. Código: PolyForm Noncommercial 1.0.0. Modelos, historia, textos y sonidos propios: CC BY-NC-SA 4.0. Detalle en <a href="./LICENCIA.txt" target="_blank" rel="noopener">LICENCIA.txt</a>.</p>
         <h3>Sonido de Bogotá</h3>
         <p>Plaza de Bolívar: <a href="https://freesound.org/people/freeaudiolab/sounds/152906/" target="_blank" rel="noopener">freeaudiolab</a>, CC BY-NC 4.0. Se usa un fragmento, con el volumen ajustado.</p>
-        <h3>Música de la radio</h3>
-        <p>“Cumbia”: <a href="https://freesound.org/s/663170/" target="_blank" rel="noopener">Tomentum+</a>, CC BY 4.0. “salsa loop intro 110 bpm”: <a href="https://freesound.org/s/252624/" target="_blank" rel="noopener">oymaldonado</a>, CC BY 4.0. Se recortaron y se ajustó su volumen.</p>
+        <h3>Música del juego y de la radio</h3>
+        <p>“Bogotá Rain” (tema principal), “Fiesta en los Tambores” (cumbia), “Vallenato Parrandero” (vallenato), “Vuelta y Va” (salsa) y “Mueva la Alpargata” (carranga): creadas por el autor con <a href="https://suno.com" target="_blank" rel="noopener">Suno</a> para uso no comercial. Se ajustó su volumen y duración.</p>
         <h3>Mapas</h3>
         <p>Edificios: <a href="https://datosabiertos.bogota.gov.co/dataset/construccion" target="_blank" rel="noopener">Catastro Distrital de Bogotá (UAECD)</a>, CC BY 4.0. Calles y parques: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, ODbL.</p>
         <h3>Pasos, puertas, motores, armas, infectados y ambiente</h3>

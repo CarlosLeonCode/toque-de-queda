@@ -51,6 +51,8 @@ export interface Stuff {
   has(flag: string): boolean;
   /** Something is heard, so many metres away. */
   noise(reach: number, x: number, z: number): void;
+  /** Wings burst upward when a flock scatters. */
+  wings?(x: number, y: number, z: number): void;
   /** The father says something. */
   say(words: string): void;
 }

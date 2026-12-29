@@ -7,7 +7,13 @@ import type { Sound, Tune } from "./sound";
 import type { Thing } from "./things";
 
 /** What each thing makes the radio play. */
-const PLAYS: Partial<Record<ItemId, Tune>> = { radio_portatil: "estatica", casete_cumbia: "cumbia", casete_salsa: "salsa" };
+const PLAYS: Partial<Record<ItemId, Tune>> = {
+  radio_portatil: "estatica",
+  casete_cumbia: "cumbia",
+  casete_salsa: "salsa",
+  casete_vallenato: "vallenato",
+  disco_carranga: "carranga",
+};
 /** Seconds that a set of batteries lasts, and between two times that they hear it. */
 const LASTS = 60, AGAIN = 2.5;
 /** Metres from which they come to it: farther than to a bottle. */
@@ -22,7 +28,7 @@ interface Parts {
 
 /** The portable radio: left on the floor and playing, it draws them away from him. */
 export class Radio {
-  private playing: { thing: Thing; at: THREE.Vector3; left: number; next: number; hush: () => void } | null = null;
+  private playing: { thing: Thing; tune: Tune; at: THREE.Vector3; left: number; next: number; hush: () => void } | null = null;
 
   constructor(private readonly parts: Parts) {
     const { game } = parts, { onUse, offers } = game;
@@ -32,6 +38,13 @@ export class Radio {
 
   get on(): boolean {
     return this.playing !== null;
+  }
+
+  /** Music genre heard near `at` (for dancing), or null for silence / static. */
+  groove(at: THREE.Vector3): Exclude<Tune, "estatica"> | null {
+    const { playing } = this;
+    if (!playing || playing.tune === "estatica") return null;
+    return playing.at.distanceTo(at) <= 12 ? playing.tune : null;
   }
 
   /** @param dt nothing while the game waits */
@@ -69,7 +82,8 @@ export class Radio {
     pack.remove("pilas");
     this.stop(null);
     const at = new THREE.Vector3(thing.x, thing.y + 0.1, thing.z);
-    this.playing = { thing, at, left: LASTS, next: 1.2, hush: sound.radio(PLAYS[id]!, at) };
+    const tune = PLAYS[id]!;
+    this.playing = { thing, tune, at, left: LASTS, next: 1.2, hush: sound.radio(tune, at) };
     game.leave();
     game.changed();
     hud.say("La radio los va a atraer durante un minuto. Aléjate", 3600);

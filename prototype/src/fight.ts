@@ -79,6 +79,8 @@ export class Fight {
   /** Without a place it sounds in his own hands. */
   onBreak: (at: THREE.Vector3) => void = () => {};
   onClash: (clash: Clash, at: THREE.Vector3 | undefined, pitch: number) => void = () => {};
+  onEmpty: () => void = () => {};
+  onTape: () => void = () => {};
   private armory: Armory | null = null;
   private father: Father | null = null;
   private hands: Hands | null = null;
@@ -115,6 +117,7 @@ export class Fight {
     this.missile.add(spark());
     this.guns = new Gunplay(parts);
     this.guns.onClash = (clash, at, pitch) => this.onClash(clash, at, pitch);
+    this.guns.onEmpty = () => this.onEmpty();
     this.guns.onFinish = (who) => this.bury(who);
     game.onUse = (id) => (id === "vendas" ? plight.bandage() : id === "cinta" ? this.repair() : this.wield(id));
     game.offers = (id) => this.offers(id);
@@ -453,6 +456,7 @@ export class Fight {
     const id = this.blows.wanted && worn.includes(this.blows.wanted) ? this.blows.wanted : worn.sort((a, b) => this.state(b) - this.state(a))[0];
     if (!id) return "Nada de lo que llevas necesita cinta";
     const name = within(kind(id).name);
+    this.onTape();
     return plight.mend({
       stuff: "cinta",
       words: `Estás reparando: ${name}. No te muevas`,

@@ -79,6 +79,8 @@ function make(plan: Exclude<Plan, { kind: "stray" }>, stuff: Stuff): Piece {
 export class Life {
   /** What has happened, once there is a story: errands change what stands there. */
   story: StoryView | null = null;
+  /** Optional sound hook for wing-flaps when flocks scatter. */
+  wings: ((x: number, y: number, z: number) => void) | null = null;
   /** For whoever can be given something. */
   game: ReturnType<Stuff["hands"]> = null;
   /** Those of the zone where he is. */
@@ -190,6 +192,7 @@ export class Life {
       hands: () => this.game,
       has: (flag) => this.story?.has(flag) ?? false,
       noise: (reach, x, z) => player.noises.startle(AT.set(x, grid!.floor(x, z), z), reach),
+      wings: (x, y, z) => this.wings?.(x, y, z),
     };
     const plans = PLACES[level.name]!;
     let dog: { gltf: GLTF; route: Route } | null = null;

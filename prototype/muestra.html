@@ -11,6 +11,10 @@
       nav { position: fixed; top: 14px; left: 14px; right: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
       button { font: inherit; padding: 8px 14px; border: 0; border-radius: 8px; background: #fff; color: inherit; cursor: pointer; }
       button:hover, button:focus-visible { background: #ffd23f; outline: none; }
+      button[aria-pressed="true"] { background: #ffd23f; font-weight: 700; }
+      #dance { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 4px 8px; border-radius: 8px; background: #1d2329cc; color: #fff; font-size: 13px; }
+      #dance button { padding: 5px 10px; font-size: 13px; background: #fff; color: #1d2329; }
+      #dance button[aria-pressed="true"] { background: #ffd23f; color: #1d2329; font-weight: 700; }
       #dot { position: fixed; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px #0006; pointer-events: none; }
       #prompt { position: fixed; left: 50%; top: 56%; transform: translateX(-50%); padding: 6px 14px; border-radius: 8px; background: #1d2329; color: #fff; pointer-events: none; }
       #prompt[hidden] { display: none; }
@@ -23,7 +27,7 @@
     <canvas id="view"></canvas>
     <i id="dot"></i>
     <p id="prompt" hidden></p>
-    <nav id="sections"></nav>
+    <nav id="sections"><div id="dance"><span>Baile:</span></div></nav>
     <p id="help">Cargando…</p>
     <p id="sound">Clic en el mapa para activar el sonido</p>
     <script type="module" src="/src/muestra.ts"></script>
