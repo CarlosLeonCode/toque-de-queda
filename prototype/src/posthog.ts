@@ -11,7 +11,7 @@ export type Details = Record<string, string | number | boolean>;
 
 /** Only what the game tells, the visit and the failures. The library would also follow
  *  every click and could record the screen: what is off here stays off, whatever the
- *  project says on the website. Options (game.html) tells the player what is sent. */
+ *  project says on the website. The terms (terminos.html) tell everybody what is sent. */
 const ONLY: Partial<PostHogConfig> = {
   defaults: "2026-08-30",
   persistence: "localStorage",
@@ -29,19 +29,9 @@ const ONLY: Partial<PostHogConfig> = {
   advanced_disable_flags: true,
 };
 
-/** Starts PostHog the first time he agrees to count, and stops or resumes it when he
- *  changes his mind. No cookies: the browser keeps the number in localStorage. */
-export function consent(agrees: boolean): void {
-  if (!agrees) {
-    if (!posthog.__loaded || posthog.has_opted_out_capturing()) return;
-    // With true the library forgets the number of the device too: nothing links him
-    // to what was sent if he ever comes back.
-    posthog.reset(true);
-    posthog.opt_out_capturing();
-    return;
-  }
-  if (!posthog.__loaded) posthog.init(KEY, { ...ONLY, api_host: HOST });
-  if (posthog.has_opted_out_capturing()) posthog.opt_in_capturing({ captureEventName: false });
+/** No cookies: the browser keeps the number in localStorage. */
+export function start(): void {
+  posthog.init(KEY, { ...ONLY, api_host: HOST });
 }
 
 /** It outlives the page, and the game goes on whether it arrives or not. */

@@ -414,6 +414,13 @@
   left: var(--edge);
   opacity: 0.45;
 }
+#version a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+#version:hover {
+  opacity: 0.9;
+}
 #legend {
   right: var(--edge);
   display: flex;

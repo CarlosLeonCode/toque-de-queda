@@ -1,2 +1,3 @@
-# The game is at /game, without the ending of the file.
-/game  /game.html  200
+# Every page without the ending of its file.
+/game      /game.html      200
+/terminos  /terminos.html  200

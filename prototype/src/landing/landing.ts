@@ -1,6 +1,4 @@
-import { Settings } from "../interface/settings";
 import { Stats } from "../stats";
-import { counts } from "../stats.key";
 
 /** The page of the game, at the root of the site: what it is, before /game. */
 
@@ -85,13 +83,7 @@ for (const slot of slots) {
 }
 
 // ---------------------------------------------------------------- the visits
-if (counts) {
-  const settings = new Settings(), count = one("#count");
-  for (const id of ["#count", "#counted"]) one(id).hidden = false;
-  settings.follow(({ stats }) => count.setAttribute("aria-checked", String(stats)));
-  count.addEventListener("click", () => settings.set({ stats: !settings.now.stats }));
-  // The page first; what counts it, once it can be seen.
-  const start = () => void new Stats(settings);
-  if (document.readyState === "complete") start();
-  else addEventListener("load", start);
-}
+// The page first; what counts it, once it can be seen.
+const count = () => void new Stats();
+if (document.readyState === "complete") count();
+else addEventListener("load", count);

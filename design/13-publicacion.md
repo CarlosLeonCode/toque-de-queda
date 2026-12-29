@@ -8,6 +8,7 @@ Estado: 29 de diciembre de 2026. **Publicado en https://toque-de-queda.netlify.a
 |---|---|---|
 | `/` | La página de presentación | `prototype/index.html` |
 | `/game` | El juego | `prototype/game.html` |
+| `/terminos` | Términos y condiciones, con lo que se cuenta. No los revisó un abogado | `prototype/terminos.html` |
 
 `npm --prefix prototype run build` deja el sitio en `prototype/dist`: 256 archivos, 101 MB. La presentación pesa 1,5 MB, y el tráiler, entre 7 y 9, se baja solo si alguien lo abre. Para abrir el juego se bajan 17,5 MB, y cada zona suma entre 4 y 12 la primera vez que se visita. Si una descarga se corta, se intenta de nuevo hasta tres veces.
 
@@ -43,7 +44,7 @@ Si se queda corto, itch.io acepta hasta 500 MB en total y 200 MB por archivo. Ha
 
 **Aprobadas por el autor el 28 de diciembre de 2026: uso no comercial.** El resumen está en [LICENCIA.md](../LICENCIA.md) y los textos oficiales, en `licencias/`. Salen con el juego y se nombran en Créditos.
 
-El autor firma como **CarlosLeonCode** (decidido el 28 de diciembre de 2026), sin correo ni enlaces. El nombre va en la línea «Required Notice» de `LICENCIA.md` y en los créditos del juego.
+El autor firma como **CarlosLeonCode** (decidido el 28 de diciembre de 2026), sin correo. Desde el 29 de diciembre de 2026, en la página de presentación su nombre lleva a https://carlosleoncode.com, a pedido suyo; en el juego sigue sin enlace. El nombre va en la línea «Required Notice» de `LICENCIA.md` y en los créditos del juego.
 
 | Parte | Licencia |
 |---|---|

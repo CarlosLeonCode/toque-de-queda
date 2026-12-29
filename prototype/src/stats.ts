@@ -1,4 +1,3 @@
-import type { Settings } from "./interface/settings";
 import type { Details } from "./posthog";
 import { counts } from "./stats.key";
 import type { Heir } from "./story/ending";
@@ -21,19 +20,13 @@ export class Stats {
   /** What happened before the sender was there, or null when nothing has to wait. */
   private waiting: [string, Details][] | null = [];
 
-  constructor(private readonly settings: Settings) {
+  constructor() {
     if (!counts) return;
-    let asked = false;
-    settings.follow(({ stats }) => {
-      this.sender?.consent(stats);
-      if (!stats || asked) return;
-      asked = true;
-      import("./posthog").then((sender) => {
-        this.sender = sender;
-        sender.consent(settings.now.stats);
-        for (const [event, more] of this.waiting ?? []) this.tell(event, more);
-      }).catch(() => console.info("No statistics: this browser does not let them through")).finally(() => (this.waiting = null));
-    });
+    import("./posthog").then((sender) => {
+      sender.start();
+      this.sender = sender;
+      for (const [event, more] of this.waiting ?? []) this.tell(event, more);
+    }).catch(() => console.info("No statistics: this browser does not let them through")).finally(() => (this.waiting = null));
     const leaves = () => this.untold > LEAST * 60 && this.minutes();
     addEventListener("pagehide", leaves);
     document.addEventListener("visibilitychange", () => document.hidden && leaves());
@@ -109,7 +102,7 @@ export class Stats {
   }
 
   private tell(event: string, more: Details = {}): void {
-    if (!counts || !this.settings.now.stats) return;
+    if (!counts) return;
     if (this.sender) this.sender.send(event, more);
     else this.waiting?.push([event, more]);
   }

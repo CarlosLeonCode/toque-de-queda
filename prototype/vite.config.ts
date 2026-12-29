@@ -56,8 +56,8 @@ function publish(): Plugin {
   };
 }
 
-/** Two pages: what the game is, at the root, and the game itself, at /game. */
-const input = ["index.html", "game.html"].map((page) => resolve(import.meta.dirname, page));
+/** What the game is, at the root; the game itself, at /game; and the terms, at /terminos. */
+const input = ["index.html", "game.html", "terminos.html"].map((page) => resolve(import.meta.dirname, page));
 
 /** What both pages share has a plain name: a blocker that takes it for a tracker
  *  because of the name would leave him without a game. Only what sends keeps its own. */

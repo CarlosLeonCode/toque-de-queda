@@ -2,7 +2,7 @@
 
 Decidido por el autor el 29 de diciembre de 2026: medir cuántas personas entran, cuántas juegan, desde dónde, a qué horas y cuánto tiempo, con **PostHog**. El juego no tiene servidor propio, así que envía avisos cortos a ese servicio.
 
-**Sin clave no se envía nada**, y el juego no muestra la opción. Así queda cualquier copia que alguien descargue del repositorio.
+**Sin clave no se envía nada.** Así queda cualquier copia que alguien descargue del repositorio.
 
 ## Antes de publicar
 
@@ -47,7 +47,7 @@ El asistente de PostHog la dejó en `prototype/.env`, que no está en git:
 - **Quién es quién:** un número al azar, guardado en el navegador, distingue a cada jugador. No hay nombre, correo ni cookies.
 - **Lo que PostHog agrega a cada aviso:** navegador, sistema, idioma, tamaño de pantalla y zona horaria. El país y la ciudad los calcula a partir de la conexión; la ciudad es aproximada.
 - **Lo que está apagado:** registrar clics, grabar la pantalla, mapas de calor y encuestas. Se apaga en `ONLY`, en `posthog.ts`, y vale aunque el sitio de PostHog lo tenga activado.
-- **Se puede apagar** en Opciones o al pie de la página de presentación, y entonces se borra ese número. Es el mismo ajuste en las dos. Empieza apagado si el navegador pide que no lo sigan.
+- **Se cuenta a todos** (decidido por el autor el 29 de diciembre de 2026): no hay interruptor en el juego ni en la página de presentación. Lo que se cuenta está explicado en los [términos y condiciones](../prototype/terminos.html), en `/terminos`, con enlace desde el pie de la página y la portada del juego.
 - **No cuentan** el juego en desarrollo ni el modo de prueba.
 
 ## Cómo leerlo
@@ -75,4 +75,4 @@ Cada pregunta es un gráfico de tipo *Trends*:
 - El plan gratis llega a un millón de avisos al mes y guarda los datos un año ([precios](https://posthog.com/pricing), revisado el 29 de diciembre de 2026). Una partida entera usa unos 100, según una estimación.
 - **Los nombres de los avisos no se cambian:** los gráficos de PostHog los buscan tal como están escritos.
 
-El código está en `prototype/src/stats.ts`, que decide qué se avisa, y en `posthog.ts`, que lo envía. **`posthog.ts` se pide aparte y nada lo espera:** hay navegadores que lo bloquean, y el juego tiene que abrir igual. Si se agrega un dato, se agrega también aquí, en el texto de Opciones y al pie de la página de presentación.
+El código está en `prototype/src/stats.ts`, que decide qué se avisa, y en `posthog.ts`, que lo envía. **`posthog.ts` se pide aparte y nada lo espera:** hay navegadores que lo bloquean, y el juego tiene que abrir igual. Si se agrega un dato, se agrega también aquí y en `prototype/terminos.html`, y ahí se cambia la fecha.

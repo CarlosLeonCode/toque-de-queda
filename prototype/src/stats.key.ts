@@ -1,5 +1,5 @@
 /** Where the anonymous numbers go (stats.ts). While KEY or HOST is empty nothing is
- *  sent and the game does not speak of it. Both come from .env (see .env.example),
+ *  sent. Both come from .env (see .env.example),
  *  which Vite reads when it builds. */
 
 /** The "Project token" of PostHog. It is public: with it one can send, not read. */
