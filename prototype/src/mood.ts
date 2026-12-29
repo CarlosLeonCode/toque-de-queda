@@ -20,6 +20,8 @@ interface Mood {
   roomGround: THREE.Color;
   /** How soon that soft light fades in corners and under eaves. */
   curve: number;
+  /** Ambient floor kept in unlit corners and interiors (lower at night so flashlights matter). */
+  darkest: number;
   reflection: THREE.Color;
   /** Haze and sky are authored as they should look on screen. */
   haze: THREE.Color;
@@ -50,6 +52,7 @@ const MOODS: Record<MoodName, Mood> = {
     roomSky: light("b3cbea", 1.9),
     roomGround: light("e2c7a2", 1.9),
     curve: 2.1,
+    darkest: 0.08,
     reflection: light("93c3ee", 0.85),
     haze: light("7fa8d8", 1),
     hazeReach: 1200,
@@ -63,32 +66,91 @@ const MOODS: Record<MoodName, Mood> = {
     lamps: 0,
     sign: 0.6,
   },
-  // Overcast, the last light of the day, something burning far away. It is dark
-  // without being grey: what light there is keeps the colours clean.
+  // Overcast dusk, last warm light of the day: moody and dark without turning grey,
+  // keeping flat colours alive and carving relief across the cobbles.
   dia23: {
-    sunElevation: 52,
-    sunAzimuth: 38,
-    sun: light("e6d6c0", 0.42),
-    softness: 0.52,
-    skyLight: light("8fa6c8", 0.52),
-    groundLight: light("a2856a", 0.32),
-    roomSky: light("8fa6c8", 0.52),
-    roomGround: light("a2856a", 0.32),
-    curve: 1.7,
-    reflection: light("6f7f92", 0.35),
-    haze: light("454a50", 1),
-    hazeReach: 420,
-    veil: light("454a50", 1),
+    sunElevation: 15,
+    sunAzimuth: 34,
+    sun: light("ffb673", 1.45),
+    softness: 0.2,
+    skyLight: light("7492c2", 0.52),
+    groundLight: light("986c52", 0.36),
+    roomSky: light("758eb0", 0.44),
+    roomGround: light("8c6e58", 0.3),
+    curve: 1.8,
+    darkest: 0.05,
+    reflection: light("6f82a0", 0.38),
+    haze: light("454a5c", 1),
+    hazeReach: 440,
+    veil: light("454a5c", 1),
     veilMost: 0,
-    hill: light("161c24", 1),
-    hillMass: 0.86,
-    zenith: light("191f2a", 1),
-    horizon: light("8a6a4a", 1),
-    clouds: 1,
-    lamps: 1,
-    sign: 0.12,
+    hill: light("192130", 1),
+    hillMass: 0.76,
+    zenith: light("1b2840", 1),
+    horizon: light("c96f3e", 1),
+    clouds: 0.94,
+    lamps: 0.88,
+    sign: 0.16,
   },
 };
+
+/** Overcast afternoon on Day 23+ before dusk sets in. */
+const AFTERNOON: Mood = {
+  ...MOODS.dia23,
+  sunElevation: 32,
+  sunAzimuth: 32,
+  sun: light("ffe2be", 2.35),
+  softness: 0.16,
+  skyLight: light("9ab5da", 0.88),
+  groundLight: light("ab9077", 0.64),
+  roomSky: light("9db2cc", 0.72),
+  roomGround: light("aa927b", 0.56),
+  curve: 1.55,
+  darkest: 0.085,
+  reflection: light("8ba3bf", 0.55),
+  haze: light("6f7c92", 1),
+  hazeReach: 720,
+  hill: light("2e3a4d", 1),
+  hillMass: 0.45,
+  zenith: light("3e5270", 1),
+  horizon: light("b89a82", 1),
+  clouds: 0.82,
+  lamps: 0.22,
+  sign: 0.22,
+};
+
+/** Deep Bogotá night: cool moonlight silhouettes and warm glowing lamps; a flashlight is essential. */
+const NIGHT: Mood = {
+  ...MOODS.dia23,
+  sunElevation: 38,
+  sunAzimuth: 52,
+  sun: light("6d89bd", 0.2),
+  softness: 0.32,
+  skyLight: light("2c3e5e", 0.15),
+  groundLight: light("171d2a", 0.07),
+  roomSky: light("222e46", 0.11),
+  roomGround: light("141923", 0.05),
+  curve: 2.6,
+  darkest: 0.014,
+  reflection: light("26344d", 0.14),
+  haze: light("090d16", 1),
+  hazeReach: 230,
+  hill: light("060910", 1),
+  hillMass: 0.92,
+  zenith: light("060a14", 1),
+  horizon: light("141f33", 1),
+  clouds: 0.88,
+  lamps: 1,
+  sign: 0.3,
+};
+
+/** Seconds for a full playable transition from overcast afternoon (0) to deep night (1). */
+const DAY_SPAN = 360;
+/** Default starting point on Day 23+ (late afternoon) and for late/urgent zones. */
+const START_PHASE = 0.18;
+const LATE_PHASE = 0.56;
+/** Only re-upload uniforms/shadows when phase moves meaningfully. */
+const PHASE_STEP = 0.004;
 
 /** The first sun after all of it, low in the east; only the end of the story has it. */
 const DAWN: Mood = {
@@ -99,6 +161,7 @@ const DAWN: Mood = {
   softness: 0.08,
   skyLight: light("b4b6d8", 0.95),
   groundLight: light("e0a67c", 0.8),
+  darkest: 0.07,
   reflection: light("d8b4a4", 0.6),
   haze: light("c79a84", 1),
   hazeReach: 900,
@@ -194,6 +257,14 @@ export class Weather {
   readonly toSun = new THREE.Vector3();
   /** 0 is Day 0 and 1 is Day 23. */
   private mix = 1;
+  /** Time of day on Day 23+: 0 overcast afternoon, 0.5 warm dusk, 1 deep night. */
+  private phase = START_PHASE;
+  private appliedPhase = START_PHASE;
+  private readonly dayNow: Mood = structuredCloneMood(AFTERNOON);
+  /** Whether the day clock advances (paused in lobby, map, and Day 0). */
+  flowing = false;
+  /** Set true by tests/dev controls so automatic progression holds still until reset. */
+  private pinned = false;
   /** The whole level fits one shadow map, so it never swims while walking. */
   private readonly centre = new THREE.Vector3();
   private half = HALF;
@@ -230,6 +301,9 @@ export class Weather {
   /** The sun and the lamps go to a level: these are the ones that it has. */
   over(level: string, lamps: THREE.Vector3[]): void {
     const { sun, centre } = this, { centre: [x, z], half, stride = 0, candles = [], cold = [], hills = [-1, 0] } = LEVELS[level]!.sky!;
+    if (!this.pinned && LEVELS[level]!.late && this.phase < LATE_PHASE) {
+      this.phase = this.appliedPhase = LATE_PHASE;
+    }
     this.materials.air.uHillReach.value.set(...hills);
     this.city = hills[0] >= 0;
     this.half = half;
@@ -264,6 +338,30 @@ export class Weather {
     }
   }
 
+  /** Jump to a specific time of day (0 afternoon, 0.5 dusk, 1 deep night). */
+  setTime(phase: number): void {
+    this.pinned = true;
+    this.phase = this.appliedPhase = THREE.MathUtils.clamp(phase, 0, 1);
+    this.apply();
+  }
+
+  /** Reset the day clock when waking up after sleeping. */
+  resetDay(phase = START_PHASE): void {
+    this.pinned = false;
+    this.phase = this.appliedPhase = THREE.MathUtils.clamp(phase, 0, 1);
+    this.apply();
+  }
+
+  /** Current time-of-day progress on Day 23+ (0 afternoon -> 1 deep night). */
+  get time(): number {
+    return this.phase;
+  }
+
+  /** Effective darkness right now (0 on Day 0 / Dawn, 0..1 on Day 23+). */
+  get darkness(): number {
+    return this.dawned ? 0 : this.gloom * this.phase;
+  }
+
   private dawned = false;
 
   /** It gets light, and stays so. */
@@ -289,21 +387,36 @@ export class Weather {
     this.sky.uniforms.uTime!.value = time;
     this.clouds.update(time, this.gloom);
     const goal = this.name === "dia23" ? 1 : 0;
+    let changed = false;
     if (this.mix !== goal) {
       this.mix = THREE.MathUtils.clamp(this.mix + Math.sign(goal - this.mix) * (dt / 1.6), 0, 1);
-      this.apply();
+      changed = true;
     }
+    if (this.flowing && !this.pinned && !this.dawned && this.name === "dia23" && this.phase < 1) {
+      this.phase = Math.min(1, this.phase + dt / DAY_SPAN);
+      if (this.phase - this.appliedPhase >= PHASE_STEP || this.phase === 1) {
+        this.appliedPhase = this.phase;
+        changed = true;
+      }
+    }
+    if (changed) this.apply();
+    const lampPower = THREE.MathUtils.lerp(LAMP_POWER, LAMP_NIGHT, THREE.MathUtils.smoothstep(this.darkness, 0.4, 1));
+    const bulbGlow = THREE.MathUtils.lerp(2.2, 3.1, THREE.MathUtils.smoothstep(this.darkness, 0.4, 1));
     this.lamps.forEach((lamp, i) => {
       const power = this.now.lamps * (this.candles.includes(i) ? burning(time, i) : faltering(time, i, this.mains));
-      lamp.intensity = power * LAMP_POWER;
-      this.materials.heads[i]!.glow.value = 0.6 * (1 - this.now.lamps) + 2.3 * power;
+      lamp.intensity = power * lampPower;
+      this.materials.heads[i]!.glow.value = 0.6 * (1 - this.now.lamps) + bulbGlow * power;
     });
   }
 
   private apply(): void {
-    const { now, sun, materials } = this;
+    const { now, dayNow, sun, materials } = this;
     if (this.dawned) blend(now, DAWN, DAWN, 0);
-    else blend(now, MOODS.dia0, MOODS.dia23, this.gloom);
+    else {
+      if (this.phase < 0.5) blend(dayNow, AFTERNOON, MOODS.dia23, THREE.MathUtils.smoothstep(this.phase * 2, 0, 1));
+      else blend(dayNow, MOODS.dia23, NIGHT, THREE.MathUtils.smoothstep((this.phase - 0.5) * 2, 0, 1));
+      blend(now, MOODS.dia0, dayNow, this.gloom);
+    }
     const up = THREE.MathUtils.degToRad(now.sunElevation);
     const side = THREE.MathUtils.degToRad(now.sunAzimuth);
     this.toSun.set(-Math.sin(side) * Math.cos(up), Math.sin(up), Math.cos(side) * Math.cos(up));
@@ -325,6 +438,7 @@ export class Weather {
     materials.air.uRoomSky.value.copy(now.roomSky);
     materials.air.uRoomGround.value.copy(now.roomGround);
     materials.air.uCurve.value = now.curve;
+    materials.air.uDarkest.value = now.darkest;
     materials.air.uReflection.value.copy(now.reflection);
     materials.glow.off.value = 0.6 * (1 - now.lamps);
     materials.glow.sign.value = now.sign;
@@ -343,7 +457,8 @@ export class Weather {
   }
 }
 
-const LAMP_POWER = 6.5;
+const LAMP_POWER = 11.5;
+const LAMP_NIGHT = 15.5;
 
 function structuredCloneMood(mood: Mood): Mood {
   return Object.fromEntries(Object.entries(mood).map(([k, v]) => [k, v instanceof THREE.Color ? v.clone() : v])) as unknown as Mood;

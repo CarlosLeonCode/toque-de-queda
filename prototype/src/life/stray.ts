@@ -22,13 +22,13 @@ export interface StrayPlan {
 const FOOD: readonly (readonly [ItemId, string])[] = [["arepas", "una arepa"], ["huevos", "un huevo"], ["papa", "una papa"], ["queso", "queso"], ["chicharron", "chicharrón"], ["gallina", "gallina"], ["atun", "atún"]];
 /** [P] Everything that is said about him. */
 const TEXT = {
-  met: "El perro de la cuadra. Sigue vivo.",
+  met: "El perro de la cuadra… todavía sigue vivo.",
   give: (food: string) => `Darle ${food} al perro`,
   call: "Llamar al perro",
-  hungry: "Tiene hambre. No tengo nada para darle.",
-  eats: "Come sin dejar de mirarlo.",
-  growls: "El perro gruñe. Hay alguien cerca.",
-  gone: "El perro salió corriendo.",
+  hungry: "Anda con hambre. Y ahora no traes nada para darle.",
+  eats: "Come rápido, sin quitarte el ojo de encima.",
+  growls: "El perro gruñe. Alguien anda cerca.",
+  gone: "El perro se espantó y salió corriendo.",
   pet: "Acariciar al perro",
 };
 const BURIED = "perro_enterrado";

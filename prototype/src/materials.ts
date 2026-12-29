@@ -20,6 +20,8 @@ export interface AirUniforms {
   uVeilMost: THREE.IUniform<number>;
   /** How soon the sky's light fades where it hardly reaches: more on Day 0, whose shadows are deeper. */
   uCurve: THREE.IUniform<number>;
+  /** Floor share of ambient light left in unlit corners: drops sharply at night so a flashlight matters. */
+  uDarkest: THREE.IUniform<number>;
   /** Which of the two lights baked in the street counts: 1 for that of Day 0. */
   uNoon: THREE.IUniform<number>;
 }
@@ -72,6 +74,7 @@ const AIR = /* glsl */ `
   uniform vec3 uReflection;
   uniform float uGlow;
   uniform float uCurve;
+  uniform float uDarkest;
   uniform vec3 uVeil;
   uniform float uVeilMost;
   uniform vec3 uHill;
@@ -169,9 +172,9 @@ const AMBIENT = /* glsl */ `
   #elif defined( HOUSE )
     // The outer side of its doors stands in the street.
     ambient = mix( mix( uRoomGround, uRoomSky, worldUp * 0.5 + 0.5 ), ambient, smoothstep( ${OUTDOORS[0].toFixed(2)}, ${OUTDOORS[1].toFixed(2)}, vTint.a ) );
-    ambient = ambient * mix( ${DARKEST.toFixed(2)}, 1.0, pow( houseSky(), ${CURVE.toFixed(1)} ) ) + uBulbs * HOUSE.y * vLights.y * vLights.y;
+    ambient = ambient * mix( uDarkest, 1.0, pow( houseSky(), ${CURVE.toFixed(1)} ) ) + uBulbs * HOUSE.y * vLights.y * vLights.y;
   #elif SOURCE == 0
-    ambient *= mix( ${DARKEST.toFixed(2)}, 1.0, pow( vTint.a, uCurve ) );
+    ambient *= mix( uDarkest, 1.0, pow( vTint.a, uCurve ) );
   #endif
   reflectedLight.indirectDiffuse += diffuseColor.rgb * ambient;
   totalEmissiveRadiance += diffuseColor.rgb * uGlow;
@@ -337,6 +340,7 @@ export function createMaterials(): Materials {
     uVeil: { value: new THREE.Color() },
     uVeilMost: { value: 0 },
     uCurve: { value: CURVE },
+    uDarkest: { value: DARKEST },
     uNoon: { value: 0 },
     ...bodyUniforms(),
   };

@@ -9,6 +9,7 @@ import type { Hands } from "../hands";
 import type { Horde } from "../horde";
 import type { Hud } from "../hud";
 import type { Level } from "../level";
+import { LEVELS } from "../levels";
 import type { Position } from "../save";
 import type { Materials } from "../materials";
 import type { People } from "../people";
@@ -271,6 +272,10 @@ export class Story implements StoryView {
   /** The beginning or the end is being told: nobody else says anything. */
   get telling(): boolean {
     return this.before.telling || this.flight.telling;
+  }
+  /** Crucial story moments where the main theme plays underneath. */
+  get crucial(): boolean {
+    return this.telling || this.night !== null;
   }
   /** What he says to himself instead. */
   get stays(): string {
@@ -941,6 +946,7 @@ export class Story implements StoryView {
     if (passes(NIGHT.passes)) {
       if (this.rests()) return;
       this.dawn();
+      this.parts.stage.sky.weather.resetDay(LEVELS[this.home.level]!.late ? 0.55 : 0.16);
     }
     const longer = this.dream ? SAYS : 0;
     // The first blow on her door is heard in the first night.

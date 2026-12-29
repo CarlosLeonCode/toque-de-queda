@@ -4,13 +4,13 @@ import type { Player } from "./player";
 
 /** Strength in candelas, reach in metres, half the angle of the cone and how
  *  much of it is soft edge. */
-const BEAM = { power: 9.5, reach: 24, angle: 0.5, soft: 0.85, decay: 0.55 };
+const BEAM = { power: 12, reach: 28, angle: 0.52, soft: 0.85, decay: 0.5 };
 /** How much stronger it is under the sky, where the night is not as black. */
-const OPEN = 2.4;
+const OPEN = 2.3;
 /** The lamp of a vehicle is stronger by so much, reaches so far and is wider. */
-const LAMP = { power: 2, reach: 48, angle: 0.66 };
+const LAMP = { power: 2.1, reach: 50, angle: 0.68 };
 /** A candle: weaker, near, and nearly all around. */
-const CANDLE = { power: 3.4, reach: 11, angle: 1.3, colour: new THREE.Color("#ffb871") }, WHITE = new THREE.Color(0xfff0d4);
+const CANDLE = { power: 4.2, reach: 13, angle: 1.32, colour: new THREE.Color("#ffb871") }, WHITE = new THREE.Color(0xfff0d4);
 /** What is nearer than `far` metres gets less light, down to `least` of it, or a
  *  white wall would be only glare: eyes get used to it, a screen does not. */
 const GLARE = { far: 4, least: 0.3, every: 5 };

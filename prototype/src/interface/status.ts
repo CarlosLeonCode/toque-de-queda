@@ -148,10 +148,13 @@ export class Status {
     this.order(story.task);
     this.write(".day", `Día ${stage.sky.weather.name === "dia0" ? 0 : story.date}`);
     if (this.write(".view span", views.name === "third" ? "Tercera persona" : "Primera persona")) this.wake(".view", STAYS);
-    // On a vehicle F is for its own lights.
-    this.hide(".torch", !(torch.flame || game.has("linterna") || game.has("fosforos")) || game.mount !== null);
-    const light = torch.flame ? "Apagar" : game.has("linterna") ? "Linterna" : game.has("velas") ? "Vela" : "Fósforo";
-    if (this.write(".torch span", light)) this.wake(".torch", STAYS);
+    // On a vehicle F is for its own lights; once dusk deepens without any light, urge finding a flashlight.
+    const hasLight = torch.flame || game.has("linterna") || game.has("velas") || game.has("fosforos");
+    const needTorch = !hasLight && stage.sky.weather.darkness >= 0.55 && !story.prologue && game.mount === null;
+    this.hide(".torch", (!hasLight && !needTorch) || game.mount !== null);
+    this.find(".torch").classList.toggle("urgent", needTorch);
+    const light = needTorch ? "Buscar linterna" : torch.flame ? "Apagar" : game.has("linterna") ? "Linterna" : game.has("velas") ? "Vela" : "Fósforo";
+    if (this.write(".torch span", light) || needTorch) this.wake(".torch", STAYS);
     this.hide(".heal", !game.wounds.count || !game.has("vendas") || game.mount !== null);
     this.wake(".heal", STAYS);
 

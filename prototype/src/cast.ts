@@ -37,7 +37,7 @@ export const CAST: readonly Role[] = [
     file: "lucia",
     name: "Lucía",
     words: "Saludar a Lucía",
-    lines: ["¡Papi, mire cuántos salto!", "¡Hola, papi! Ya casi llego a veinte.", "¿Salta conmigo un ratico?"],
+    lines: ["¡Papi, mire cuántos llevo!", "¡Quiubo, papi! Ya casi completo veinte.", "¿Salta un ratico conmigo?"],
     at: [-0.9, 12.7, facing(0.25, 1)],
     hail: 5,
     skips: true,
@@ -86,14 +86,14 @@ export const CAST: readonly Role[] = [
   {
     file: "peaton_a",
     words: "Saludar",
-    lines: ["Buenas tardes, joven.", "Aquí, echando carreta un rato.", "Que esté muy bien."],
+    lines: ["Buenas tardes, ¿cómo va?", "Aquí, echando carreta un rato para no aburrirme.", "Que le vaya bonito."],
     at: [-2.85, -5.2, facing(0.08, 1)],
     chat: 1,
   },
   {
     file: "vecina_cartera",
     words: "Saludar",
-    lines: ["Buenas tardes. ¿Sabe si ya pasó el bus?", "Aquí, esperando el azul.", "Que le vaya bien."],
+    lines: ["Buenas tardes, vecino. ¿Por casualidad vio pasar el azul?", "Aquí sigo esperando el bus… hoy sí se demoró.", "Que esté muy bien."],
     at: [-2.7, -19.65, facing(1, -0.7)],
   },
   {
@@ -105,7 +105,7 @@ export const CAST: readonly Role[] = [
   {
     file: "peaton_b",
     words: "Saludar",
-    lines: ["Buenas, vecino.", "¿Cómo me le va?", "Hasta luego."],
+    lines: ["Buenas, vecino, ¿qué tal?", "¿Cómo me le ha ido?", "Cuídese, pues."],
     route: [[2.9, 12.9, 5], [2.95, 6.6, 0], [1.2, 0.6, 0], [2.9, -9.6, 4], [2.85, -17.6, 6]],
   },
   {

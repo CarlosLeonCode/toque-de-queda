@@ -258,6 +258,13 @@
 #status kbd {
   margin-right: 0.3em;
 }
+#status .torch.urgent {
+  color: #ffc56b;
+  font-weight: 700;
+}
+#status .torch.urgent kbd {
+  opacity: 0.55;
+}
 #status .weapon {
   display: flex;
   align-items: flex-end;

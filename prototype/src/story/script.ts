@@ -10,9 +10,9 @@ import type { Task } from "./task";
 import type { Mouth } from "./types";
 
 /** What every day asks for and everything that the story says, so that both can be
- *  changed in one place. Neutral Spanish, short lines. Whoever plays knows since the
- *  cards before Day 23 that the dog bit Lucía. At home they do not talk about it, and
- *  nobody else is told: he never lies, he leaves it unsaid. */
+ *  changed in one place. Natural Colombian/Bogotano Spanish, short lines. Whoever
+ *  plays knows since the cards before Day 23 that the dog bit Lucía. At home they
+ *  do not talk about it, and nobody else is told: he never lies, he leaves it unsaid. */
 
 /** One line of the note, crossed out as soon as it is met. */
 export interface Need {
@@ -34,7 +34,7 @@ export interface DayPlan {
   wakes?: string;
 }
 
-export const BURY: Need = { line: "Enterrar al perro, en el cementerio.", met: { flag: "perro_enterrado" } };
+export const BURY: Need = { line: "Enterrar al perro en el cementerio.", met: { flag: "perro_enterrado" } };
 
 export const DAYS: Record<number, DayPlan> = {
   // The cupboard: the whole day is learned, and nothing else is asked for.
@@ -42,59 +42,63 @@ export const DAYS: Record<number, DayPlan> = {
   // The dog.
   24: {
     needs: [BURY, { line: "Conseguir una pata de cabra.", met: { item: "pata_de_cabra", count: 1 } }],
-    wakes: "Anoche volvió a golpear. Y al perro hay que enterrarlo hoy.",
+    wakes: "Lucía volvió a golpear de madrugada. Hoy toca enterrar al perro en el cementerio y traer con qué abrir puertas.",
   },
   // Let her sleep.
-  25: { needs: [{ line: "Sedante, en El Centro.", met: { item: "sedante", count: 1 } }, { line: "Darle el sedante a Lucía.", met: { flag: "lucia_duerme" }, then: true }], knocks: true, wakes: "No ha parado de golpear." },
+  25: {
+    needs: [{ line: "Un sedante, en El Centro.", met: { item: "sedante", count: 1 } }, { line: "Darle el sedante a Lucía.", met: { flag: "lucia_duerme" }, then: true }],
+    knocks: true,
+    wakes: "No paró de golpear en toda la noche. Si no la dormimos con un sedante, los vecinos se van a dar cuenta.",
+  },
   // Leaving.
   26: {
     needs: [{ line: "La llave de la moto, en El Centro.", met: { item: "llave_moto", count: 1 } }, { line: "Gasolina.", met: { item: "gasolina", count: 1 } }, { line: "Irnos para Hayuelos.", met: { flag: AWAY }, then: true }],
     knocks: true,
-    wakes: "Aquí ya no se puede.",
+    wakes: "En la torre ya no aguantamos otro día. Dicen que en Hayuelos hay un refugio con comida y muros.",
   },
   // The rule: in with her, unseen.
   27: {
     needs: [
-      { line: "Un sedante, para que duerma en la maleta.", met: { flag: "lucia_duerme", or: "entraron" } },
-      { line: "Entrar. Hay que aportar algo de comer.", met: { flag: "entraron" } },
+      { line: "Un sedante, para que entre dormida en la maleta.", met: { flag: "lucia_duerme", or: "entraron" } },
+      { line: "Pasar la entrada. Hay que aportar algo de comer.", met: { flag: "entraron" } },
       { line: "Esconderla en el cuarto de la bodega.", met: { flag: "lucia_escondida" } },
     ],
     knocks: true,
-    wakes: "Cero infectados. Lo dice la puerta.",
+    wakes: "«Cero infectados», dice el letrero. Si queremos entrar, Lucía tiene que pasar dormida y sin hacer ruido.",
   },
   // A place among them.
   28: {
     needs: [{ line: "Lo del tablero: harina, leche y panela.", met: { flag: "aporte_ayuelos" } }, { line: "Cerrar el portón del conjunto, en el barrio.", met: { flag: "paso_cerrado" } }],
     knocks: true,
-    night: "«Aquí hay sopa. Quedémonos.»",
-    wakes: "El que come, aporta. Está en el tablero.",
+    night: "«Aquí hay sopita caliente y agua limpia. Por una noche, no quiero pensar en nada más.»",
+    wakes: "Aquí nadie vive gratis. Toca aportar a la olla común y asegurar el portón antes de que oscurezca.",
   },
   // The doctor.
   29: {
     needs: [
-      { line: "Medicinas para el doctor: la droguería y el CAI.", met: { flag: "medicinas_rincon" } },
-      { line: "Quedarme con Lucía, al lado de la puerta.", met: { flag: "se_quedo" }, then: true },
+      { line: "Medicinas para el doctor: en la droguería y el CAI.", met: { flag: "medicinas_rincon" } },
+      { line: "Quedarme un rato con Lucía, junto a la puerta.", met: { flag: "se_quedo" }, then: true },
     ],
     knocks: true,
-    night: "«Hoy le mentí a una señora que me dio su cobija.»",
-    wakes: "El doctor Rincón mandó a decir que quiere verte.",
+    night: "«Hoy le mentí en la cara a una señora que me prestó su cobija. Ya no sé qué da más miedo.»",
+    wakes: "El doctor Rincón preguntó por mí. Algo notó… mejor llevarle lo que necesita y escuchar qué sabe.",
   },
   // The last flight.
   30: {
     needs: [
-      { line: "Oír qué dice la radio.", met: { flag: "oyo_vuelo" } },
-      { line: "Sacar a Lucía. Van a revisar los cuartos.", met: { flag: "sale_maleta" }, then: true },
+      { line: "Oír qué alcanzaron a decir en el radio.", met: { flag: "oyo_vuelo" } },
+      { line: "Sacar a Lucía. Van a esculcar los cuartos.", met: { flag: "sale_maleta" }, then: true },
       { line: "Salir por la inspección.", met: { flag: LEFT }, then: true },
     ],
     knocks: true,
-    night: "«Hay un bebé al otro lado de la pared. Contémosles.»",
-    wakes: "No durmió. El sedante ya no le hace nada.",
+    night: "«Al otro lado de la pared duerme un bebé. ¿Y si les decimos la verdad antes de que sea tarde?»",
+    wakes: "Lucía no pegó ojo. El sedante ya no le hace efecto, y en el radio están hablando del último vuelo.",
   },
   // The dose; whoever sleeps without it has the same day again.
   31: {
     needs: [{ line: "La dosis. Está en frío, en el laboratorio 3.", met: { flag: "dosis" } }, { line: "Salir por la puerta de atrás.", met: { flag: "salieron" }, then: true }],
     knocks: true,
-    wakes: "La caseta de la entrada. Cabemos todos, apretados.",
+    wakes: "Pasamos la noche apretados en la caseta del instituto. Adentro quedó una sola dosis… y es lo único que tenemos.",
   },
   // The last day.
   32: {
@@ -104,7 +108,7 @@ export const DAYS: Record<number, DayPlan> = {
       { line: "Una sola dosis.", met: { flag: "final" }, then: true },
     ],
     knocks: true,
-    wakes: "El aeropuerto. Hay un solo avión con luz.",
+    wakes: "El aeropuerto. Ya casi cae la noche y solo queda un avión encendido en la pista.",
   },
 };
 
@@ -123,29 +127,40 @@ export const NOTE = {
   plate: "Llevarle el plato a Lucía.",
   sleep: "Dormir.",
   /** Of those who have not eaten while there is still something. */
-  left: (who: readonly Mouth[]) => (who.length > 1 ? "Falta que coman los demás." : { lucia: "Falta Lucía.", madre: "Falta la mamá.", padre: "Falto yo." }[who[0]!]),
+  left: (who: readonly Mouth[]) => (who.length > 1 ? "Falta que coman los demás." : { lucia: "Falta Lucía.", madre: "Falta la mamá.", padre: "Faltas tú." }[who[0]!]),
 };
 
 export const TEXT = {
   card: (day: number) => `DÍA ${day}`,
-  first: "La mamá: Se acabó la comida. Yo me quedo con Lucía. Baje usted, y vuelva.",
+  first: "La mamá: No queda ni un grano para hoy, mijo. Baje a buscar comida —y si ve una linterna, cójala antes de que caiga la noche. Yo le hago guardia a Lucía.",
   /** Before the first day. */
   opening: {
-    intro: ["Después de la pandemia nos acostumbramos a las olas.", "A la novena casi nadie le hizo caso.", "Ese día solo me mandaron por lo del almuerzo."] as const,
+    intro: [
+      "En Bogotá, después de la pandemia, la gente se acostumbró a vivir entre alertas y olas nuevas.",
+      "Cuando empezó la novena ola, en La Candelaria casi nadie le paró bolas. Las tiendas abrieron como cualquier día.",
+      "Esa tarde bajé con mi esposa, mi hija Lucía y el perro… solo por lo del almuerzo.",
+    ] as const,
     /** Why the tower, the map and the rest have to wait. */
     first: { lunch: "Primero, el almuerzo.", hide: "Primero, Lucía.", dog: "Primero, el perro." },
-    pack: "Hoy solo llevas la bolsa del almuerzo.",
-    shop: { words: "Comprar lo del almuerzo", says: ["Doña Rosa: Lo de siempre, ¿no? Mi sobrino amaneció raro. Será gripa."] },
-    arepa: { words: "Recoger la arepa", says: ["Don Hernando: Y otra para Lucía. Esa es la ñapa.", "Don Hernando: Perdone la tos. Estoy maluco desde anoche."] },
+    pack: "Hoy solo llevas la bolsa del mercado.",
+    shop: { words: "Comprar lo del almuerzo", says: ["Doña Rosa: ¿Lo de siempre, vecino? Perdón que lo atienda así, es que el sobrino amaneció como maluco. Puro sereno, digo yo."] },
+    arepa: { words: "Recoger la arepa", says: ["Don Hernando: Y esta otra para Lucía, que es la ñapa.", "Don Hernando: Perdóneme la tos, vecino. Estoy medio maluco desde anoche."] },
     /** She laughs and runs to another place. */
-    heard: ["Una risa. Lucía te oyó y cambió de sitio.", "Otra risa. Así no: agáchate con C y acércate despacio."] as const,
-    early: { words: "Llamar a Lucía", says: "Lucía: ¡Todavía no!" },
-    found: { words: "¡Te encontré!", says: ["Lucía: ¡No vale! No lo oí llegar.", "Lucía: Papi, el perro se fue para la plaza y no volvió."] },
-    dog: { words: "Cargar al perro", says: ["La vecina: Algo lo mordió. Tenga, envuélvalo en esta cobija."] },
+    heard: ["Una risita. Lucía te oyó y se voló a otro lado.", "Otra risita. Así no: agáchate con C y llegas pasito."] as const,
+    early: { words: "Llamar a Lucía", says: "Lucía: ¡No vale, todavía no!" },
+    found: { words: "¡Te encontré!", says: ["Lucía: ¡Qué trampa! No lo oí ni llegar.", "Lucía: Papi, el perro se salió para la plaza y no ha vuelto."] },
+    dog: { words: "Cargar al perro", says: ["La vecina: Algo le metió el diente. Tenga, envuélvalo en esta cobijita."] },
     enter: "Entrar a la torre",
-    door: ["La mamá: Está mordido. ¿Y si se queda en la portería?", "Lucía: Papi, déjelo entrar."],
+    door: ["La mamá: ¡Ay, Dios! Está mordido… ¿y si lo dejamos abajo en la portería?", "Lucía: Papi, porfa, déjelo entrar."] as const,
     lets: "Dejarlo entrar",
-    cards: ["Lo dejamos entrar.", "A los nueve días decretaron toque de queda.", "A los veinte, el perro mordió a Lucía.", "No se murió. Pero ya no nos conoce.", "Golpea cuando tiene hambre, y los golpes atraen a los de afuera."] as const,
+    cards: [
+      "Por no dejarlo en la calle, metimos al perro herido a la casa.",
+      "A los nueve días cerraron la ciudad. Sin luz por las noches, y con toque de queda.",
+      "A los veinte, el perro se puso agresivo. Antes de morir, mordió a Lucía.",
+      "No se murió. Quedó encerrada en el cuarto… y ya no nos reconoce.",
+      "Cuando le da hambre, golpea la puerta. Y esa bulla atrae a los de afuera.",
+      "Hoy es el Día 23. Nadie puede saber lo que pasa aquí adentro.",
+    ] as const,
   },
   table: {
     words: "Repartir la comida",
@@ -179,180 +194,180 @@ export const TEXT = {
     leave: "Dejar el plato",
     left: "Le dejas el plato.",
     /** She has walked up and down until now, or knocked. */
-    calm: ["Deja de caminar. Está más tranquila.", "Deja de golpear. Está más tranquila."] as const,
-    back: "El plato volvió vacío. Tiene arañazos.",
+    calm: ["Deja de caminar. Se le siente más tranquila.", "Deja de golpear. Al fin se calma."] as const,
+    back: "El plato volvió vacío. Tiene arañazos por el borde.",
     /** What he hears there: nothing, steps, knocks. */
-    hears: ["Ahora no.", "Se oye que camina.", "No para de golpear."] as const,
+    hears: ["Ahora no.", "Se oye que va y viene.", "No para de golpear."] as const,
     hadIt: "Ya está tranquila.",
-    asleep: "Está dormida.",
+    asleep: "Se quedó dormida.",
     /** In the refuge: nobody may see a plate before that door. */
-    passed: "Le pasas el plato y cierras.",
+    passed: "Le pasas el plato pasito y cierras.",
     closet: "Cuarto de las escobas",
     /** From Day 30 on, with a sedative in the backpack. */
-    useless: "Ya no le hace nada.",
+    useless: "Ya no le hace ni cosquillas.",
     /** What the doctor said is true. */
-    stays: "Te sientas al otro lado. Se le oye respirar.",
+    stays: "Te sientas pegado a la puerta. Al fin se le oye respirar parejo.",
     bag: "Mirar la maleta",
     soothe: "Darle el sedante",
     /** By how many she had before: every one lasts less. */
-    soothed: ["Se lo pasas con agua. Al rato, silencio.", "Se lo pasas con agua. Esta vez tarda más en dormirse.", "Se lo pasas con agua. Ya casi no le hace nada."] as const,
+    soothed: ["Se lo pasas con agua. Al ratico, silencio.", "Se lo pasas con agua. Esta vez se demora más en caer.", "Se lo pasas con agua. Ya casi no le coge."] as const,
   },
   dog: {
     take: "Cargar al perro",
     taken: "Va envuelto en su cobija. 1 lo deja en el piso",
     first: "Primero, el plato de Lucía.",
-    arms: "Lo llevas en brazos.",
+    arms: "Lo llevas en los brazos.",
     leave: "Dejarlo aquí",
-    look: "Mirar la esquina",
+    look: "Mirar el rincón",
     /** With him laid down there, and without. */
-    needs: "Hace falta una pala. El jardinero tenía una.",
-    here: "Aquí, al lado del muro.",
+    needs: "Sin pala no hay cómo. El jardinero dejaba una en su caseta.",
+    here: "Aquí, pegado al muro.",
     dig: "Cavar",
     buried: "Ahí queda.",
   },
-  shovel: { take: "Tomar prestada la pala", back: "Devolver la pala", busy: "Tienes las dos manos ocupadas." },
+  shovel: { take: "Coger prestada la pala", back: "Devolver la pala", busy: "Tienes las dos manos ocupadas." },
   /** In Hayuelos with all it takes, but still on the motorbike. */
   loading: "Cargando…",
-  arrives: "Hayuelos. Aquí hay que bajarse.",
+  arrives: "Hayuelos. Aquí toca bajarse.",
   /** The flat, once they have left it. */
-  gone: { table: "Quedaron las migas.", door: "Está vacío.", bed: "Ya no dormimos aquí." },
+  gone: { table: "Quedaron solo las migajas.", door: "No quedó nada.", bed: "Aquí ya no dormimos." },
   bag: {
     take: "Llevar la maleta",
-    awake: "Está despierta. Se va a oír.",
-    taken: "Pesa poco. 1 la deja en el piso",
+    awake: "Está despierta. Se va a sentir el ruido.",
+    taken: "No pesa nada. 1 la deja en el piso",
     hide: "Esconder la maleta",
-    hidden: "Queda detrás de las escobas. Cierras la puerta.",
+    hidden: "Queda atrás de las escobas. Cierras la puerta sin hacer bulla.",
     first: "Primero ella.",
   },
   check: {
     words: "Pasar la revisión",
-    first: "Centinela: Primero la revisión.",
-    empty: "Centinela: Quien entra, aporta. Aunque sea una panela.",
+    first: "Centinela: Primero la requisa, vecino.",
+    empty: "Centinela: Aquí el que entra aporta. Aunque sea una panela.",
     guard: {
-      arms: "Centinela: Los brazos. Las dos caras.",
+      arms: "Centinela: Suba las mangas. Los dos brazos, por favor.",
       /** While Lucía sleeps, and while she can be heard. */
-      calm: ["Centinela: Al fondo. Dos baldes por familia.", "Centinela: Cero infectados. Sigan."] as const,
-      noise: ["Centinela: ¿Qué suena ahí?", "Centinela: … Sigan. Yo miro después."] as const,
+      calm: ["Centinela: Listo, al fondo. Dos baldes de agua por familia.", "Centinela: Aquí no entra ni uno infectado. Sigan."] as const,
+      noise: ["Centinela: ¿Y esa bulla ahí adentro?", "Centinela: … Sigan. Yo paso a mirar luego."] as const,
     },
-    mother: { water: "La mamá: ¿Tiene agua? Llevamos todo el día en la calle.", children: "La mamá: ¿Y hay niños? Qué bueno oír niños.", noise: "La mamá: Un frasco. Se rodó un frasco." },
+    mother: { water: "La mamá: ¿Tendrá un poquito de agua? Llevamos todo el día dando vueltas.", children: "La mamá: ¿Y sí hay niños acá? Qué alivio volver a oírlos.", noise: "La mamá: Un frasco, perdón. Se nos rodó en la maleta." },
   },
   secret: {
-    watched: "Te está mirando. Mejor esperar.",
+    watched: "Te están echando ojo. Mejor espérate.",
     /** What E offers at her door while somebody looks. */
-    despite: (words: string) => `${words}, aunque te miren`,
+    despite: (words: string) => `${words}, así te estén mirando`,
   },
   doctor: [
-    "Rincón: Trabajé en el instituto. Allá quedó una dosis. Una sola.",
-    "Rincón: El sedante se le está acabando. Usted ya lo notó.",
-    "Rincón: A ella no la calma el plato. La calma que usted se quede.",
+    "Rincón: Yo trabajé en el instituto antes del cierre. Allá quedó una dosis experimental. Una sola.",
+    "Rincón: El sedante ya no la está durmiendo como antes. Tranquilo… yo también lo noté.",
+    "Rincón: A ella no la calma la comida. La calma oír su voz y saber que usted sigue ahí.",
   ],
   radio: {
-    words: "Oír la radio",
+    words: "Oír el radio",
     lines: [
-      "Radio: … último vuelo desde el aeropuerto. No habrá otro.",
-      "El del radio: Ahora sí se oyó completo.",
-      "El de la libreta: Nos vamos todos. Antes revisamos los cuartos, uno por uno.",
+      "Radio: … último vuelo desde el aeropuerto. Sale antes de que amanezca. No hay otro.",
+      "El del radio: Ahora sí se oyó clarito. Nos vamos esta noche.",
+      "El de la libreta: Nadie sale sin revisión. Primero esculcamos los cuartos, uno por uno.",
     ],
   },
   leave: {
     out: "Sacar la maleta",
-    outside: "Adentro golpea. Afuera, que parezca ropa.",
-    quiet: "Pesa como si fuera ropa. No hace ruido.",
-    go: "Por la inspección, antes de que revisen.",
-    first: "Centinela: Un momento. Venga.",
+    outside: "Adentro está golpeando. Afuera toca llevarla como si fuera ropa.",
+    quiet: "Pesa como ropa doblada. Ni un ruido.",
+    go: "Por la inspección, antes de que empiecen a esculcar.",
+    first: "Centinela: Un momento, venga acá.",
     words: "Salir",
-    guard: { quiet: "Centinela: ¿Ustedes también se van?", noise: "Centinela: Esa maleta suena." },
-    mother: { quiet: "La mamá: Nos esperan.", noise: "La mamá: Es mi hija." },
-    end: { helped: "Centinela: Corran. Yo no vi nada.", quiet: "Centinela: Que les vaya bien.", noise: "Centinela: Salgan. Ya. La comida se queda." },
-    dose: "Rincón: Al instituto. Hay una sola dosis.",
+    guard: { quiet: "Centinela: ¿Ustedes también se van a pegar la vuelta?", noise: "Centinela: Esa maleta se mueve." },
+    mother: { quiet: "La mamá: Nos están esperando.", noise: "La mamá: Déjela en paz. Es mi hija." },
+    end: { helped: "Centinela: Corran. Yo aquí no vi nada.", quiet: "Centinela: Que les rinda, y cuídense.", noise: "Centinela: Salgan. Ya. Y lo de la olla se queda." },
+    dose: "Rincón: Al instituto. Queda una sola dosis.",
   },
   found: {
-    who: "¿Con quién habla ahí adentro?",
+    who: "¿Y usted con quién habla ahí adentro?",
     mother: "La mamá: Con mi hija. Ya nos vamos.",
     /** In the dark. */
-    night: "«Hay alguien en ese cuarto. Ábranlo.»",
-    dose: "El doctor alcanzó a decirlo: en el instituto hay una sola dosis.",
+    night: "«Ahí adentro hay alguien escondido. ¡Abran esa puerta!»",
+    dose: "El doctor alcanzó a avisarnos: en el instituto quedó una sola dosis.",
     door: "Tocar",
-    back: "Centinela: Ustedes no.",
+    back: "Centinela: Ustedes aquí ya no entran.",
   },
-  pot: { words: "Dejar algo para la olla", empty: "No llevas nada de comer.", done: "Lo anotan. Nadie dice nada, pero lo anotan." },
+  pot: { words: "Dejar algo para la olla", empty: "No traes nada de comer.", done: "Lo apuntan. Nadie dice mucho, pero se fijan." },
   dose: {
     look: "Mirar el frasco",
     take: "Sacar la dosis",
-    label: "Un solo frasco. «Prueba 12», escrito a mano.",
-    later: "Todavía no. Primero, sacarlas de allá.",
-    taken: "Está helada. Cabe en una mano.",
+    label: "Un solo frasco. «Prueba 12», escrito de afán a mano.",
+    later: "Todavía no. Primero sacarlas a ellas.",
+    taken: "Está helada. Cabe en la palma.",
     exit: "Empujar la salida",
     shut: "Está trancada por fuera.",
-    stuck: "No abre. Alguien la está empujando.",
-    calls: "La mamá: ¡Soy yo! ¡Está trabada! ¡Espere!",
-    opens: "La mamá: ¡Ya! ¡Salga!",
-    holds: { door: "La mamá: ¡Yo la sostengo! ¡Corra!", gate: "La mamá: ¡Pase! ¡Yo sostengo la reja!" },
-    goes: "La mamá: ¡Que corra! ¡Eso no se puede romper!",
+    stuck: "No cede. Hay alguien haciendo fuerza desde afuera.",
+    calls: "La mamá: ¡Soy yo! ¡Se trabó esta berraca! ¡Aguante!",
+    opens: "La mamá: ¡Ahora sí! ¡Salga!",
+    holds: { door: "La mamá: ¡Yo la aguanto! ¡Corra!", gate: "La mamá: ¡Pase rápido! ¡Yo sostengo la reja!" },
+    goes: "La mamá: ¡Hágale! ¡Eso no se puede quebrar!",
     /** In the dark. */
-    hurt: ["«No me mordieron. Fue el vidrio.»", "«Mire bien. Es un corte. Camino despacio, pero camino.»"] as const,
+    hurt: ["«No me mordieron. Fue el vidrio, se lo juro.»", "«Mire bien. Es un corte nada más. Camino despacio, pero camino.»"] as const,
   },
   flight: {
     open: "Abrir la maleta",
-    out: "La mamá: Despacio. Hace días que no ve la luz.",
-    hand: "Lucía te da la mano. Si te alejas, se queda quieta y golpea",
-    call: "Altavoz: Último llamado. Puerta 34.",
-    wave: "La mamá: Ya entraron. No la suelte y no se quede quieto.",
-    shy: "A ella no la tocan. Y a ti, mientras vas de su mano, dudan.",
+    out: "La mamá: Despacito. Lleva días encerrada, sin ver la luz.",
+    hand: "Lucía te agarra la mano. Si te alejas, se frena y empieza a golpear",
+    call: "Altavoz: Último llamado para el vuelo. Puerta 34.",
+    wave: "La mamá: Ya se metieron a la terminal. No le suelte la mano y no se quede quieto.",
+    shy: "A ella no la atacan. Y mientras no le sueltes la mano, los otros dudan.",
     alone: "Lucía se quedó atrás.",
-    control: ["Altavoz: Con síntomas, espere aquí.", "La mamá: No hay nadie. Siga."] as const,
-    plane: ["Desde la escalera: Sin síntomas. La niña no sube.", "Rincón: Con esa dosis puedo hacer más. Pero la necesito entera.", "La mamá: Decida usted. Yo me quedo donde se quede ella."] as const,
-    stays: "Ya no hay a dónde volver.",
-    one: "Es una sola.",
-    away: "Es una sola. Los de la fila miran para otro lado.",
+    control: ["Altavoz: Pasajeros con síntomas, aguarden en esta zona.", "La mamá: No hay nadie vigilando. Siga derecho."] as const,
+    plane: ["Desde la escalera: Solo gente sin síntomas. La niña no puede subir.", "Rincón: Con esa dosis puedo replicar más y salvar a muchos. Pero la necesito entera.", "La mamá: Decida usted, mijo. Yo me quedo donde se quede ella."] as const,
+    stays: "Ya no hay para dónde devolverse.",
+    one: "Es una sola dosis.",
+    away: "Es una sola dosis. Nadie en la fila se atreve a mirar.",
     gives: { lucia: "Arrodillarte frente a Lucía", rincon: "Entregarle la dosis a Rincón" },
     /** What E says once he has been asked again. */
-    sure: { lucia: "Dársela a Lucía. No hay otra", rincon: "Dársela a Rincón. No hay otra" },
+    sure: { lucia: "Dársela a Lucía. No hay vuelta atrás", rincon: "Dársela a Rincón. No hay vuelta atrás" },
     waits: { lucia: "Lucía mira el frasco.", rincon: "Rincón abre la mano." },
   },
   ends: {
     lucia: {
-      gives: "Se la pones despacio. Ella no cierra los ojos.",
-      doctor: "Rincón: Entonces vayan a donde la hicieron.",
-      name: "Te escribe un nombre en la mano. No queda en Bogotá.",
-      leaves: "El avión se va sin ustedes.",
-      dawn: "Amanece. Nadie ha dicho nada en toda la noche.",
-      first: "Lucía: Tengo hambre.",
+      gives: "Se la pones despacio. Ella no aparta los ojos de los tuyos.",
+      doctor: "Rincón: Entonces llévensela adonde la hicieron. Yo ya no puedo hacer más.",
+      name: "Te escribe un nombre en la palma. Queda lejos de Bogotá.",
+      leaves: "El avión despega en la oscuridad, sin ustedes.",
+      dawn: "Por fin amanece. Nadie ha dicho una palabra en toda la noche.",
+      first: "Lucía: Papi… tengo hambre.",
     },
     rincon: {
-      gives: "Rincón: Con esto hacemos más. Se lo prometo a ella.",
-      seat: "Desde la escalera: Queda un puesto, señora.",
-      mother: "La mamá: Que lo use otro. Yo me quedo con ella.",
-      beside: "Te sientas al lado de Lucía. Esta vez no hay puerta.",
-      quiet: "No golpea.",
-      radio: ["Un radio, mucho después:", "«Funciona. Vengan.»"] as const,
+      gives: "Rincón: Con esto sacamos más. Se lo juro por ella.",
+      seat: "Desde la escalera: Queda un puesto, señora. Suba usted.",
+      mother: "La mamá: Que suba otro. Yo no dejo sola a mi hija.",
+      beside: "Te sientas junto a Lucía en el asfalto. Esta vez no hay puerta de por medio.",
+      quiet: "No golpea. Solo te aprieta la mano.",
+      radio: ["Un radio, meses después:", "«Sirvió. Si nos oyen… vengan.»"] as const,
     },
     remembers: {
-      aboard: (count: string) => `De los cuarenta y tres, subieron ${count}.`,
-      all: "Subieron los cuarenta y tres.",
-      church: "En una iglesia, a las doce, alguien sirve cuarenta y tres platos.",
-      candle: "En el cementerio, la vela sigue prendida.",
-      dog: "En la puerta de la torre hay un perro. Espera.",
-      photo: "Lucía tiene la foto en la mano. Ahí siguen los cuatro.",
-      bell: "Un día sonó la campana del cerro. Toda la ciudad supo que quedaba alguien vivo.",
+      aboard: (count: string) => `De los cuarenta y tres del refugio, alcanzaron a subir ${count}.`,
+      all: "Alcanzaron a subir los cuarenta y tres del refugio.",
+      church: "En una iglesia del centro, cada mediodía, alguien sigue poniendo cuarenta y tres platos.",
+      candle: "En el cementerio, la vela junto a la tumba no se ha apagado.",
+      dog: "En la puerta de la torre quedó un perro. Todavía espera.",
+      photo: "Lucía aprieta la foto en la mano. Ahí seguimos los cuatro juntos.",
+      bell: "Un día sonó la campana de Monserrate. Toda Bogotá supo que quedaba alguien vivo.",
     },
     goesOn: "Continuará",
     where: "En otra ciudad de Colombia.",
   },
   trunk: { ayuelos: "Abrir la maleta de la ropa", instituto: "Abrir el cajón" },
-  gate: { words: "Cerrar el portón", through: "Pasar por el portón", outside: "Hay que cerrarlo desde afuera.", done: "Queda cerrado. Se tuvo que oír lejos." },
+  gate: { words: "Cerrar el portón", through: "Pasar por el portón", outside: "Toca cerrarlo por fuera.", done: "Quedó cerrado. Ese golpe se oyó hasta lejos." },
   bed: {
     words: "Acostarte",
     sleep: "Dormir",
     anyway: "Dormir así",
     notYet: "Todavía no.",
     look: "Mirar la cama",
-    plate: "El plato de Lucía sigue en tus manos.",
-    unshared: "Hoy nadie ha comido.",
-    nothing: "No hay qué comer.",
-    awake: "Lucía está despierta. Se va a oír toda la noche.",
-    empty: "Hoy no has aportado nada.",
-    searched: "Mañana ya habrán revisado los cuartos.",
+    plate: "Todavía tienes el plato de Lucía en la mano.",
+    unshared: "Hoy no ha comido nadie.",
+    nothing: "No hay nada para comer.",
+    awake: "Lucía sigue despierta. Se va a oír toda la noche.",
+    empty: "Hoy no aportaste nada a la olla.",
+    searched: "Mañana ya habrán esculcado los cuartos.",
   },
   errands: { floor: "No te cabe: queda en el piso" },
 };
@@ -371,7 +386,7 @@ interface Case {
 
 const food = (title: string) => ({ home, some }: Case): Task => ({
   title,
-  how: some ? "Sigue buscando en otras casas, o reparte en la mesa lo que hay." : { tower: "Baja a la calle y entra a las casas y tiendas. E recoge.", ayuelos: "Sal al barrio y entra a los locales y apartamentos. E recoge.", instituto: "Mira en las oficinas y las casetas. E recoge.", aeropuerto: "Mira en los mostradores. E recoge." }[home],
+  how: some ? "Sigue buscando en otras casas antes de que oscurezca, o reparte en la mesa lo que hay." : { tower: "Baja a la calle y entra a las casas y tiendas. Si ves linterna, cógela. E recoge.", ayuelos: "Sal al barrio y entra a los locales y apartamentos. E recoge.", instituto: "Revisa oficinas y casetas con cuidado. E recoge.", aeropuerto: "Revisa mostradores y locales de la terminal. E recoge." }[home],
 });
 
 /** What there is to do now. What has to be looked for only says what kind of place has it. */

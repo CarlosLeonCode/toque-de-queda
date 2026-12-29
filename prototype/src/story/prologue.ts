@@ -56,7 +56,7 @@ const TELLS = { hills: 0, street: 10.5, family: 20, line: 0.9, over: 28.5 };
 /** Seconds of the card of Day 0: he stands there, it gets light, and he may go. */
 const CARD = { ready: 0.9, light: 2.6, up: 3.4 };
 /** Seconds of each card in the dark, and before the first one. */
-const CARDS = { first: 1.1, each: 3.8 };
+const CARDS = { first: 1.1, each: 4.4 };
 
 interface Parts {
   game: Game;

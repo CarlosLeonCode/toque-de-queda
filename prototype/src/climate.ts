@@ -121,8 +121,19 @@ const COLORS: Record<Zone, THREE.Color[]> = (() => {
   return Object.fromEntries(ZONES.map((zone) => [zone, (own[zone] ?? TUBES).map((hex) => new THREE.Color(hex))])) as Record<Zone, THREE.Color[]>;
 })();
 const DAY = 0, LAMPS = 1, FLAMES = 2, LIFT_LAMP = 4;
-/** How much of the baked daylight is left, now that it gets dark. */
-const DUSK = 0.13;
+/** Share of baked daylight across overcast afternoon (0), dusk (0.5) and deep night (1). */
+const DAY_LIGHT = [0.28, 0.12, 0.016] as const;
+const SUN_LIGHT = [2.1, 1.0, 0.1] as const;
+const SKY_AFTERNOON = new THREE.Color("#697b94"), SKY_DUSK = new THREE.Color("#46505c"), SKY_NIGHT = new THREE.Color("#0b111d");
+const windowSky = new THREE.Color();
+const dayShare = (night: number) =>
+  night < 0.5
+    ? THREE.MathUtils.lerp(DAY_LIGHT[0], DAY_LIGHT[1], THREE.MathUtils.smoothstep(night * 2, 0, 1))
+    : THREE.MathUtils.lerp(DAY_LIGHT[1], DAY_LIGHT[2], THREE.MathUtils.smoothstep((night - 0.5) * 2, 0, 1));
+const sunShare = (night: number) =>
+  night < 0.5
+    ? THREE.MathUtils.lerp(SUN_LIGHT[0], SUN_LIGHT[1], THREE.MathUtils.smoothstep(night * 2, 0, 1))
+    : THREE.MathUtils.lerp(SUN_LIGHT[1], SUN_LIGHT[2], THREE.MathUtils.smoothstep((night - 0.5) * 2, 0, 1));
 /** Where the mains still give something: how much, and how readily they fail.
  *  Everywhere else the lamps are dead. */
 const MAINS: Partial<Record<Zone, [power: number, dead: number]>> = { flat: [0.42, 0.5], hall: [0.6, 0.42], between: [0.5, 0.45], stairs: [0.5, 0.45], lobby: [0.5, 0.42] };
@@ -140,6 +151,8 @@ export class Rooms implements Climate {
   readonly sun = new THREE.DirectionalLight(ROOM.sun, ROOM.sunPower);
   /** How much of the lift's light gets out, from 0 to 1. */
   lift = 0;
+  /** Effective darkness synced from the sky (0 afternoon -> 1 deep night). */
+  night = 0.18;
   private level: Level | null = null;
   /** What every zone gets from the mains right now. */
   private readonly mains = Object.fromEntries(ZONES.map((zone) => [zone, 0])) as Record<Zone, number>;
@@ -189,6 +202,11 @@ export class Rooms implements Climate {
     const { level, materials } = this;
     if (!level) return;
     this.flame = flame;
+    const dusk = dayShare(this.night);
+    this.sun.intensity = sunShare(this.night);
+    if (this.night < 0.5) windowSky.lerpColors(SKY_AFTERNOON, SKY_DUSK, THREE.MathUtils.smoothstep(this.night * 2, 0, 1));
+    else windowSky.lerpColors(SKY_DUSK, SKY_NIGHT, THREE.MathUtils.smoothstep((this.night - 0.5) * 2, 0, 1));
+    for (const card of this.front) (card.material as THREE.MeshBasicMaterial).color.copy(windowSky);
     ZONES.forEach((zone, i) => {
       const [power, dead] = MAINS[zone] ?? [0, 1];
       this.mains[zone] = power && power * faltering(time, 10 + i, dead);
@@ -197,7 +215,7 @@ export class Rooms implements Climate {
     for (const zone of ZONES) {
       const { value } = materials.zones[zone].lights;
       for (let i = 0; i < ROOM_LIGHTS; i++) {
-        const power = i === DAY ? DUSK : i === LAMPS ? this.mains[zone] : i === FLAMES ? flame : i === LIFT_LAMP && zone !== "cabin" && zone !== "leaf" ? this.lift : 1;
+        const power = i === DAY ? dusk : i === LAMPS ? this.mains[zone] : i === FLAMES ? flame : i === LIFT_LAMP && zone !== "cabin" && zone !== "leaf" ? this.lift : 1;
         value[i]!.copy(COLORS[zone][i]!).multiplyScalar(level.scales[i]! * power);
       }
     }
@@ -209,7 +227,7 @@ export class Rooms implements Climate {
     if (!level) return out;
     here.set(x, y + 0.5, z);
     const zone = this.boxes.find(([, box]) => box.containsPoint(here))?.[0] ?? "hall";
-    const power = [DUSK, this.mains[zone], this.flame, 1];
+    const power = [dayShare(this.night), this.mains[zone], this.flame, 1];
     for (let i = 0; i < LIFT_LAMP; i++) {
       const color = COLORS.hall[i]!, share = level.light(x, y, z, i) ** 2 * level.scales[i]! * power[i]!;
       out.r += color.r * share;

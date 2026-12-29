@@ -153,6 +153,7 @@ export class Stage {
 
   update(dt: number, time: number, camera: THREE.PerspectiveCamera, pixels: number): void {
     this.sky.update(dt, time, camera, pixels);
+    this.rooms.night = this.sky.weather.darkness;
     this.rooms.update(dt, time);
     this.sirens.update(time);
   }

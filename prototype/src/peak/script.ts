@@ -18,18 +18,18 @@ export const TEXT = {
     stop: "Dejar de mirar",
     /** The three lights that are left, in the order in which he finds them. */
     lights: [
-      ["luz_hayuelos", "Hayuelos. Una luz quieta. Ahí hay gente."],
-      ["luz_instituto", "Una sola ventana, en el Instituto de Salud. Alguien sigue trabajando."],
-      ["luz_aeropuerto", "Al fondo, el aeropuerto. Todavía esperan un avión."],
+      ["luz_hayuelos", "Hayuelos. Una luz quietica… allá queda gente."],
+      ["luz_instituto", "Una sola ventana prendida en el Instituto de Salud. Alguien sigue metiéndole el hombro."],
+      ["luz_aeropuerto", "Allá al fondo, el aeropuerto. Todavía esperan que baje un avión."],
     ],
   },
-  photo: { words: "Mirar la foto", taken: "Los cuatro. Te guardas la foto.", give: "Pasarle la foto", given: "La pasas por debajo de la puerta. Se oye que la recoge. Deja de golpear." },
+  photo: { words: "Mirar la foto", taken: "Los cuatro, juntos. Te guardas la foto.", give: "Pasarle la foto", given: "Se la pasas por debajo de la puerta. Se oye que la agarra… y deja de golpear." },
   bell: {
     words: "Tocar la campana",
-    warns: "Se va a oír en toda la ciudad.",
+    warns: "Eso se va a oír hasta el otro lado de Bogotá.",
     sure: "Tocarla",
-    rung: "Ya saben que queda alguien vivo.",
-    come: "Algo sube por el camino.",
+    rung: "Ahora toda la ciudad sabe que alguien sigue vivo.",
+    come: "Algo viene subiendo por el camino.",
   },
   book: "Leer el libro de viajes",
 } as const;
@@ -38,11 +38,11 @@ export const BOOK: Paper = {
   look: "ruled",
   title: "Libro de viajes",
   lines: [
-    "Día 2. Suben treinta y dos, con cobijas. Van a dormir en la iglesia.",
-    "Día 6. Ya no hay comida arriba. Bajan treinta y uno.",
-    "Día 7. Subí por la que faltaba. Estaba prendiendo las velas. No me conoció.",
-    "Día 8. Me mordió. La dejé arriba: aquí no le hace daño a nadie.",
-    "Último viaje. Cuarenta años, y nunca dejé a nadie en la mitad del cable.",
+    "Día 2. Subieron treinta y dos, con cobijas. Dicen que duermen en la iglesia.",
+    "Día 6. Se acabó la comida arriba. Bajaron treinta y uno.",
+    "Día 7. Subí por la que faltaba. Estaba prendiendo velas. Ya no me reconoció.",
+    "Día 8. Me metió el diente. La dejé allá arriba: aquí no le hace mal a nadie.",
+    "Último viaje. Cuarenta años en esto, y nunca dejé a nadie botado a mitad del cable.",
   ],
   sign: "Efraín",
 };

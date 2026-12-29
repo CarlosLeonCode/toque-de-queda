@@ -30,11 +30,11 @@ const RADIO = { x: 1135.4, y: 1.35, z: 24.1, radius: 0.45 }, KNOCKS = { x: 1124,
 /** Who speaks up for them at the end, by what he has done for each, and what they
  *  put in the suitcase for the way. */
 const FRIENDS: readonly { flag: string; words: string; gift: ItemId }[] = [
-  { flag: "leche_bebe", words: "La mamá del niño: Él consiguió la leche. Abran.", gift: "agua" },
-  { flag: "aporte_ayuelos", words: "El de la libreta: Está anotado. Cumplió. Abran.", gift: "panela" },
-  { flag: "cinta_costurera", words: "La costurera: Lleven esto. Allá hace frío.", gift: "vendas" },
-  { flag: "razon_iglesia", words: "El muchacho: Él llevó la razón a la iglesia.", gift: "atun" },
-  { flag: "paso_cerrado", words: "El de la ronda: Desde que cerró el portón, duermo.", gift: "pilas" },
+  { flag: "leche_bebe", words: "La mamá del niño: Él nos consiguió la leche. Déjenlos pasar.", gift: "agua" },
+  { flag: "aporte_ayuelos", words: "El de la libreta: Aquí está apuntado, él sí cumplió. Abran.", gift: "panela" },
+  { flag: "cinta_costurera", words: "La costurera: Llévense esto, allá arriba hace un frío tremendo.", gift: "vendas" },
+  { flag: "razon_iglesia", words: "El muchacho: Él se pegó la vuelta hasta la iglesia a llevar la razón.", gift: "atun" },
+  { flag: "paso_cerrado", words: "El de la ronda: Desde que aseguró ese portón, al menos puedo dormir.", gift: "pilas" },
 ];
 /** No more of them speak. */
 const VOICES = 2;

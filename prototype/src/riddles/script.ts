@@ -81,7 +81,7 @@ export const TEXT = {
     others: ["Recibos vencidos.", "Vacío.", "Propaganda de una pizzería.", "Una carta para alguien que ya no está.", "Una citación a la asamblea."],
     key: "Adentro hay una llave con una etiqueta: ASEO.",
   },
-  closet: { words: "Cuarto de aseo", shut: "Está con llave. El portero debía tenerla.", unlock: "Abrir con la llave", take: "Recoger los fusibles", took: "Tres fusibles nuevos: de 10, de 20 y de 30." },
+  closet: { words: "Cuarto de aseo", shut: "Está con candado. El portero seguro dejó la llave en algún lado.", unlock: "Abrir con la llave", take: "Recoger los fusibles", took: "Tres fusibles nuevos: de 10, de 20 y de 30." },
   fuses: {
     words: "Mirar los fusibles",
     title: "Fusibles del ascensor",
@@ -116,7 +116,7 @@ export const TEXT = {
     done: "Mirar el reloj",
     after: "Las nueve. A esa hora nos encerraron.",
   },
-  drawer: { words: "Abrir el cajón", shut: "Tiene llave.", opened: "Dejaron algo para quien viniera.", letter: "Leer la carta" },
+  drawer: { words: "Abrir el cajón", shut: "Está con llave.", opened: "Alguien dejó esto guardado para el que llegara.", letter: "Leer la carta" },
   photo: { words: "Mirar la foto" },
   flat: {
     words: "Mirar el candado",
@@ -128,7 +128,7 @@ export const TEXT = {
     took: "La tarjeta del teleférico de Monserrate.",
     letter: "Leer la carta",
     bath: "Puerta del baño",
-    never: "Hay alguien. No voy a abrir.",
+    never: "Ahí adentro hay alguien. Ni loco abro esa puerta.",
   },
   /** What the note on J says of all this. */
   clues: {
@@ -140,6 +140,6 @@ export const TEXT = {
     cuckoo: "Abrir el cajón del piso 3.",
     letter: "El candado del 401 tiene la fecha del primer día de trabajo de don Efraín.",
     photo: "Su primer día: 27 de septiembre.",
-    card: "Tengo la tarjeta del teleférico de Monserrate.",
+    card: "Tienes la tarjeta del teleférico de Monserrate.",
   },
 } as const;
