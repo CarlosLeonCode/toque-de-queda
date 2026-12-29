@@ -8,6 +8,7 @@ Se ve al abrir el juego y al pausar con **Esc**.
 
 | Botón | Qué hace |
 |---|---|
+| **0** | Empieza desde el principio, con el Día 0 |
 | **23 a 32** | Empieza ese día, con linterna, machete, revólver, vendas y comida |
 | **Antes de elegir el final** | Al lado del avión, para ver los dos finales |
 | **Ir a una zona** | Viaja aunque el mapa de la historia la tenga cerrada |
@@ -15,9 +16,14 @@ Se ve al abrir el juego y al pausar con **Esc**.
 | **Caminar rápido** | Tres veces más rápido |
 | **Lo que pide el día** | Entrega los objetos que faltan ese día |
 | **Curarme** | Quita las heridas |
+| **Tarde, Atardecer, Noche** | Cambia la hora del día |
+| **Atuendos y morrales** | Pone y quita prendas, y cambia el tamaño del morral |
+| **Linterna y luces** | Da la linterna, velas, fósforos y pilas |
+| **Radio y casetes** | Da la radio y hace sonar cada casete |
+| **Todo el botín** | Da cualquier objeto del juego |
 
 **P**, mientras se juega, marca una falla: guarda el día, la zona y el punto exacto. En el panel, **Copiar todas** las deja listas para pegar en el chat.
-**F3** muestra los cuadros por segundo. **V** cambia de cámara. **T** muestra la calle del Día 0, solo en este modo.
+**F3** muestra los cuadros por segundo. **V** cambia de cámara. **T**, en la calle de La Candelaria, cambia entre el Día 0 y la invasión, solo en este modo.
 
 ## Ver los mapas desde arriba
 

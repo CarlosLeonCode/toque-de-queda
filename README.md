@@ -35,6 +35,71 @@ Abre http://localhost:5173 en Chrome. No funciona en teléfonos.
 
 Las demás están en el menú **Controles**.
 
+## Modo desarrollo
+
+Sirve para saltar a cualquier día o zona, volar sobre los mapas y ver los modelos uno por uno. Con el juego corriendo (`npm --prefix prototype run dev`), abre una de estas direcciones:
+
+| Dirección | Qué abre |
+|---|---|
+| http://localhost:5173/ | El juego, como lo ve quien juega |
+| http://localhost:5173/?dev | El juego con el **panel de prueba** |
+| http://localhost:5173/muestra | El **mapa de prueba**, con todos los modelos |
+
+**Es `/?dev`, con el signo de pregunta.** `/dev` abre el juego normal, sin el panel.
+
+### El panel de prueba
+
+Aparece al lado de la portada. Mientras juegas, vuelve con **Esc**. Usa una partida aparte, así que no toca la tuya.
+
+| Grupo | Para qué |
+|---|---|
+| **Ver los mapas** | Cámara libre, para mirar una zona desde arriba o desde cualquier ángulo |
+| **Empezar en el día** | Salta al Día 0, a cualquiera del 23 al 32 o al momento antes del final |
+| **Ir a una zona** | Viaja aunque la historia todavía no la haya abierto |
+| **Ayudas** | Infectados quietos, caminar rápido, curarse y recibir lo que pide el día |
+| **Hora del día** | Tarde, atardecer o noche |
+| **Atuendos, luces, radio y botín** | Ponerse, prender, oír o recibir cualquier objeto |
+| **Fallas marcadas con P** | La lista de lo que marcaste, lista para copiar en un *issue* |
+
+| Tecla | Qué hace |
+|---|---|
+| **G** | Entra a la cámara libre y sale de ella. Sus teclas se ven en pantalla |
+| **P** | Marca una falla, con el día, la zona y el punto exacto |
+| **T** | En la calle de La Candelaria, cambia entre el Día 0 y la invasión |
+| **F3** | Muestra los cuadros por segundo. También funciona sin `?dev` |
+
+**G**, **P** y **T** esperan a que terminen las escenas y los diálogos.
+
+También se puede ir directo a un día desde la dirección: http://localhost:5173/?dev&dia=24. Con `dia=0` empieza desde el principio, y con `dia=final`, antes de elegir el final.
+
+La [guía de pruebas](GUIA-DE-PRUEBAS.md) explica cada botón y qué revisar en cada zona.
+
+### El mapa de prueba
+
+Los botones de arriba llevan a cada grupo de modelos. Haz clic para mirar con el ratón.
+
+| Tecla | Qué hace |
+|---|---|
+| **W A S D**, **Mayús**, **Espacio** y **C** | Caminar, correr, saltar y agacharse |
+| **E** | Abrir puertas y oír las armas |
+| **R** | Oír el motor del vehículo que tienes cerca |
+| **T** | Sol o nublado |
+| **M** | Silenciar el sonido |
+
+### Antes de enviar un cambio
+
+```bash
+npm --prefix prototype run check
+python3 prototype/tools/check_repo.py
+npm --prefix prototype run build
+```
+
+El primero revisa los tipos; el segundo, las reglas del repositorio, y el tercero construye en `prototype/dist` la versión para publicar. Esa versión no incluye el panel ni el mapa de prueba.
+
+- **Al guardar un archivo de `prototype/src`, la página se recarga sola.**
+- **Si el puerto 5173 está ocupado, el juego no arranca:** cierra el otro servidor primero.
+- **En desarrollo no se envían estadísticas,** y no hace falta ninguna clave.
+
 ## La historia
 
 Está completa en [HISTORIA.md](HISTORIA.md): los personajes, cada día y los finales. Si todavía no lo has jugado, juega primero.
