@@ -1,21 +1,28 @@
 # Publicación
 
-Estado: revisión del 28 de diciembre de 2026. **No se ha publicado nada.** Las decisiones marcadas con **[P]** esperan al autor.
+Estado: 29 de diciembre de 2026. El código está en GitHub y Netlify hizo un primer intento, que dio «Page not found». Falta probar el sitio publicado. Las decisiones marcadas con **[P]** esperan al autor.
 
 ## Qué se publica
 
-`npm --prefix prototype run build` deja el juego en `prototype/dist`: 231 archivos, 84 MB. Para abrirlo se bajan 17,5 MB, y cada zona suma entre 4 y 12 la primera vez que se visita. Funciona dentro de una subcarpeta. Si una descarga se corta, se intenta de nuevo hasta tres veces.
+| Dirección | Qué es | Archivo |
+|---|---|---|
+| `/` | La página de presentación | `prototype/index.html` |
+| `/game` | El juego | `prototype/game.html` |
+
+`npm --prefix prototype run build` deja el sitio en `prototype/dist`: 256 archivos, 101 MB. La presentación pesa 1,5 MB, y el tráiler, entre 7 y 9, se baja solo si alguien lo abre. Para abrir el juego se bajan 17,5 MB, y cada zona suma entre 4 y 12 la primera vez que se visita. Si una descarga se corta, se intenta de nuevo hasta tres veces.
 
 El modo de prueba (`?dev`) no sale en esa versión.
 
 ## Dónde
 
-**Netlify**, decidido por el autor el 28 de diciembre de 2026. Lo sube él mismo.
+**Netlify**, decidido por el autor el 28 de diciembre de 2026. Construye desde GitHub cada vez que cambia `main`:
 
-1. Construir: `npm --prefix prototype run build`.
-2. Entrar a la cuenta antes de subir. Sin sesión, el sitio queda con una contraseña temporal.
-3. Arrastrar la carpeta `prototype/dist` a https://app.netlify.com/drop. Para actualizar, arrastrarla en la sección *Deploys* del sitio.
-4. Si la subida se traba, usar su programa de terminal: Netlify recomienda menos de 50 MB para arrastrar, y el juego pesa 84. Ningún archivo pasa de 10 MB.
+1. `netlify.toml` le dice cómo construir y qué carpeta publicar, y manda sobre lo que diga el sitio de Netlify. **Sin ese archivo publica la raíz del repositorio, que no tiene página, y sale «Page not found».**
+2. En *Project configuration > Environment variables* van `VITE_POSTHOG_PROJECT_TOKEN` y `VITE_POSTHOG_HOST`, con los valores de `prototype/.env`. Sin ellas el sitio funciona, pero no cuenta a nadie.
+3. **No se marcan como secretas:** las dos salen en el sitio publicado, y Netlify detiene la construcción si encuentra ahí un valor marcado así.
+4. Un cambio en esas variables solo se nota después de construir otra vez: *Deploys > Trigger deploy*.
+
+También se puede arrastrar `prototype/dist` a la sección *Deploys*. Tiene que ser esa carpeta, con `index.html` en el primer nivel.
 
 **Límite del plan gratis** (consultado el 28 de diciembre de 2026):
 
@@ -26,9 +33,9 @@ El modo de prueba (`?dev`) no sale en esa versión.
 
 Al agotarse los créditos, Netlify pausa **todos los sitios de la cuenta** hasta el ciclo siguiente. Conviene usar una cuenta sin otros sitios importantes y subir solo cuando haya un cambio que valga la pena.
 
-Fuentes: [créditos](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/), [plan anterior](https://docs.netlify.com/manage/billing/billing-for-legacy-plans/legacy-pricing-plans/) y [arrastrar la carpeta](https://docs.netlify.com/start/quickstarts/netlify-drop-quickstart/).
+Fuentes: [créditos](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/), [construcción](https://docs.netlify.com/build/configure-builds/file-based-configuration/), [variables](https://docs.netlify.com/build/environment-variables/overview/), [valores secretos](https://docs.netlify.com/build/environment-variables/secrets-controller/), [plan anterior](https://docs.netlify.com/manage/billing/billing-for-legacy-plans/legacy-pricing-plans/) y [arrastrar la carpeta](https://docs.netlify.com/start/quickstarts/netlify-drop-quickstart/).
 
-Si se queda corto, itch.io acepta el juego sin cambios: hasta 500 MB en total y 200 MB por archivo.
+Si se queda corto, itch.io acepta hasta 500 MB en total y 200 MB por archivo. Habría que adaptar la construcción, porque ahí el juego va en una subcarpeta y las direcciones ahora empiezan en `/`.
 
 ## Licencias
 

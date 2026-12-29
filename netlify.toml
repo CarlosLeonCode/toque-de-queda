@@ -1,0 +1,9 @@
+# Netlify builds the site from the repository, whose root has no page of its own.
+# The addresses are in prototype/public/_redirects, so that they also work when
+# prototype/dist is uploaded by hand.
+[build]
+  command = "npm --prefix prototype ci && npm --prefix prototype run build"
+  publish = "prototype/dist"
+
+[build.environment]
+  NODE_VERSION = "22"
